@@ -2,12 +2,36 @@
   "base_url": "https://aulataller.github.io/matematica-1",
   "reels": [
     {
-      "slug": "densidad",
-      "titulo": "Entre dos números siempre hay otro",
-      "capitulo": "C5",
-      "seccion": "§6",
-      "tema": "Densidad de los números racionales",
+      "slug": "canjes-suma",
+      "titulo": "Sumar con canjes de 10",
+      "capitulo": "C1",
+      "seccion": "",
+      "tema": "Sistema de numeración y suma",
+      "poster_s": 12
+    },
+    {
+      "slug": "canjes-resta",
+      "titulo": "Restar con canjes de 10",
+      "capitulo": "C1",
+      "seccion": "",
+      "tema": "Sistema de numeración y resta",
+      "poster_s": 2
+    },
+    {
+      "slug": "rectangulos-primos",
+      "titulo": "Rectángulos y divisores",
+      "capitulo": "C2",
+      "seccion": "§1",
+      "tema": "Divisores y números primos",
       "poster_s": 30
+    },
+    {
+      "slug": "tira-varillas",
+      "titulo": "Una tira, dos maneras de contar",
+      "capitulo": "C3",
+      "seccion": "§7",
+      "tema": "Expresiones equivalentes",
+      "poster_s": 15
     },
     {
       "slug": "signos-1",
@@ -23,7 +47,15 @@
       "capitulo": "C4",
       "seccion": "§3.3",
       "tema": "Multiplicación de números enteros",
-      "poster_s": 3
+      "poster_s": 6
+    },
+    {
+      "slug": "densidad",
+      "titulo": "Entre dos números siempre hay otro",
+      "capitulo": "C5",
+      "seccion": "§6",
+      "tema": "Densidad de los números racionales",
+      "poster_s": 30
     },
     {
       "slug": "balanza",
@@ -34,12 +66,44 @@
       "poster_s": 12
     },
     {
+      "slug": "inversa",
+      "titulo": "Proporcionalidad inversa",
+      "capitulo": "C7",
+      "seccion": "§5",
+      "tema": "Proporcionalidad inversa",
+      "poster_s": 15
+    },
+    {
       "slug": "leer-un-proceso",
       "titulo": "Leer un proceso en un gráfico",
       "capitulo": "C8",
       "seccion": "§4",
       "tema": "Gráficos de procesos",
       "poster_s": 12
+    },
+    {
+      "slug": "funcion-lineal",
+      "titulo": "Una proporcionalidad con parte fija",
+      "capitulo": "C9",
+      "seccion": "§1–2",
+      "tema": "Función lineal",
+      "poster_s": 15
+    },
+    {
+      "slug": "angulos-triangulo",
+      "titulo": "Los ángulos de un triángulo",
+      "capitulo": "C10",
+      "seccion": "§6",
+      "tema": "Suma de los ángulos interiores del triángulo",
+      "poster_s": 3
+    },
+    {
+      "slug": "area-piezas",
+      "titulo": "Mover piezas conserva el área",
+      "capitulo": "C11",
+      "seccion": "§3",
+      "tema": "Área del paralelogramo y del triángulo",
+      "poster_s": 15
     },
     {
       "slug": "pitagoras",
@@ -50,12 +114,20 @@
       "poster_s": 12
     },
     {
-      "slug": "angulos-triangulo",
-      "titulo": "Los ángulos de un triángulo",
-      "capitulo": "C10",
+      "slug": "media",
+      "titulo": "La media: repartir",
+      "capitulo": "C13",
       "seccion": "§6",
-      "tema": "Suma de los ángulos interiores del triángulo",
-      "poster_s": 3
+      "tema": "Media aritmética",
+      "poster_s": 15
+    },
+    {
+      "slug": "frecuencia-probabilidad",
+      "titulo": "Registro y modelo",
+      "capitulo": "C14",
+      "seccion": "§5",
+      "tema": "Frecuencia relativa y probabilidad",
+      "poster_s": 40
     }
   ]
 }
