@@ -26,6 +26,14 @@
       "poster_s": 30
     },
     {
+      "slug": "tira-varillas",
+      "titulo": "Una tira, dos maneras de contar",
+      "capitulo": "C3",
+      "seccion": "§7",
+      "tema": "Expresiones equivalentes",
+      "poster_s": 15
+    },
+    {
       "slug": "signos-1",
       "titulo": "Más por más, más por menos, menos por más",
       "capitulo": "C4",
@@ -58,6 +66,14 @@
       "poster_s": 12
     },
     {
+      "slug": "inversa",
+      "titulo": "Proporcionalidad inversa",
+      "capitulo": "C7",
+      "seccion": "§5",
+      "tema": "Proporcionalidad inversa",
+      "poster_s": 15
+    },
+    {
       "slug": "leer-un-proceso",
       "titulo": "Leer un proceso en un gráfico",
       "capitulo": "C8",
@@ -66,12 +82,28 @@
       "poster_s": 12
     },
     {
+      "slug": "funcion-lineal",
+      "titulo": "Una proporcionalidad con parte fija",
+      "capitulo": "C9",
+      "seccion": "§1–2",
+      "tema": "Función lineal",
+      "poster_s": 15
+    },
+    {
       "slug": "angulos-triangulo",
       "titulo": "Los ángulos de un triángulo",
       "capitulo": "C10",
       "seccion": "§6",
       "tema": "Suma de los ángulos interiores del triángulo",
       "poster_s": 3
+    },
+    {
+      "slug": "area-piezas",
+      "titulo": "Mover piezas conserva el área",
+      "capitulo": "C11",
+      "seccion": "§3",
+      "tema": "Área del paralelogramo y del triángulo",
+      "poster_s": 15
     },
     {
       "slug": "pitagoras",

@@ -10,12 +10,16 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 | Sumar con canjes de 10 | C1 | `/r/canjes-suma/` |
 | Restar con canjes de 10 | C1 | `/r/canjes-resta/` |
 | Rectángulos y divisores | C2 §1 | `/r/rectangulos-primos/` |
+| Una tira, dos maneras de contar | C3 §7 | `/r/tira-varillas/` |
 | Más por más, más por menos, menos por más | C4 §3 | `/r/signos-1/` |
 | Menos por menos | C4 §3.3 | `/r/signos-2/` |
 | Entre dos números siempre hay otro | C5 §6 | `/r/densidad/` |
 | ¿Cuánto pesa cada caja? | C6 | `/r/balanza/` |
+| Proporcionalidad inversa | C7 §5 | `/r/inversa/` |
 | Leer un proceso en un gráfico | C8 §4 | `/r/leer-un-proceso/` |
+| Una proporcionalidad con parte fija | C9 §1–2 | `/r/funcion-lineal/` |
 | Los ángulos de un triángulo | C10 §6 | `/r/angulos-triangulo/` |
+| Mover piezas conserva el área | C11 §3 | `/r/area-piezas/` |
 | El teorema de Pitágoras | C12 §1 | `/r/pitagoras/` |
 | Registro y modelo | C14 §5 | `/r/frecuencia-probabilidad/` |
 
