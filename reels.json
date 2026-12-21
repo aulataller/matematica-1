@@ -1,0 +1,11 @@
+{
+  "base_url": "https://aulataller.github.io/matematica-1",
+  "reels": [
+    {"slug": "densidad", "titulo": "Entre dos números siempre hay otro", "capitulo": "C5", "seccion": "§6", "tema": "Densidad de los números racionales", "poster_s": 30},
+    {"slug": "signos-1", "titulo": "Más por más, más por menos, menos por más", "capitulo": "C4", "seccion": "§3", "tema": "Multiplicación de números enteros", "poster_s": 50},
+    {"slug": "signos-2", "titulo": "Menos por menos", "capitulo": "C4", "seccion": "§3.3", "tema": "Multiplicación de números enteros", "poster_s": 3},
+    {"slug": "balanza", "titulo": "¿Cuánto pesa cada caja?", "capitulo": "C6", "seccion": "", "tema": "Ecuaciones", "poster_s": 12},
+    {"slug": "leer-un-proceso", "titulo": "Leer un proceso en un gráfico", "capitulo": "C8", "seccion": "§4", "tema": "Gráficos de procesos", "poster_s": 12},
+    {"slug": "pitagoras", "titulo": "El teorema de Pitágoras", "capitulo": "C12", "seccion": "§1", "tema": "Teorema de Pitágoras", "poster_s": 12}
+  ]
+}
