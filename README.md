@@ -13,6 +13,7 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 | ¿Cuánto pesa cada caja? | C6 | `/r/balanza/` |
 | Leer un proceso en un gráfico | C8 §4 | `/r/leer-un-proceso/` |
 | El teorema de Pitágoras | C12 §1 | `/r/pitagoras/` |
+| Los ángulos de un triángulo | C10 §6 | `/r/angulos-triangulo/` |
 
 ## Estructura
 
