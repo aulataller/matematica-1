@@ -7,13 +7,17 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 
 | Reel | Libro | Dirección |
 |---|---|---|
-| Entre dos números siempre hay otro | C5 §6 | `/r/densidad/` |
+| Sumar con canjes de 10 | C1 | `/r/canjes-suma/` |
+| Restar con canjes de 10 | C1 | `/r/canjes-resta/` |
+| Rectángulos y divisores | C2 §1 | `/r/rectangulos-primos/` |
 | Más por más, más por menos, menos por más | C4 §3 | `/r/signos-1/` |
 | Menos por menos | C4 §3.3 | `/r/signos-2/` |
+| Entre dos números siempre hay otro | C5 §6 | `/r/densidad/` |
 | ¿Cuánto pesa cada caja? | C6 | `/r/balanza/` |
 | Leer un proceso en un gráfico | C8 §4 | `/r/leer-un-proceso/` |
-| El teorema de Pitágoras | C12 §1 | `/r/pitagoras/` |
 | Los ángulos de un triángulo | C10 §6 | `/r/angulos-triangulo/` |
+| El teorema de Pitágoras | C12 §1 | `/r/pitagoras/` |
+| Registro y modelo | C14 §5 | `/r/frecuencia-probabilidad/` |
 
 ## Estructura
 
