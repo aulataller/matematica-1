@@ -47,7 +47,7 @@
       "capitulo": "C4",
       "seccion": "§3.3",
       "tema": "Multiplicación de números enteros",
-      "poster_s": 3
+      "poster_s": 6
     },
     {
       "slug": "densidad",
@@ -112,6 +112,14 @@
       "seccion": "§1",
       "tema": "Teorema de Pitágoras",
       "poster_s": 12
+    },
+    {
+      "slug": "media",
+      "titulo": "La media: repartir",
+      "capitulo": "C13",
+      "seccion": "§6",
+      "tema": "Media aritmética",
+      "poster_s": 15
     },
     {
       "slug": "frecuencia-probabilidad",

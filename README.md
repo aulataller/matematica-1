@@ -21,6 +21,7 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 | Los ángulos de un triángulo | C10 §6 | `/r/angulos-triangulo/` |
 | Mover piezas conserva el área | C11 §3 | `/r/area-piezas/` |
 | El teorema de Pitágoras | C12 §1 | `/r/pitagoras/` |
+| La media: repartir | C13 §6 | `/r/media/` |
 | Registro y modelo | C14 §5 | `/r/frecuencia-probabilidad/` |
 
 ## Estructura
