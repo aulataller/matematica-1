@@ -58,12 +58,36 @@
       "poster_s": 40
     },
     {
+      "slug": "dos-luces",
+      "titulo": "Dos luces que coinciden",
+      "capitulo": "C3",
+      "seccion": "§6",
+      "tema": "Múltiplo común menor",
+      "poster_s": 42
+    },
+    {
+      "slug": "baldosa-mayor",
+      "titulo": "La baldosa más grande",
+      "capitulo": "C3",
+      "seccion": "§6.2",
+      "tema": "Divisor común mayor",
+      "poster_s": 52
+    },
+    {
       "slug": "tira-varillas",
       "titulo": "Una tira, dos maneras de contar",
       "capitulo": "C3",
       "seccion": "§7",
       "tema": "Expresiones equivalentes",
       "poster_s": 15
+    },
+    {
+      "slug": "restar-un-negativo",
+      "titulo": "Restar un negativo",
+      "capitulo": "C4",
+      "seccion": "§2.2",
+      "tema": "Resta de números enteros",
+      "poster_s": 60
     },
     {
       "slug": "signos-1",
@@ -82,12 +106,52 @@
       "poster_s": 6
     },
     {
+      "slug": "estirar-la-recta",
+      "titulo": "Estirar y reflejar la recta",
+      "capitulo": "C4",
+      "seccion": "§3.4",
+      "tema": "Multiplicación de números enteros",
+      "poster_s": 66
+    },
+    {
+      "slug": "fraccion-de-fraccion",
+      "titulo": "Dos quintos de tres cuartos",
+      "capitulo": "C5",
+      "seccion": "§2",
+      "tema": "Multiplicación de fracciones",
+      "poster_s": 70
+    },
+    {
       "slug": "densidad",
       "titulo": "Entre dos números siempre hay otro",
       "capitulo": "C5",
       "seccion": "§6",
       "tema": "Densidad de los números racionales",
       "poster_s": 30
+    },
+    {
+      "slug": "dividir-fracciones",
+      "titulo": "¿Cuántos vasos se llenan?",
+      "capitulo": "C5",
+      "seccion": "§7",
+      "tema": "División de fracciones",
+      "poster_s": 60
+    },
+    {
+      "slug": "inverso-y-division",
+      "titulo": "¿Por qué dar vuelta y multiplicar?",
+      "capitulo": "C5",
+      "seccion": "§7",
+      "tema": "División de fracciones",
+      "poster_s": 40
+    },
+    {
+      "slug": "decimales-periodicos",
+      "titulo": "¿Termina o se repite?",
+      "capitulo": "C5",
+      "seccion": "§9",
+      "tema": "Expresiones decimales",
+      "poster_s": 38
     },
     {
       "slug": "balanza",
@@ -98,12 +162,52 @@
       "poster_s": 12
     },
     {
+      "slug": "restar-la-incognita",
+      "titulo": "Cuando se resta la incógnita",
+      "capitulo": "C6",
+      "seccion": "§4.2",
+      "tema": "Ecuaciones",
+      "poster_s": 31
+    },
+    {
+      "slug": "ecuacion-sin-solucion",
+      "titulo": "La balanza que nunca se equilibra",
+      "capitulo": "C6",
+      "seccion": "§5.1",
+      "tema": "Ecuaciones sin solución o con infinitas soluciones",
+      "poster_s": 30
+    },
+    {
+      "slug": "rompecabezas",
+      "titulo": "El rompecabezas que no encaja",
+      "capitulo": "C7",
+      "seccion": "§1.3",
+      "tema": "Ampliar es multiplicar",
+      "poster_s": 70
+    },
+    {
+      "slug": "subir-y-bajar-20",
+      "titulo": "Subir 20 % y bajar 20 %",
+      "capitulo": "C7",
+      "seccion": "§4.1",
+      "tema": "Porcentajes sucesivos",
+      "poster_s": 48
+    },
+    {
       "slug": "inversa",
       "titulo": "Proporcionalidad inversa",
       "capitulo": "C7",
       "seccion": "§5",
       "tema": "Proporcionalidad inversa",
       "poster_s": 15
+    },
+    {
+      "slug": "escalones-y-recta",
+      "titulo": "Escalones que forman una recta",
+      "capitulo": "C8",
+      "seccion": "§3",
+      "tema": "Gráfico de una proporcionalidad",
+      "poster_s": 42
     },
     {
       "slug": "leer-un-proceso",
@@ -114,12 +218,68 @@
       "poster_s": 12
     },
     {
+      "slug": "eje-recortado",
+      "titulo": "¿Creció mucho o poco?",
+      "capitulo": "C8",
+      "seccion": "§5",
+      "tema": "Gráficos que engañan",
+      "poster_s": 40
+    },
+    {
       "slug": "funcion-lineal",
       "titulo": "Una proporcionalidad con parte fija",
       "capitulo": "C9",
       "seccion": "§1–2",
       "tema": "Función lineal",
       "poster_s": 15
+    },
+    {
+      "slug": "pendiente",
+      "titulo": "La pendiente no depende de los puntos",
+      "capitulo": "C9",
+      "seccion": "§2",
+      "tema": "Pendiente",
+      "poster_s": 50
+    },
+    {
+      "slug": "pendiente-negativa",
+      "titulo": "Un tanque que se vacía",
+      "capitulo": "C9",
+      "seccion": "§4",
+      "tema": "Pendiente negativa",
+      "poster_s": 50
+    },
+    {
+      "slug": "desigualdad-triangular",
+      "titulo": "¿Cierra el triángulo?",
+      "capitulo": "C10",
+      "seccion": "§3.1",
+      "tema": "Desigualdad triangular",
+      "poster_s": 38
+    },
+    {
+      "slug": "elipse",
+      "titulo": "Un hilo dibuja la elipse",
+      "capitulo": "C10",
+      "seccion": "§3.2",
+      "tema": "La elipse",
+      "poster_s": 47
+    },
+    {
+      "slug": "criterios-de-congruencia",
+      "titulo": "¿Queda fijo o se mueve?",
+      "capitulo": "C10",
+      "seccion": "§4",
+      "tema": "Criterios de congruencia",
+      "poster_s": 36
+    },
+    {
+      "slug": "mediatriz",
+      "titulo": "La mediatriz con compás",
+      "capitulo": "C10",
+      "seccion": "§5.2",
+      "tema": "Mediatriz",
+      "poster_s": 63
     },
     {
       "slug": "angulos-triangulo",
@@ -138,6 +298,30 @@
       "poster_s": 15
     },
     {
+      "slug": "rueda-y-pi",
+      "titulo": "La rueda y π",
+      "capitulo": "C11",
+      "seccion": "§3.4",
+      "tema": "Longitud de la circunferencia",
+      "poster_s": 80
+    },
+    {
+      "slug": "plegar-una-caja",
+      "titulo": "Plegar una caja",
+      "capitulo": "C11",
+      "seccion": "§4.1",
+      "tema": "Desarrollos planos y área total",
+      "poster_s": 8
+    },
+    {
+      "slug": "poliedros-regulares",
+      "titulo": "Los cinco poliedros regulares",
+      "capitulo": "C11",
+      "seccion": "§4.1",
+      "tema": "Poliedros regulares",
+      "poster_s": 105
+    },
+    {
       "slug": "pitagoras",
       "titulo": "El teorema de Pitágoras",
       "capitulo": "C12",
@@ -146,12 +330,52 @@
       "poster_s": 12
     },
     {
+      "slug": "a-escuadra",
+      "titulo": "¿La esquina está a escuadra?",
+      "capitulo": "C12",
+      "seccion": "§3",
+      "tema": "Recíproco del teorema de Pitágoras",
+      "poster_s": 38
+    },
+    {
+      "slug": "raiz-de-2",
+      "titulo": "A la caza de √2",
+      "capitulo": "C12",
+      "seccion": "§4",
+      "tema": "Raíz de 2",
+      "poster_s": 24
+    },
+    {
+      "slug": "juntar-dos-grupos",
+      "titulo": "Juntar dos grupos",
+      "capitulo": "C13",
+      "seccion": "§4.2",
+      "tema": "Frecuencia relativa",
+      "poster_s": 65
+    },
+    {
       "slug": "media",
       "titulo": "La media: repartir",
       "capitulo": "C13",
       "seccion": "§6",
       "tema": "Media aritmética",
       "poster_s": 15
+    },
+    {
+      "slug": "media-y-mediana",
+      "titulo": "La media se mueve, la mediana no",
+      "capitulo": "C13",
+      "seccion": "§6.3",
+      "tema": "Media y mediana",
+      "poster_s": 60
+    },
+    {
+      "slug": "dos-dados",
+      "titulo": "Dos dados, 36 casillas",
+      "capitulo": "C14",
+      "seccion": "§4",
+      "tema": "Resultados equiprobables",
+      "poster_s": 102
     },
     {
       "slug": "frecuencia-probabilidad",

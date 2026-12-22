@@ -14,18 +14,46 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 | Rectángulos y divisores | C2 §1 | `/r/rectangulos-primos/` |
 | El secreto del 3 | C2 §1.2 | `/r/divisibilidad-por-3/` |
 | El cuadrado de una suma | C2 §5.2 | `/r/cuadrado-de-una-suma/` |
+| Dos luces que coinciden | C3 §6 | `/r/dos-luces/` |
+| La baldosa más grande | C3 §6.2 | `/r/baldosa-mayor/` |
 | Una tira, dos maneras de contar | C3 §7 | `/r/tira-varillas/` |
+| Restar un negativo | C4 §2.2 | `/r/restar-un-negativo/` |
 | Más por más, más por menos, menos por más | C4 §3 | `/r/signos-1/` |
 | Menos por menos | C4 §3.3 | `/r/signos-2/` |
+| Estirar y reflejar la recta | C4 §3.4 | `/r/estirar-la-recta/` |
+| Dos quintos de tres cuartos | C5 §2 | `/r/fraccion-de-fraccion/` |
 | Entre dos números siempre hay otro | C5 §6 | `/r/densidad/` |
+| ¿Cuántos vasos se llenan? | C5 §7 | `/r/dividir-fracciones/` |
+| ¿Por qué dar vuelta y multiplicar? | C5 §7 | `/r/inverso-y-division/` |
+| ¿Termina o se repite? | C5 §9 | `/r/decimales-periodicos/` |
 | ¿Cuánto pesa cada caja? | C6 | `/r/balanza/` |
+| Cuando se resta la incógnita | C6 §4.2 | `/r/restar-la-incognita/` |
+| La balanza que nunca se equilibra | C6 §5.1 | `/r/ecuacion-sin-solucion/` |
+| El rompecabezas que no encaja | C7 §1.3 | `/r/rompecabezas/` |
+| Subir 20 % y bajar 20 % | C7 §4.1 | `/r/subir-y-bajar-20/` |
 | Proporcionalidad inversa | C7 §5 | `/r/inversa/` |
+| Escalones que forman una recta | C8 §3 | `/r/escalones-y-recta/` |
 | Leer un proceso en un gráfico | C8 §4 | `/r/leer-un-proceso/` |
+| ¿Creció mucho o poco? | C8 §5 | `/r/eje-recortado/` |
 | Una proporcionalidad con parte fija | C9 §1–2 | `/r/funcion-lineal/` |
+| La pendiente no depende de los puntos | C9 §2 | `/r/pendiente/` |
+| Un tanque que se vacía | C9 §4 | `/r/pendiente-negativa/` |
+| ¿Cierra el triángulo? | C10 §3.1 | `/r/desigualdad-triangular/` |
+| Un hilo dibuja la elipse | C10 §3.2 | `/r/elipse/` |
+| ¿Queda fijo o se mueve? | C10 §4 | `/r/criterios-de-congruencia/` |
+| La mediatriz con compás | C10 §5.2 | `/r/mediatriz/` |
 | Los ángulos de un triángulo | C10 §6 | `/r/angulos-triangulo/` |
 | Mover piezas conserva el área | C11 §3 | `/r/area-piezas/` |
+| La rueda y π | C11 §3.4 | `/r/rueda-y-pi/` |
+| Plegar una caja | C11 §4.1 | `/r/plegar-una-caja/` |
+| Los cinco poliedros regulares | C11 §4.1 | `/r/poliedros-regulares/` |
 | El teorema de Pitágoras | C12 §1 | `/r/pitagoras/` |
+| ¿La esquina está a escuadra? | C12 §3 | `/r/a-escuadra/` |
+| A la caza de √2 | C12 §4 | `/r/raiz-de-2/` |
+| Juntar dos grupos | C13 §4.2 | `/r/juntar-dos-grupos/` |
 | La media: repartir | C13 §6 | `/r/media/` |
+| La media se mueve, la mediana no | C13 §6.3 | `/r/media-y-mediana/` |
+| Dos dados, 36 casillas | C14 §4 | `/r/dos-dados/` |
 | Registro y modelo | C14 §5 | `/r/frecuencia-probabilidad/` |
 
 ## Estructura
