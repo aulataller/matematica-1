@@ -9,7 +9,11 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 |---|---|---|
 | Sumar con canjes de 10 | C1 | `/r/canjes-suma/` |
 | Restar con canjes de 10 | C1 | `/r/canjes-resta/` |
+| ¿Por qué no se puede dividir por cero? | C1 §3.5 | `/r/dividir-por-cero/` |
+| Repartir 852 entre 4 | C1 §3.6 | `/r/dividir-por-partes/` |
 | Rectángulos y divisores | C2 §1 | `/r/rectangulos-primos/` |
+| El secreto del 3 | C2 §1.2 | `/r/divisibilidad-por-3/` |
+| El cuadrado de una suma | C2 §5.2 | `/r/cuadrado-de-una-suma/` |
 | Una tira, dos maneras de contar | C3 §7 | `/r/tira-varillas/` |
 | Más por más, más por menos, menos por más | C4 §3 | `/r/signos-1/` |
 | Menos por menos | C4 §3.3 | `/r/signos-2/` |

@@ -18,12 +18,44 @@
       "poster_s": 2
     },
     {
+      "slug": "dividir-por-cero",
+      "titulo": "¿Por qué no se puede dividir por cero?",
+      "capitulo": "C1",
+      "seccion": "§3.5",
+      "tema": "División por cero",
+      "poster_s": 40
+    },
+    {
+      "slug": "dividir-por-partes",
+      "titulo": "Repartir 852 entre 4",
+      "capitulo": "C1",
+      "seccion": "§3.6",
+      "tema": "División con canjes",
+      "poster_s": 40
+    },
+    {
       "slug": "rectangulos-primos",
       "titulo": "Rectángulos y divisores",
       "capitulo": "C2",
       "seccion": "§1",
       "tema": "Divisores y números primos",
       "poster_s": 30
+    },
+    {
+      "slug": "divisibilidad-por-3",
+      "titulo": "El secreto del 3",
+      "capitulo": "C2",
+      "seccion": "§1.2",
+      "tema": "Criterio de divisibilidad por 3",
+      "poster_s": 40
+    },
+    {
+      "slug": "cuadrado-de-una-suma",
+      "titulo": "El cuadrado de una suma",
+      "capitulo": "C2",
+      "seccion": "§5.2",
+      "tema": "Potencias y áreas",
+      "poster_s": 40
     },
     {
       "slug": "tira-varillas",
