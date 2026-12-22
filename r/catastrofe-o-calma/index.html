@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Catástrofe o calma? · Matemática 1</title>
+<link rel="stylesheet" href="../../interactivos/base.css">
+<style>
+.diario { background:#fff; border:1.5px solid var(--tinta); border-radius:4px; padding:.7rem .8rem .5rem; }
+.diario header { font-size:.88rem; color:var(--suave); border-bottom:1px solid var(--tinta); padding-bottom:.25rem; margin-bottom:.45rem; }
+#titular { font-size:1.55rem; line-height:1.12; font-weight:600; min-height:2.24em; margin:0; }
+#g { display:block; width:100%; height:270px; } #g text { font-size:14px; fill:var(--tinta); }
+#aviso { font-size:.92rem; min-height:1.45em; margin:0; color:var(--suave); }
+.control { margin:.8rem 0 0; }
+.control label { display:flex; justify-content:space-between; } .control output { font-weight:600; }
+input[type=range] { width:100%; height:44px; margin:0; accent-color:var(--tinta); }
+.datos td, .datos th { text-align:center; padding:.35rem .1rem; }
+ul { padding-left:1.2rem; margin:.3rem 0; } li { margin-bottom:.35rem; } li.hecho::marker { content:"✓ "; color:var(--verde); }
+</style>
+</head>
+<body>
+<main>
+<p class="libro">Matemática 1 · Capítulo 8 · Sección 5</p>
+<h1>¿Catástrofe o calma?</h1>
+<p>Estas son las visitas por mes a un museo inventado. Mové el eje vertical y mirá qué titular sale.</p>
+<div class="diario">
+  <header>El Diario del Conejo</header>
+  <p id="titular" aria-live="polite"></p>
+  <svg id="g" role="img" aria-label="Gráfico de visitas por mes: 500, 495, 490, 480, 475 y 470"></svg>
+  <p id="aviso"></p>
+</div>
+<div class="control"><label for="min">El eje empieza en <output id="omin"></output></label><input type="range" id="min" min="0" max="465" step="5" value="0"></div>
+<div class="control"><label for="max">El eje termina en <output id="omax"></output></label><input type="range" id="max" min="505" max="2000" step="5" value="1000"></div>
+<h2>¿Lo lograste?</h2>
+<ul><li id="r1">Un titular de catástrofe.</li><li id="r2">Un titular de calma.</li></ul>
+<p id="fin" hidden>Hiciste los dos sin cambiar ningún dato.</p>
+<h2>Lo que no cambió</h2>
+<table class="datos"><thead><tr id="meses"></tr></thead><tbody><tr id="valores"></tr></tbody></table>
+<p style="margin-top:.7rem">De enero a junio hubo 30 visitas menos. Respecto de las 500 de enero, es un 6&nbsp;% menos.</p>
+<h2>Para discutir</h2>
+<p>¿Qué titular le pondrías vos? ¿Qué tendría que decir el gráfico para que nadie se confunda?</p>
+<footer><a href="../../">Todo lo de Matemática 1</a> · Aula Taller</footer>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id), svg = $("g");
+const D = [500, 495, 490, 480, 475, 470], M = ["Ene", "Feb", "Mar", "Abr", "May", "Jun"];
+const miles = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+let tocado = false;
+
+// Paso "redondo" para que haya entre 4 y 8 marcas en el eje.
+function pasoDe(r) { return [5, 10, 20, 50, 100, 200, 500].find(p => r / p <= 7) }
+
+function dibujar() {
+  const lo = +$("min").value, hi = +$("max").value, W = svg.clientWidth, H = 270;
+  const x = i => 58 + i * (W - 76) / (D.length - 1), y = v => 236 - (v - lo) / (hi - lo) * 214;
+  $("omin").textContent = miles(lo); $("omax").textContent = miles(hi);
+  const p = pasoDe(hi - lo);
+  let s = "";
+  for (let v = Math.ceil(lo / p) * p; v <= hi; v += p)
+    s += `<line x1="48" x2="${W - 8}" y1="${y(v)}" y2="${y(v)}" stroke="#ddd6c6"/><text x="42" y="${y(v) + 5}" text-anchor="end">${miles(v)}</text>`;
+  s += `<path d="M48 14V236H${W - 8}" fill="none" stroke="#2b2a28" stroke-width="1.5"/>`;
+  const pts = D.map((v, i) => [x(i), y(v)]);
+  s += `<polyline points="${pts.join(" ")}" fill="none" stroke="#c9562f" stroke-width="3.5" stroke-linejoin="round"/>`;
+  pts.forEach((q, i) => { s += `<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="#c9562f"/><text x="${q[0]}" y="257" text-anchor="middle">${M[i]}</text>`; });
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s;
+
+  const f = (D[0] - D[5]) / (hi - lo);   // parte del alto del gráfico que ocupa la bajada
+  $("titular").textContent = f >= .55 ? "¡Catástrofe en el museo! Se derrumban las visitas" : f >= .2 ? "Preocupa la baja de visitas al museo" : f >= .06 ? "Bajan un poco las visitas al museo" : "Calma en el museo: las visitas, casi iguales";
+  $("aviso").textContent = lo > 0 ? `Eje recortado: empieza en ${miles(lo)}, no en 0.` : "El eje empieza en 0.";
+  if (tocado) {
+    if (f >= .55) $("r1").className = "hecho";
+    if (f < .06) $("r2").className = "hecho";
+    $("fin").hidden = !($("r1").className && $("r2").className);
+  }
+}
+$("meses").innerHTML = M.map(m => `<th scope="col">${m}</th>`).join("");
+$("valores").innerHTML = D.map(v => `<td>${v}</td>`).join("");
+for (const id of ["min", "max"]) $(id).addEventListener("input", () => { tocado = true; dibujar(); });
+let ancho = 0;
+new ResizeObserver(() => { if (svg.clientWidth !== ancho) { ancho = svg.clientWidth; dibujar(); } }).observe(svg);
+}
+</script>
+</body>
+</html>
