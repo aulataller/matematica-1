@@ -15,7 +15,7 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 | El secreto del 3 | C2 §1.2 | `/r/divisibilidad-por-3/` |
 | El cuadrado de una suma | C2 §5.2 | `/r/cuadrado-de-una-suma/` |
 | Dos luces que coinciden | C3 §6 | `/r/dos-luces/` |
-| La baldosa más grande | C3 §6.2 | `/r/baldosa-mayor/` |
+| La baldosa más grande | C3 §6.2 | `/r/baldosa-mas-grande/` |
 | Una tira, dos maneras de contar | C3 §7 | `/r/tira-varillas/` |
 | Restar un negativo | C4 §2.2 | `/r/restar-un-negativo/` |
 | Más por más, más por menos, menos por más | C4 §3 | `/r/signos-1/` |
