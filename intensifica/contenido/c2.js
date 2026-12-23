@@ -109,7 +109,7 @@ return {
             return {
               q: `¿Cuántos divisores tiene ${a}?`, r: d.length,
               pistas: [`Buscá los pares de factores: ${m(`1 × ${a}`)}, ${m(`2 × ...`)}`, 'Probá en orden y pará cuando el cuadrado del número que probás se pase.'],
-              err: [[d.length - 2, `¿Contaste el 1 y el ${a}? También son divisores.`], [Math.ceil(d.length / 2), 'Contaste pares de factores. Cada par aporta dos divisores.'], [d.length - 1, 'Te falta uno. Revisá los pares.'], [d.length + 1, 'Contaste uno de más. Si los dos factores de un par son iguales, es un solo divisor.']],
+              err: [[d.length - 2, `¿Contaste el 1 y el ${a}? También son divisores.`], [Math.ceil(d.length / 2), 'Contaste pares de factores. Cada par aporta dos divisores.'], [d.length - 1, 'Hay uno más. Revisá los pares.'], [d.length + 1, 'Contaste uno de más. Si los dos factores de un par son iguales, es un solo divisor.']],
               por: `Son ${d.join(', ')}. ${d.length % 2 ? `El par ${m(`${Math.sqrt(a)} × ${Math.sqrt(a)}`)} aporta un solo divisor.` : 'Aparecen de a pares.'}`
             };
           }
