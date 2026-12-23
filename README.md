@@ -13,7 +13,9 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 | Repartir 852 entre 4 | C1 §3.6 | `/r/dividir-por-partes/` |
 | Rectángulos y divisores | C2 §1 | `/r/rectangulos-primos/` |
 | El secreto del 3 | C2 §1.2 | `/r/divisibilidad-por-3/` |
+| Un bloque, dos maneras de contar | C2 §3.2 | `/r/bloque-de-cubitos/` |
 | El cuadrado de una suma | C2 §5.2 | `/r/cuadrado-de-una-suma/` |
+| Tres números consecutivos | C3 §2 | `/r/tres-consecutivos/` |
 | Dos luces que coinciden | C3 §6 | `/r/dos-luces/` |
 | La baldosa más grande | C3 §6.2 | `/r/baldosa-mas-grande/` |
 | Una tira, dos maneras de contar | C3 §7 | `/r/tira-varillas/` |
@@ -28,15 +30,20 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 | ¿Termina o se repite? | C5 §9 | `/r/decimales-periodicos/` |
 | ¿Cuánto pesa cada caja? | C6 | `/r/balanza/` |
 | Cuando se resta la incógnita | C6 §4.2 | `/r/restar-la-incognita/` |
+| Cajas de los dos lados | C6 §5 | `/r/cajas-de-los-dos-lados/` |
 | La balanza que nunca se equilibra | C6 §5.1 | `/r/ecuacion-sin-solucion/` |
 | El rompecabezas que no encaja | C7 §1.3 | `/r/rompecabezas/` |
+| La misma velocidad | C7 §3.3 | `/r/misma-velocidad/` |
 | Subir 20 % y bajar 20 % | C7 §4.1 | `/r/subir-y-bajar-20/` |
 | Proporcionalidad inversa | C7 §5 | `/r/inversa/` |
+| El orden importa | C8 §1.2 | `/r/orden-de-las-coordenadas/` |
+| Una entrada, una sola salida | C8 §2.2 | `/r/una-sola-salida/` |
 | Escalones que forman una recta | C8 §3 | `/r/escalones-y-recta/` |
 | Leer un proceso en un gráfico | C8 §4 | `/r/leer-un-proceso/` |
 | ¿Creció mucho o poco? | C8 §5 | `/r/eje-recortado/` |
 | Una proporcionalidad con parte fija | C9 §1–2 | `/r/funcion-lineal/` |
 | La pendiente no depende de los puntos | C9 §2 | `/r/pendiente/` |
+| Dos datos y una regla | C9 §3 | `/r/dos-datos-una-regla/` |
 | Un tanque que se vacía | C9 §4 | `/r/pendiente-negativa/` |
 | ¿Cierra el triángulo? | C10 §3.1 | `/r/desigualdad-triangular/` |
 | Un hilo dibuja la elipse | C10 §3.2 | `/r/elipse/` |
@@ -47,13 +54,18 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 | La rueda y π | C11 §3.4 | `/r/rueda-y-pi/` |
 | Plegar una caja | C11 §4.1 | `/r/plegar-una-caja/` |
 | Los cinco poliedros regulares | C11 §4.1 | `/r/poliedros-regulares/` |
+| Llenar por capas | C11 §4.2 | `/r/volumen-por-capas/` |
 | El teorema de Pitágoras | C12 §1 | `/r/pitagoras/` |
+| La escalera que resbala | C12 §2 | `/r/escalera-que-resbala/` |
 | ¿La esquina está a escuadra? | C12 §3 | `/r/a-escuadra/` |
 | A la caza de √2 | C12 §4 | `/r/raiz-de-2/` |
+| De la tira al círculo | C13 §4.1 | `/r/de-la-tira-al-circulo/` |
 | Juntar dos grupos | C13 §4.2 | `/r/juntar-dos-grupos/` |
 | La media: repartir | C13 §6 | `/r/media/` |
 | La media se mueve, la mediana no | C13 §6.3 | `/r/media-y-mediana/` |
+| Girar la ruleta | C14 §2 | `/r/girar-la-ruleta/` |
 | Dos dados, 36 casillas | C14 §4 | `/r/dos-dados/` |
+| El error de d'Alembert | C14 §4.1 | `/r/dos-tiros-de-moneda/` |
 | Registro y modelo | C14 §5 | `/r/frecuencia-probabilidad/` |
 
 ## Estructura

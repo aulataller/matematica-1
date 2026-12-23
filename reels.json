@@ -50,12 +50,28 @@
       "poster_s": 40
     },
     {
+      "slug": "bloque-de-cubitos",
+      "titulo": "Un bloque, dos maneras de contar",
+      "capitulo": "C2",
+      "seccion": "§3.2",
+      "tema": "Asociatividad",
+      "poster_s": 60
+    },
+    {
       "slug": "cuadrado-de-una-suma",
       "titulo": "El cuadrado de una suma",
       "capitulo": "C2",
       "seccion": "§5.2",
       "tema": "Potencias y áreas",
       "poster_s": 40
+    },
+    {
+      "slug": "tres-consecutivos",
+      "titulo": "Tres números consecutivos",
+      "capitulo": "C3",
+      "seccion": "§2",
+      "tema": "Conjetura y argumento general",
+      "poster_s": 34
     },
     {
       "slug": "dos-luces",
@@ -170,6 +186,14 @@
       "poster_s": 31
     },
     {
+      "slug": "cajas-de-los-dos-lados",
+      "titulo": "Cajas de los dos lados",
+      "capitulo": "C6",
+      "seccion": "§5",
+      "tema": "Incógnita en los dos miembros",
+      "poster_s": 26
+    },
+    {
       "slug": "ecuacion-sin-solucion",
       "titulo": "La balanza que nunca se equilibra",
       "capitulo": "C6",
@@ -186,6 +210,14 @@
       "poster_s": 70
     },
     {
+      "slug": "misma-velocidad",
+      "titulo": "La misma velocidad",
+      "capitulo": "C7",
+      "seccion": "§3.3",
+      "tema": "Cambio de unidad",
+      "poster_s": 44
+    },
+    {
       "slug": "subir-y-bajar-20",
       "titulo": "Subir 20 % y bajar 20 %",
       "capitulo": "C7",
@@ -200,6 +232,22 @@
       "seccion": "§5",
       "tema": "Proporcionalidad inversa",
       "poster_s": 15
+    },
+    {
+      "slug": "orden-de-las-coordenadas",
+      "titulo": "El orden importa",
+      "capitulo": "C8",
+      "seccion": "§1.2",
+      "tema": "Coordenadas de un punto",
+      "poster_s": 50
+    },
+    {
+      "slug": "una-sola-salida",
+      "titulo": "Una entrada, una sola salida",
+      "capitulo": "C8",
+      "seccion": "§2.2",
+      "tema": "Qué es una función",
+      "poster_s": 26
     },
     {
       "slug": "escalones-y-recta",
@@ -239,6 +287,14 @@
       "capitulo": "C9",
       "seccion": "§2",
       "tema": "Pendiente",
+      "poster_s": 50
+    },
+    {
+      "slug": "dos-datos-una-regla",
+      "titulo": "Dos datos y una regla",
+      "capitulo": "C9",
+      "seccion": "§3",
+      "tema": "Reconstruir una función lineal",
       "poster_s": 50
     },
     {
@@ -322,12 +378,28 @@
       "poster_s": 105
     },
     {
+      "slug": "volumen-por-capas",
+      "titulo": "Llenar por capas",
+      "capitulo": "C11",
+      "seccion": "§4.2",
+      "tema": "Volumen del prisma",
+      "poster_s": 76
+    },
+    {
       "slug": "pitagoras",
       "titulo": "El teorema de Pitágoras",
       "capitulo": "C12",
       "seccion": "§1",
       "tema": "Teorema de Pitágoras",
       "poster_s": 12
+    },
+    {
+      "slug": "escalera-que-resbala",
+      "titulo": "La escalera que resbala",
+      "capitulo": "C12",
+      "seccion": "§2",
+      "tema": "Calcular con Pitágoras",
+      "poster_s": 52
     },
     {
       "slug": "a-escuadra",
@@ -344,6 +416,14 @@
       "seccion": "§4",
       "tema": "Raíz de 2",
       "poster_s": 24
+    },
+    {
+      "slug": "de-la-tira-al-circulo",
+      "titulo": "De la tira al círculo",
+      "capitulo": "C13",
+      "seccion": "§4.1",
+      "tema": "Gráfico de sectores",
+      "poster_s": 78
     },
     {
       "slug": "juntar-dos-grupos",
@@ -370,12 +450,28 @@
       "poster_s": 60
     },
     {
+      "slug": "girar-la-ruleta",
+      "titulo": "Girar la ruleta",
+      "capitulo": "C14",
+      "seccion": "§2",
+      "tema": "Resultados equiprobables",
+      "poster_s": 8
+    },
+    {
       "slug": "dos-dados",
       "titulo": "Dos dados, 36 casillas",
       "capitulo": "C14",
       "seccion": "§4",
       "tema": "Resultados equiprobables",
       "poster_s": 102
+    },
+    {
+      "slug": "dos-tiros-de-moneda",
+      "titulo": "El error de d'Alembert",
+      "capitulo": "C14",
+      "seccion": "§4.1",
+      "tema": "Contar resultados que pesan lo mismo",
+      "poster_s": 94
     },
     {
       "slug": "frecuencia-probabilidad",
