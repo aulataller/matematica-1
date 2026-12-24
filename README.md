@@ -87,3 +87,16 @@ página propia, y los códigos QR del libro apuntan a esas páginas:
 
 Para reemplazar un video ya impreso en el libro se sobrescribe el MP4 con el mismo
 slug: el QR sigue funcionando. Nunca cambiar ni borrar un slug que ya está en un QR impreso.
+
+## Actividades para mover figuras
+
+Cuatro páginas que abre el QR impreso al lado de cada recuadro "Con un programa de geometría". Las direcciones quedan impresas: no se cambian.
+
+| Actividad | Libro | Dirección |
+|---|---|---|
+| Dos circunferencias que se mueven | C10 §3 | `/g/circunferencias/` |
+| Un punto sobre la mediatriz | C10 §5 | `/g/mediatriz/` |
+| Un paralelogramo que no se desarma | C11 §3.1 | `/g/paralelogramo/` |
+| Mover un vértice | C11 §3.2 | `/g/vertice/` |
+
+`g/g.js` y `g/g.css` son comunes; cada carpeta tiene su `actividad.js`. No usan programas ni servicios externos, salvo las letras de Google Fonts.
