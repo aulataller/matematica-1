@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'piezas', t: 'Paralelogramo y triángulo', sec: 'Secciones 3.1 y 3.2', pag: '166 a 168', antes: ['rectangulo'],
+      id: 'piezas', t: 'Paralelogramo y triángulo', sec: 'Secciones 3.1 y 3.2', pag: '165 a 167', antes: ['rectangulo'],
       meta: 'Encontrar las fórmulas moviendo piezas y usar bien la altura.',
       esencial: [
         ['Mover una pieza no cambia el área.', ''],
@@ -271,7 +271,7 @@ return {
       ]
     },
     {
-      id: 'circulo', t: 'Circunferencia y círculo', sec: 'Sección 3.4', pag: '169 a 171', antes: ['piezas'],
+      id: 'circulo', t: 'Circunferencia y círculo', sec: 'Sección 3.4', pag: '169 y 170', antes: ['piezas'],
       meta: 'Calcular el largo de una circunferencia y el área de un círculo, sabiendo qué es π.',
       esencial: [
         ['En toda circunferencia, el largo dividido el diámetro da lo mismo.', `Ese número es ${PI}, un poco más de 3: ${m(`${PI} ≈ 3,14`)}.`],

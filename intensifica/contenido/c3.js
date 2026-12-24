@@ -79,7 +79,7 @@ return {
       ]
     },
     {
-      id: 'multiplos', t: 'Operar con múltiplos', sec: 'Secciones 3 a 5', pag: '44 a 47', antes: ['general'],
+      id: 'multiplos', t: 'Operar con múltiplos', sec: 'Secciones 3 a 5', pag: '45 a 47', antes: ['general'],
       meta: 'Explicar por qué al sumar, restar o repetir múltiplos se obtienen múltiplos.',
       esencial: [
         ['La suma de dos múltiplos de 6 es múltiplo de 6.', `Juntamos bandejas de 6 sin desarmarlas: ${m('4 × 6 + 2 × 6 = (4 + 2) × 6')}.`],
@@ -210,7 +210,7 @@ return {
       ]
     },
     {
-      id: 'formulas', t: 'Fórmulas para contar', sec: 'Secciones 7 y 8', pag: '50 a 53', antes: [],
+      id: 'formulas', t: 'Fórmulas para contar', sec: 'Secciones 7 y 8', pag: '50 a 52', antes: [],
       meta: 'Escribir una fórmula, usarla y decir qué valores puede tomar la letra.',
       esencial: [
         ['Una fórmula cuenta sin dibujar.', `Una tira de ${N} cuadrados usa ${m(`3 × ${N} + 1`)} varillas.`],

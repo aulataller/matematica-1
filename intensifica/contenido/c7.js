@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'calcular', t: 'Cálculo de un valor desconocido', sec: 'Sección 2', pag: '110 a 112', antes: ['reconocer'],
+      id: 'calcular', t: 'Cálculo de un valor desconocido', sec: 'Sección 2', pag: '111 y 112', antes: ['reconocer'],
       meta: 'Usar tres caminos y elegir el más corto en cada caso.',
       esencial: [
         ['Por cuántas veces.', '12 m son 4 veces 3 m, así que cuestan 4 veces más.'],

@@ -218,7 +218,7 @@ return {
       ]
     },
     {
-      id: 'recta', t: 'La recta de la proporcionalidad', sec: 'Sección 3', pag: '126 a 128', antes: ['funcion'],
+      id: 'recta', t: 'La recta de la proporcionalidad', sec: 'Sección 3', pag: '127 y 128', antes: ['funcion'],
       meta: 'Explicar por qué el gráfico de una proporcionalidad es una recta que pasa por el origen.',
       esencial: [
         [`En ${m(`${Y} = ${K}${x}`)}, avanzar 1 sube siempre ${K}.`, 'Cada escalón es una copia del anterior, corrida.'],
@@ -283,7 +283,7 @@ return {
       ]
     },
     {
-      id: 'escala', t: 'Cuando la escala engaña', sec: 'Sección 5', pag: '129 a 131', antes: ['proceso'],
+      id: 'escala', t: 'Cuando la escala engaña', sec: 'Sección 5', pag: '130 y 131', antes: ['proceso'],
       meta: 'Leer los números de los ejes antes de creerle al dibujo.',
       esencial: [
         ['Los mismos datos pueden parecer un gran cambio o casi nada.', 'Depende de la escala del eje.'],
