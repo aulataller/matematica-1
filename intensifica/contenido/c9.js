@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'datos', t: 'Función lineal a partir de dos puntos', sec: 'Sección 3', pag: '137 a 139', antes: ['usar', 'pendiente'],
+      id: 'datos', t: 'Función lineal a partir de dos puntos', sec: 'Sección 3', pag: '137 y 138', antes: ['usar', 'pendiente'],
       meta: 'Reconstruir la regla: primero la pendiente, después la parte fija.',
       esencial: [
         ['Primero, la pendiente.', 'Con los cambios entre los dos datos.'],
@@ -273,7 +273,7 @@ return {
       ]
     },
     {
-      id: 'baja', t: 'Función lineal con pendiente negativa', sec: 'Sección 4', pag: '139 a 141', antes: ['pendiente'], neg: true,
+      id: 'baja', t: 'Función lineal con pendiente negativa', sec: 'Sección 4', pag: '139 y 140', antes: ['pendiente'], neg: true,
       meta: 'Interpretar una pendiente negativa y resolver con ella.',
       esencial: [
         ['Si la salida baja, la pendiente es negativa.', `Un tanque que pierde 2 L por minuto tiene pendiente −2.`],

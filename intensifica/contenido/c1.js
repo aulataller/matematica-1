@@ -6,7 +6,7 @@ const desc = k => cif(k).map((c, i, l) => c * 10 ** (l.length - 1 - i)).filter(B
 return {
   num: 1, titulo: 'Números naturales: representación y operaciones', corto: 'números naturales',
   mapa: [['valor'], ['sumar'], ['restar', 'multiplicar'], ['dividir']],
-  fuera: 'Cantidad y orden (sección 1, página 7) y las cuentas con horas y minutos (sección 2.4, página 10) no están en esta ruta: si entran, estudialas del libro.',
+  fuera: 'Cantidad y orden (sección 1, página 7) y las cuentas con horas y minutos (sección 2.4, páginas 10 y 11) no están en esta ruta: si entran, estudialas del libro.',
   pregunta: '¿por qué podemos confiar en las cuentas que aprendimos en la primaria?',
 
   temas: [
@@ -134,7 +134,7 @@ return {
       ]
     },
     {
-      id: 'restar', t: 'Restar', sec: 'Sección 3.2', pag: '12 y 13', antes: ['sumar'],
+      id: 'restar', t: 'Restar', sec: 'Sección 3.2', pag: '13 y 14', antes: ['sumar'],
       meta: 'Desarmar grupos cuando no alcanza y comprobar con una suma.',
       esencial: [
         ['Si en un lugar no alcanza, desarmamos un grupo del lugar de la izquierda.', 'Una decena se cambia por 10 unidades; una centena, por 10 decenas.'],
