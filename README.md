@@ -100,3 +100,9 @@ Cuatro páginas que abre el QR impreso al lado de cada recuadro "Con un programa
 | Mover un vértice | C11 §3.2 | `/g/vertice/` |
 
 `g/g.js` y `g/g.css` son comunes; cada carpeta tiene su `actividad.js`. No usan programas ni servicios externos, salvo las letras de Google Fonts.
+
+## Ejercicios
+
+`ejercicios/N/` tiene los ejercicios con gráficos del capítulo N: la página, la hoja para imprimir y las respuestas.
+El QR de la primera página de cada capítulo del libro abre `https://aperisse.com.ar/matematica-1/ejercicios/N/`:
+esas direcciones van impresas y no se cambian.
