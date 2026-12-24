@@ -291,7 +291,7 @@ return {
       ]
     },
     {
-      id: 'dividir', t: 'Dividir y combinar', sec: 'Sección 3.6', pag: '70 y 71', antes: ['restar', 'multiplicar'],
+      id: 'dividir', t: 'Dividir y combinar', sec: 'Sección 3.6', pag: '70 a 72', antes: ['restar', 'multiplicar'],
       meta: 'Decidir el signo de un cociente, comprobarlo y resolver cuentas combinadas.',
       esencial: [
         ['Dividir es buscar el factor que falta.', `${m('(−21) ÷ 3 = −7')}, porque ${m('3 × (−7) = −21')}.`],
