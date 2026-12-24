@@ -5,14 +5,14 @@ const tira = (k, rot = `Tira de ${k} cuadrados`) => { const l = Math.min(44, 300
 const mult = (a, k) => Array.from({ length: k }, (_, i) => a * (i + 1));
 const por = (a, s = N) => `${a} × ${s}`;
 return {
-  num: 3, titulo: 'Regularidades y generalización: de los números a las fórmulas', corto: 'regularidades y fórmulas',
+  num: 3, titulo: 'Regularidades y generalización: múltiplos y fórmulas', corto: 'regularidades y fórmulas',
   mapa: [['general', 'formulas'], ['multiplos', 'equivalencia'], ['comunes']],
   previo: 'Este capítulo usa los <a href="#2/divisores">múltiplos y divisores</a> y la <a href="#2/propiedades">propiedad distributiva</a>, los dos del capítulo 2.',
   pregunta: '¿alcanza con probar muchos casos para estar seguro de que algo vale siempre?',
 
   temas: [
     {
-      id: 'general', t: 'Ejemplos y argumentos', sec: 'Secciones 1 y 2', pag: '42 a 44', antes: [],
+      id: 'general', t: 'Ejemplos y argumentos', sec: 'Secciones 1 y 2', pag: '44 a 46', antes: [],
       meta: 'Refutar con un contraejemplo y justificar con un argumento que valga para todos los casos.',
       esencial: [
         ['Una afirmación general tiene una condición y una conclusión.', '"Si es múltiplo de 2 (condición), es múltiplo de 4 (conclusión)".'],
@@ -79,7 +79,7 @@ return {
       ]
     },
     {
-      id: 'multiplos', t: 'Operar con múltiplos', sec: 'Secciones 3 a 5', pag: '44 a 47', antes: ['general'],
+      id: 'multiplos', t: 'Operar con múltiplos', sec: 'Secciones 3 a 5', pag: '46 a 49', antes: ['general'],
       meta: 'Explicar por qué al sumar, restar o repetir múltiplos se obtienen múltiplos.',
       esencial: [
         ['La suma de dos múltiplos de 6 es múltiplo de 6.', `Juntamos bandejas de 6 sin desarmarlas: ${m('4 × 6 + 2 × 6 = (4 + 2) × 6')}.`],
@@ -146,7 +146,7 @@ return {
       ]
     },
     {
-      id: 'comunes', t: 'Múltiplos y divisores comunes', sec: 'Sección 6', pag: '48 a 50', antes: ['multiplos'],
+      id: 'comunes', t: 'Mínimo común múltiplo y máximo común divisor', sec: 'Sección 6', pag: '50 a 52', antes: ['multiplos'],
       meta: 'Encontrar el mcm y el mcd, y decidir cuál sirve en cada problema.',
       esencial: [
         ['El mcm es el menor múltiplo positivo que comparten.', 'Sirve para saber cuándo vuelven a coincidir dos cosas que se repiten.'],
@@ -210,7 +210,7 @@ return {
       ]
     },
     {
-      id: 'formulas', t: 'Fórmulas para contar', sec: 'Secciones 7 y 8', pag: '50 a 53', antes: [],
+      id: 'formulas', t: 'Fórmulas para contar', sec: 'Secciones 7 y 8', pag: '52 a 55', antes: [],
       meta: 'Escribir una fórmula, usarla y decir qué valores puede tomar la letra.',
       esencial: [
         ['Una fórmula cuenta sin dibujar.', `Una tira de ${N} cuadrados usa ${m(`3 × ${N} + 1`)} varillas.`],
@@ -277,7 +277,7 @@ return {
       ]
     },
     {
-      id: 'equivalencia', t: 'Expresiones equivalentes y ecuaciones', sec: 'Secciones 9 y 10', pag: '53 a 56', antes: ['formulas'],
+      id: 'equivalencia', t: 'Expresiones equivalentes y ecuaciones', sec: 'Secciones 9 y 10', pag: '55 a 58', antes: ['formulas'],
       meta: 'Transformar una expresión sin cambiar su valor y buscar qué número cumple una igualdad.',
       esencial: [
         ['Dos expresiones son equivalentes si dan lo mismo para todos los valores.', `${m(`2 × (${N} + 3)`)} y ${m(`2 × ${N} + 6`)}: la razón es la distributiva.`],

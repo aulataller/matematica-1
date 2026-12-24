@@ -8,15 +8,15 @@ const mediana = l => { const o = orden(l), k = o.length; return k % 2 ? o[(k - 1
 // Gráfico de sectores: partes en unidades enteras
 const sectores = (partes, nombres) => { const N = suma(partes), z = ['g', 'cl', 'b', 'g']; let a = 90, s = ''; partes.forEach((v, i) => { const b = a - v * 360 / N, q = (t, r) => [170 + r * Math.cos(t * Math.PI / 180), 72 - r * Math.sin(t * Math.PI / 180)].map(u => +u.toFixed(1)); s += `<path class="${z[i]}" d="M170 72L${q(a, 62)}A62 62 0 ${v * 360 / N > 180 ? 1 : 0} 1 ${q(b, 62)}Z"/>`; const c = q((a + b) / 2, 36); s += T(c[0], c[1] + 5, nombres[i], 'f'); a = b; }); return svg(340, 144, s, 'Gráfico de sectores'); };
 return {
-  num: 13, titulo: 'Datos y gráficos: contar sin perder la fuente', corto: 'estadística',
+  num: 13, titulo: 'Estadística: gráficos, media, moda y mediana', corto: 'estadística',
   mapa: [['contar'], ['barras', 'partes'], ['alcance', 'media'], ['mediana']],
-  fuera: 'Los pictogramas (sección 3.2, página 182) no tienen ficha propia: si entran, estudialos del libro.',
+  fuera: 'Los pictogramas (sección 3.2, página 189) no tienen ficha propia: si entran, estudialos del libro.',
   previo: 'Este capítulo usa el <a href="#7/porcentaje">porcentaje</a> (capítulo 7) y <a href="#5/equivalentes">comparar fracciones</a> (capítulo 5).',
   pregunta: 'de 30 chicos de un curso respondieron 28, y 21 dijeron que sí. ¿Se puede publicar "el 75 % de la escuela dijo que sí"?',
 
   temas: [
     {
-      id: 'contar', t: 'Qué se cuenta', sec: 'Secciones 1 y 2', pag: '180 y 181', antes: [],
+      id: 'contar', t: 'Unidad, variable, población y muestra', sec: 'Secciones 1 y 2', pag: '187 y 188', antes: [],
       meta: 'Nombrar unidad, variable, población y muestra, y armar una tabla de frecuencias.',
       esencial: [
         ['Unidad: lo que se mira de a uno.', 'Cada bicicleta, cada estudiante.'],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'barras', t: 'Gráficos de barras', sec: 'Sección 3', pag: '182 y 183', antes: ['contar'],
+      id: 'barras', t: 'Gráficos de barras', sec: 'Sección 3', pag: '189 y 190', antes: ['contar'],
       meta: 'Leer y dibujar barras que conserven las proporciones.',
       esencial: [
         ['El largo de cada barra es proporcional a su frecuencia.', 'El doble de casos, el doble de largo.'],
@@ -135,7 +135,7 @@ return {
       ]
     },
     {
-      id: 'partes', t: 'Partes de un total y sectores', sec: 'Sección 4', pag: '183 a 185', antes: ['contar'],
+      id: 'partes', t: 'Frecuencia relativa y gráficos de sectores', sec: 'Sección 4', pag: '190 a 192', antes: ['contar'],
       meta: 'Comparar grupos de distinto tamaño y repartir la vuelta completa.',
       esencial: [
         ['La frecuencia relativa es la frecuencia dividida por el total.', `2 de 5: ${m(`${fr(2, 5)} = 0,4`)}, un 40 %.`],
@@ -201,7 +201,7 @@ return {
       ]
     },
     {
-      id: 'alcance', t: 'Qué permite afirmar un registro', sec: 'Sección 5', pag: '185', antes: ['partes'],
+      id: 'alcance', t: 'Conclusiones a partir de una muestra', sec: 'Sección 5', pag: '192 y 193', antes: ['partes'],
       meta: 'Separar lo que los datos dicen de lo que alguien quiere que digan.',
       esencial: [
         ['Describir: qué pasó en lo que se miró.', 'Siempre se puede, con los totales a la vista: "21 de los 28 que respondieron".'],
@@ -255,7 +255,7 @@ return {
       ]
     },
     {
-      id: 'media', t: 'Media y moda', sec: 'Secciones 6.1 y 6.2', pag: '185 a 187', antes: ['partes'],
+      id: 'media', t: 'Media y moda', sec: 'Secciones 6.1 y 6.2', pag: '193 y 194', antes: ['partes'],
       meta: 'Calcular la media como un reparto parejo y encontrar la moda.',
       esencial: [
         ['La media es lo que tendría cada dato si el total se repartiera en partes iguales.', 'Sumás todo y dividís por la cantidad de datos.'],
@@ -319,7 +319,7 @@ return {
       ]
     },
     {
-      id: 'mediana', t: 'La mediana', sec: 'Sección 6.3', pag: '187', antes: ['media'],
+      id: 'mediana', t: 'La mediana', sec: 'Sección 6.3', pag: '194 y 195', antes: ['media'],
       meta: 'Encontrar el valor del medio y elegir qué resumen conviene.',
       esencial: [
         ['Se ordenan los datos de menor a mayor.', 'La mediana es el que queda en el medio.'],
