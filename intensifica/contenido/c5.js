@@ -7,13 +7,13 @@ const igualS = (a, b) => mcd(a, b) > 1 ? ` = ${simple(a, b)}` : '';
 return {
   num: 5, titulo: 'Números racionales: fracciones, decimales y porcentajes', corto: 'fracciones y decimales',
   mapa: [['equivalentes', 'multiplicar'], ['sumar', 'dividir'], ['decimales'], ['exacto']],
-  fuera: 'Las potencias y raíces de fracciones (sección 8, páginas 88 a 91) no están en esta ruta: si entran, estudialas del libro.',
+  fuera: 'Las potencias y raíces de fracciones (sección 8, páginas 89 a 92) no están en esta ruta: si entran, estudialas del libro.',
   previo: 'Este capítulo usa los <a href="#3/comunes">múltiplos comunes</a> (capítulo 3) y el <a href="#1/valor">valor de cada cifra</a> (capítulo 1).',
   pregunta: '¿por qué dos tercios no tiene una escritura decimal exacta?',
 
   temas: [
     {
-      id: 'equivalentes', t: 'Fracciones y equivalentes', sec: 'Secciones 1 y 3', pag: '74, 75 y 77 a 79', antes: [],
+      id: 'equivalentes', t: 'Fracciones y equivalentes', sec: 'Secciones 1 y 3', pag: '75, 76 y 78 a 80', antes: [],
       meta: 'Leer una fracción como reparto y como medida, y escribir el mismo número de otras maneras.',
       esencial: [
         [`El denominador dice en cuántas partes iguales se parte la unidad; el numerador, cuántas tomamos.`, ''],
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'multiplicar', t: 'Multiplicar fracciones', sec: 'Sección 2', pag: '75 a 77', antes: [],
+      id: 'multiplicar', t: 'Multiplicar fracciones', sec: 'Sección 2', pag: '76 a 78', antes: [],
       meta: 'Tomar una parte de otra y anticipar si el resultado es mayor o menor.',
       esencial: [
         ['Multiplicar es tomar una parte de otra.', `${m(`${fr(2, 5)} × ${fr(3, 4)}`)} es dos quintos de tres cuartos.`],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'sumar', t: 'Sumar y restar fracciones', sec: 'Sección 4', pag: '79 a 81', antes: ['equivalentes'],
+      id: 'sumar', t: 'Sumar y restar fracciones', sec: 'Sección 4', pag: '80 a 82', antes: ['equivalentes'],
       meta: 'Buscar un denominador común para poder contar partes del mismo tamaño.',
       esencial: [
         ['Con el mismo denominador, se suman los numeradores.', `${m(`${fr(3, 8)} + ${fr(2, 8)} = ${fr(5, 8)}`)}: tres octavos y dos octavos son cinco octavos.`],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'dividir', t: 'Dividir fracciones', sec: 'Sección 7', pag: '85 a 88', antes: ['multiplicar'],
+      id: 'dividir', t: 'Dividir fracciones', sec: 'Sección 7', pag: '86 a 89', antes: ['multiplicar'],
       meta: 'Entender la división como "cuántas veces entra" y saber por qué se multiplica por el inverso.',
       esencial: [
         ['Dividir es preguntar cuántas veces entra.', `${m(`${fr(2, 3)} ÷ ${fr(1, 6)} = 4`)}: en dos tercios entran cuatro sextos.`],
@@ -272,7 +272,7 @@ return {
       ]
     },
     {
-      id: 'decimales', t: 'Decimales y porcentaje', sec: 'Secciones 5 y 6', pag: '81 a 85', antes: ['sumar'],
+      id: 'decimales', t: 'Decimales y porcentaje', sec: 'Secciones 5 y 6', pag: '82 a 86', antes: ['sumar'],
       meta: 'Leer los lugares después de la coma, ordenar y operar con decimales.',
       esencial: [
         ['Después de la coma vienen décimos, centésimos, milésimos...', `${m(`3,07 = 3 + ${fr(0, 10)} + ${fr(7, 100)}`)}`],
@@ -339,7 +339,7 @@ return {
       ]
     },
     {
-      id: 'exacto', t: '¿Decimal exacto o periódico?', sec: 'Secciones 9 y 10', pag: '92 a 94', antes: ['decimales'],
+      id: 'exacto', t: '¿Decimal exacto o periódico?', sec: 'Secciones 9 y 10', pag: '93 a 95', antes: ['decimales'],
       meta: 'Pasar de fracción a decimal y saber cuándo la división no termina.',
       esencial: [
         ['Para pasar a decimal, buscamos denominador 10, 100 o 1.000.', m(`${fr(7, 20)} = ${fr(35, 100)} = 0,35`)],

@@ -10,13 +10,13 @@ const arbol = (a, hijos) => { const tot = hijos.flat().length, dy = 24, H = tot 
 return {
   num: 14, titulo: 'Azar y probabilidad: espacio muestral y conteo', corto: 'probabilidad',
   mapa: [['azar'], ['repartir', 'contar'], ['dosdados', 'contrario'], ['registro']],
-  fuera: 'El problema de d\'Alembert (sección 4.1, página 203) no tiene ficha propia: si entra, estudialo del libro.',
+  fuera: 'El problema de d\'Alembert (sección 4.1, página 207) no tiene ficha propia: si entra, estudialo del libro.',
   previo: 'Este capítulo usa <a href="#5/equivalentes">fracciones</a> (capítulo 5) y las <a href="#13/partes">frecuencias relativas</a> (capítulo 13).',
   pregunta: 'se tiran dos dados y se suman los puntos. ¿Conviene apostar al 7 o al 12?',
 
   temas: [
     {
-      id: 'azar', t: 'Azar y resultados posibles', sec: 'Sección 1', pag: '198', antes: [],
+      id: 'azar', t: 'Azar y resultados posibles', sec: 'Sección 1', pag: '202', antes: [],
       meta: 'Reconocer un experimento aleatorio y escribir todos sus resultados.',
       esencial: [
         ['Un experimento es aleatorio si tiene más de un resultado posible y ninguno está fijado.', 'Tirar una moneda, sacar una ficha sin mirar.'],
@@ -66,7 +66,7 @@ return {
       ]
     },
     {
-      id: 'repartir', t: 'Calcular una probabilidad', sec: 'Sección 2', pag: '198 a 200', antes: ['azar'],
+      id: 'repartir', t: 'Calcular una probabilidad', sec: 'Sección 2', pag: '202 a 204', antes: ['azar'],
       meta: 'Justificar que los resultados tienen la misma chance y contar los que interesan.',
       esencial: [
         ['Los resultados son equiprobables si tienen la misma chance.', 'Tiene que haber una razón: un dado parejo, papeles iguales.'],
@@ -130,7 +130,7 @@ return {
       ]
     },
     {
-      id: 'contar', t: 'Contar con tablas y árboles', sec: 'Sección 3', pag: '201 y 202', antes: ['azar'],
+      id: 'contar', t: 'Contar con tablas y árboles', sec: 'Sección 3', pag: '205 y 206', antes: ['azar'],
       meta: 'Contar todos los casos sin olvidar ni repetir.',
       esencial: [
         ['Tabla: una elección en las filas y otra en las columnas.', 'Cada casilla es un caso. Se cuentan multiplicando filas por columnas.'],
@@ -193,7 +193,7 @@ return {
       ]
     },
     {
-      id: 'dosdados', t: 'Equiprobabilidad: cuándo vale contar', sec: 'Sección 4', pag: '202 a 204', antes: ['repartir', 'contar'],
+      id: 'dosdados', t: 'Equiprobabilidad: cuándo vale contar', sec: 'Sección 4', pag: '206 a 208', antes: ['repartir', 'contar'],
       meta: 'Buscar resultados que pesen lo mismo y después agruparlos.',
       esencial: [
         ['Las 11 sumas de dos dados no tienen la misma chance.', 'El 2 sale de una sola manera; el 7, de seis.'],
@@ -255,7 +255,7 @@ return {
       ]
     },
     {
-      id: 'contrario', t: 'El contrario de un suceso', sec: 'Subsección 2.2', pag: '200 y 201', antes: ['repartir'],
+      id: 'contrario', t: 'El contrario de un suceso', sec: 'Subsección 2.2', pag: '204 y 205', antes: ['repartir'],
       meta: 'Usar que un suceso y su contrario reparten el 1.',
       esencial: [
         ['El contrario de A reúne todos los resultados que no están en A.', 'El contrario de {3; 6} es {1; 2; 4; 5}.'],
@@ -318,7 +318,7 @@ return {
       ]
     },
     {
-      id: 'registro', t: 'Probabilidad y frecuencia relativa', sec: 'Sección 5', pag: '204', antes: ['dosdados'],
+      id: 'registro', t: 'Probabilidad y frecuencia relativa', sec: 'Sección 5', pag: '208', antes: ['dosdados'],
       meta: 'Distinguir lo que se calcula de lo que pasó.',
       esencial: [
         ['El registro dice qué pasó.', 'La frecuencia relativa: 12 de 18 tiros.'],

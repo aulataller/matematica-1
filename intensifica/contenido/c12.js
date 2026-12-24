@@ -14,7 +14,7 @@ return {
 
   temas: [
     {
-      id: 'teorema', t: 'Qué dice el teorema', sec: 'Sección 1', pag: '177 a 179', antes: [],
+      id: 'teorema', t: 'Qué dice el teorema', sec: 'Sección 1', pag: '181 a 183', antes: [],
       meta: 'Reconocer catetos e hipotenusa y entender qué áreas se comparan.',
       esencial: [
         ['Un triángulo rectángulo tiene un ángulo de 90°.', ''],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'hipotenusa', t: 'Calcular la hipotenusa', sec: 'Sección 2', pag: '179', antes: ['teorema'],
+      id: 'hipotenusa', t: 'Calcular la hipotenusa', sec: 'Sección 2', pag: '183', antes: ['teorema'],
       meta: 'Sumar los cuadrados y encontrar el lado.',
       esencial: [
         ['Escribí el teorema con los datos.', m(`${q(c_)} = ${q(9)} + ${q(12)}`)],
@@ -144,7 +144,7 @@ return {
       ]
     },
     {
-      id: 'cateto', t: 'Calcular un cateto', sec: 'Sección 2', pag: '179 y 180', antes: ['hipotenusa'],
+      id: 'cateto', t: 'Calcular un cateto', sec: 'Sección 2', pag: '183 y 184', antes: ['hipotenusa'],
       meta: 'Plantear la ecuación cuando el dato es la hipotenusa.',
       esencial: [
         ['Fijate si te dan la hipotenusa.', 'Es la escalera, el cable tirante, la diagonal.'],
@@ -209,7 +209,7 @@ return {
       ]
     },
     {
-      id: 'vuelta', t: '¿Está a escuadra?', sec: 'Sección 3', pag: '180 y 181', antes: ['teorema'],
+      id: 'vuelta', t: '¿Está a escuadra?', sec: 'Sección 3', pag: '184 y 185', antes: ['teorema'],
       meta: 'Decidir si un triángulo es rectángulo conociendo solo sus lados.',
       esencial: [
         [`Si ${m(`${q(A)} + ${q(B)} = ${q(c_)}`)}, el ángulo opuesto a ${c_} es recto.`, 'Es el recíproco del teorema.'],
@@ -264,7 +264,7 @@ return {
       ]
     },
     {
-      id: 'raiz', t: 'La diagonal que no es una fracción', sec: 'Sección 4', pag: '181 a 184', antes: ['hipotenusa'],
+      id: 'raiz', t: 'La diagonal que no es una fracción', sec: 'Sección 4', pag: '185 a 188', antes: ['hipotenusa'],
       meta: 'Distinguir √2 de sus aproximaciones y ubicarlo entre decimales.',
       esencial: [
         [`Con catetos de 1, la hipotenusa mide ${m(raiz(2))}.`, `Es el número positivo cuyo cuadrado es 2.`],

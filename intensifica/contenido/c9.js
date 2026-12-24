@@ -13,7 +13,7 @@ return {
 
   temas: [
     {
-      id: 'fija', t: 'Función lineal y ordenada al origen', sec: 'Sección 1', pag: '136 y 137', antes: [],
+      id: 'fija', t: 'Función lineal y ordenada al origen', sec: 'Sección 1', pag: '137 y 138', antes: [],
       meta: `Reconocer una función lineal y saber qué cuentan ${a_} y ${b_}.`,
       esencial: [
         ['Una función lineal junta dos partes.', `${m(`${Y} = ${a_}${x} + ${b_}`)}: una crece en proporción y la otra queda fija.`],
@@ -79,7 +79,7 @@ return {
       ]
     },
     {
-      id: 'usar', t: 'Usar la regla y volver al problema', sec: 'Secciones 1 y 3', pag: '137 y 140', antes: ['fija'],
+      id: 'usar', t: 'Usar la regla y volver al problema', sec: 'Secciones 1 y 3', pag: '138 y 141', antes: ['fija'],
       meta: 'Encontrar una salida, una entrada, y decidir si la respuesta tiene sentido.',
       esencial: [
         ['Si conocés la entrada, reemplazás.', `En ${m(`${Y} = 3${x} + 5`)}, con 4 da ${m('3 · 4 + 5 = 17')}.`],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'pendiente', t: 'La pendiente', sec: 'Sección 2', pag: '137 a 139', antes: ['fija'],
+      id: 'pendiente', t: 'La pendiente', sec: 'Sección 2', pag: '138 a 140', antes: ['fija'],
       meta: 'Calcular cuánto cambia la salida por cada unidad de entrada.',
       esencial: [
         ['La pendiente compara dos cambios.', m(`${a_} = ${fr('cambio de la salida', 'cambio de la entrada')}`)],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'datos', t: 'Función lineal a partir de dos puntos', sec: 'Sección 3', pag: '139 a 141', antes: ['usar', 'pendiente'],
+      id: 'datos', t: 'Función lineal a partir de dos puntos', sec: 'Sección 3', pag: '140 a 142', antes: ['usar', 'pendiente'],
       meta: 'Reconstruir la regla: primero la pendiente, después la parte fija.',
       esencial: [
         ['Primero, la pendiente.', 'Con los cambios entre los dos datos.'],
@@ -273,7 +273,7 @@ return {
       ]
     },
     {
-      id: 'baja', t: 'Función lineal con pendiente negativa', sec: 'Sección 4', pag: '141 a 143', antes: ['pendiente'], neg: true,
+      id: 'baja', t: 'Función lineal con pendiente negativa', sec: 'Sección 4', pag: '142 a 144', antes: ['pendiente'], neg: true,
       meta: 'Interpretar una pendiente negativa y resolver con ella.',
       esencial: [
         ['Si la salida baja, la pendiente es negativa.', `Un tanque que pierde 2 L por minuto tiene pendiente −2.`],

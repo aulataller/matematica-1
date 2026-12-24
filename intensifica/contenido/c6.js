@@ -15,7 +15,7 @@ return {
 
   temas: [
     {
-      id: 'igual', t: 'Qué dice el signo igual', sec: 'Sección 1', pag: '100', antes: [],
+      id: 'igual', t: 'Qué dice el signo igual', sec: 'Sección 1', pag: '101', antes: [],
       meta: 'Leer el igual como "valen lo mismo" y no como "el resultado es".',
       esencial: [
         ['El igual dice que los dos lados nombran el mismo número.', m('5 + 3 = 6 + 2')],
@@ -70,7 +70,7 @@ return {
       ]
     },
     {
-      id: 'una', t: 'Ecuaciones con una operación', sec: 'Secciones 2 y 3', pag: '100 a 104', antes: ['igual'],
+      id: 'una', t: 'Ecuaciones con una operación', sec: 'Secciones 2 y 3', pag: '101 a 105', antes: ['igual'],
       meta: 'Dejar sola la incógnita haciendo lo mismo en los dos miembros.',
       esencial: [
         [`La incógnita ${x} es un número que todavía no conocemos.`, 'Podés imaginarlo como una caja cerrada.'],
@@ -144,7 +144,7 @@ return {
       ]
     },
     {
-      id: 'segundo', t: 'La incógnita como segundo término', sec: 'Sección 4', pag: '104 a 106', antes: ['una'],
+      id: 'segundo', t: 'La incógnita como segundo término', sec: 'Sección 4', pag: '105 a 107', antes: ['una'],
       meta: 'Resolver cuando se resta la incógnita o se divide por ella, y comprobar siempre.',
       esencial: [
         [`En ${m(`10 − ${x} = 3`)}, ${x} es lo que se quita.`, `Sumamos ${x} en los dos miembros: ${m(`10 = 3 + ${x}`)}.`],
@@ -209,7 +209,7 @@ return {
       ]
     },
     {
-      id: 'dos', t: 'Incógnita en los dos miembros', sec: 'Sección 5', pag: '106 y 107', antes: ['una'],
+      id: 'dos', t: 'Incógnita en los dos miembros', sec: 'Sección 5', pag: '107 y 108', antes: ['una'],
       meta: 'Quitar incógnitas de los dos lados hasta llegar a una ecuación conocida.',
       esencial: [
         [`${x} es un número, así que se puede restar en los dos miembros.`, 'Es como quitar una caja igual de cada plato.'],
@@ -274,7 +274,7 @@ return {
       ]
     },
     {
-      id: 'cuantas', t: '¿Cuántas soluciones tiene?', sec: 'Subsección 5.1', pag: '107 y 108', antes: ['dos'],
+      id: 'cuantas', t: '¿Cuántas soluciones tiene?', sec: 'Subsección 5.1', pag: '108 y 109', antes: ['dos'],
       meta: 'Reconocer ecuaciones que no tienen solución y otras que se cumplen siempre.',
       esencial: [
         ['A veces, al operar en los dos miembros, la incógnita desaparece.', ''],
