@@ -28,7 +28,7 @@ sup{line-height:0;font-size:.7em}
 .fosf{stroke:#1a1a1a;stroke-width:2.6;stroke-linecap:round}
 svg i{font-style:italic}
 .fondo{fill:#fff}
-/* Estética de Intensificá, con el color del Bloque II. Las figuras van en una tinta. */
+/* Estética de Intensificá, con el color del Bloque II. Los colores de las figuras, en color.css. */
 :root{color-scheme:only light;--c:#c0267f;--co:#8a1559;--cs:#ffe4f2;--cm:#ffafd6;--t:#2b2f3a;--g:#5f6675}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-padding-top:12px}
@@ -52,8 +52,17 @@ article p{margin:0 0 8px}ol{list-style:none;counter-reset:i;margin:10px 0 0;padd
 
 /* Situación problemática: con título propio y fondo del color del bloque */
 .sit{background:var(--cs);border-color:var(--cm)}.sit h4{font:600 21px/1.2 Fredoka,sans-serif;color:var(--co);margin:0 0 6px}.sit .fig{background:#fff;border-radius:14px;padding:10px 8px;margin:10px 0}
-:root{--c:#c0267f;--co:#8a1559;--cs:#ffe4f2;--cm:#ffafd6}</style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ray" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fff"/><path d="M0 0V6" stroke="#1a1a1a" stroke-width="1.6"/></pattern></defs></svg>
+
+/* Figuras a color, solo en la página: las hojas para imprimir siguen en una tinta. Si cambia un color de relleno, cambiar su nombre en aColor (armar.js). */
+.cua{stroke:#dfe4ee}.guia{stroke:var(--d)}.corte{stroke:var(--d);stroke-width:2}
+.traz{stroke:var(--c);stroke-width:2.6}.s2{stroke:var(--d)}.s3{stroke:#00907c}.s4{stroke:#6a4ce2}.s5{stroke:#a86b00}
+.pto{fill:var(--co)}.hueco{stroke:var(--d);stroke-width:2.4}.grueso{stroke:var(--co)}.barra{fill:var(--c)}.arco{stroke:var(--d);stroke-width:1.7}
+.gc{fill:#b9dcff}.gm{fill:#ffa94d}.go{fill:#a48df5}.gr{fill:#cdf2dc}.pieza{fill:#8a6cf055;stroke:#4a2fc0}.tapa{fill:#ffedb3}.agua{fill:#a5dbff}.casilla{fill:var(--cs);stroke:var(--c)}
+.b10{fill:#a9ecc6}.b1{fill:#ffc078}.mercurio{fill:#e03131}.fosf{stroke:#c2480a}
+.cubo .bl{fill:#e6f3ff}.cubo .gc{fill:#a8d3ff}.cubo .gm{fill:#6cb1f5}
+th{background:var(--cm)}th,td{border-color:var(--c)}td b{color:var(--co)}
+:root{--c:#c0267f;--co:#8a1559;--cs:#ffe4f2;--cm:#ffafd6;--d:#2563eb}</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="ray" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#d8f6ef"/><path d="M0 0V6" stroke="#00907c" stroke-width="1.6"/></pattern></defs></svg>
 <header><p>Matemática 1 · Capítulo 6</p><h1>Ejercicios 6</h1><p>Ecuaciones con una incógnita</p></header>
 <main id="ejercicios">
 <p class="guia">Resolvé en tu carpeta.</p>
