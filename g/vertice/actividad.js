@@ -7,9 +7,9 @@ const VERTICE = (() => {
     inicio(e) { e.x = -1.6; },
     asas: {
       C: {
-        nombre: 'Vértice C', en: C, salto: .25,
-        // De a veinteavos; en el medio se detiene.
-        mover(e, p, g, paso, tecla) { const k = g.caja(20); let x = Math.round(entre(p.x, k.x0, k.x1) * 20) / 20; if (!tecla && Math.abs(x) < .2) x = 0; e.x = x; }
+        nombre: 'Vértice C', en: C, salto: .2,
+        // De a veinteavos; en el medio se detiene, también con las flechas del teclado.
+        mover(e, p, g, paso, tecla) { const k = g.caja(20); let x = Math.round(entre(p.x, k.x0, k.x1) * 20) / 20; if (Math.abs(x) < (tecla ? .11 : .2)) x = 0; e.x = x; }
       }
     },
     dibujo(e, g) {
