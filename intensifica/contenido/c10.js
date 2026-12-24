@@ -17,7 +17,7 @@ const g = '°';
 return {
   num: 10, titulo: 'Geometría plana: construcciones y congruencia', corto: 'lugares y triángulos',
   mapa: [['angulos', 'lugar'], ['suma', 'triangulo'], ['criterios'], ['equidistan']],
-  fuera: 'La elipse (sección 3.2, páginas 149 y 150), los polígonos regulares (sección 6.2, páginas 155 a 157) y el recíproco de la propiedad de la bisectriz (sección 8.2, páginas 158 y 159) no están en esta ruta: si entran, estudialos del libro.',
+  fuera: 'La elipse (sección 3.2, páginas 149 y 150), los polígonos regulares (sección 6.2, páginas 155 a 157) y el recíproco de la propiedad de la bisectriz (sección 8.2, páginas 159 y 160) no están en esta ruta: si entran, estudialos del libro.',
   previo: 'Para este capítulo conviene tener regla, compás y transportador. Usa <a href="#6/una">ecuaciones</a> sencillas (capítulo 6).',
   pregunta: 'un taller hace una placa triangular y otro tiene que fabricar una igual. ¿Qué datos alcanza con enviarle?',
 

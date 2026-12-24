@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'piezas', t: 'Paralelogramo y triángulo', sec: 'Secciones 3.1 y 3.2', pag: '165 a 168', antes: ['rectangulo'],
+      id: 'piezas', t: 'Paralelogramo y triángulo', sec: 'Secciones 3.1 y 3.2', pag: '166 a 168', antes: ['rectangulo'],
       meta: 'Encontrar las fórmulas moviendo piezas y usar bien la altura.',
       esencial: [
         ['Mover una pieza no cambia el área.', ''],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'cuerpos', t: 'Desarrollos y área total', sec: 'Sección 4.1', pag: '171 a 173', antes: ['rectangulo'],
+      id: 'cuerpos', t: 'Desarrollos y área total', sec: 'Sección 4.1', pag: '172 y 173', antes: ['rectangulo'],
       meta: 'Desplegar una caja y calcular cuánto material la cubre.',
       esencial: [
         ['Un prisma recto tiene dos bases iguales y caras laterales rectangulares.', 'Una caja es un prisma con todas sus caras rectangulares.'],

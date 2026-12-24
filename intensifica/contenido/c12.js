@@ -14,7 +14,7 @@ return {
 
   temas: [
     {
-      id: 'teorema', t: 'Qué dice el teorema', sec: 'Sección 1', pag: '178 a 180', antes: [],
+      id: 'teorema', t: 'Qué dice el teorema', sec: 'Sección 1', pag: '178 y 179', antes: [],
       meta: 'Reconocer catetos e hipotenusa y entender qué áreas se comparan.',
       esencial: [
         ['Un triángulo rectángulo tiene un ángulo de 90°.', ''],
@@ -264,7 +264,7 @@ return {
       ]
     },
     {
-      id: 'raiz', t: 'La diagonal que no es una fracción', sec: 'Sección 4', pag: '182 a 185', antes: ['hipotenusa'],
+      id: 'raiz', t: 'La diagonal que no es una fracción', sec: 'Sección 4', pag: '183 a 185', antes: ['hipotenusa'],
       meta: 'Distinguir √2 de sus aproximaciones y ubicarlo entre decimales.',
       esencial: [
         [`Con catetos de 1, la hipotenusa mide ${m(raiz(2))}.`, `Es el número positivo cuyo cuadrado es 2.`],

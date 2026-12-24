@@ -201,7 +201,7 @@ return {
       ]
     },
     {
-      id: 'alcance', t: 'Conclusiones a partir de una muestra', sec: 'Sección 5', pag: '193 y 194', antes: ['partes'],
+      id: 'alcance', t: 'Conclusiones a partir de una muestra', sec: 'Sección 5', pag: '193', antes: ['partes'],
       meta: 'Separar lo que los datos dicen de lo que alguien quiere que digan.',
       esencial: [
         ['Describir: qué pasó en lo que se miró.', 'Siempre se puede, con los totales a la vista: "21 de los 28 que respondieron".'],

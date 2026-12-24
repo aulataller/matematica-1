@@ -20,7 +20,7 @@ return {
 
   temas: [
     {
-      id: 'puntos', t: 'Ubicar puntos en el plano', sec: 'Sección 1', pag: '121 a 124', antes: [],
+      id: 'puntos', t: 'Ubicar puntos en el plano', sec: 'Sección 1', pag: '121 a 123', antes: [],
       neg: true,
       meta: 'Leer y escribir coordenadas, y leer ejes con unidades.',
       esencial: [

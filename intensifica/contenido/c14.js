@@ -10,7 +10,7 @@ const arbol = (a, hijos) => { const tot = hijos.flat().length, dy = 24, H = tot 
 return {
   num: 14, titulo: 'Azar y probabilidad: espacio muestral y conteo', corto: 'probabilidad',
   mapa: [['azar'], ['repartir', 'contar'], ['dosdados', 'contrario'], ['registro']],
-  fuera: 'El problema de d\'Alembert (sección 4.1, página 204) no tiene ficha propia: si entra, estudialo del libro.',
+  fuera: 'El problema de d\'Alembert (sección 4.1, páginas 203 y 204) no tiene ficha propia: si entra, estudialo del libro.',
   previo: 'Este capítulo usa <a href="#5/equivalentes">fracciones</a> (capítulo 5) y las <a href="#13/partes">frecuencias relativas</a> (capítulo 13).',
   pregunta: 'se tiran dos dados y se suman los puntos. ¿Conviene apostar al 7 o al 12?',
 
@@ -66,7 +66,7 @@ return {
       ]
     },
     {
-      id: 'repartir', t: 'Calcular una probabilidad', sec: 'Sección 2', pag: '199 a 201', antes: ['azar'],
+      id: 'repartir', t: 'Calcular una probabilidad', sec: 'Sección 2', pag: '200 y 201', antes: ['azar'],
       meta: 'Justificar que los resultados tienen la misma chance y contar los que interesan.',
       esencial: [
         ['Los resultados son equiprobables si tienen la misma chance.', 'Tiene que haber una razón: un dado parejo, papeles iguales.'],
@@ -193,7 +193,7 @@ return {
       ]
     },
     {
-      id: 'dosdados', t: 'Equiprobabilidad: cuándo vale contar', sec: 'Sección 4', pag: '203 a 205', antes: ['repartir', 'contar'],
+      id: 'dosdados', t: 'Equiprobabilidad: cuándo vale contar', sec: 'Sección 4', pag: '203 y 204', antes: ['repartir', 'contar'],
       meta: 'Buscar resultados que pesen lo mismo y después agruparlos.',
       esencial: [
         ['Las 11 sumas de dos dados no tienen la misma chance.', 'El 2 sale de una sola manera; el 7, de seis.'],
@@ -318,7 +318,7 @@ return {
       ]
     },
     {
-      id: 'registro', t: 'Probabilidad y frecuencia relativa', sec: 'Sección 5', pag: '205', antes: ['dosdados'],
+      id: 'registro', t: 'Probabilidad y frecuencia relativa', sec: 'Sección 5', pag: '204 y 205', antes: ['dosdados'],
       meta: 'Distinguir lo que se calcula de lo que pasó.',
       esencial: [
         ['El registro dice qué pasó.', 'La frecuencia relativa: 12 de 18 tiros.'],
