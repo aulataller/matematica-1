@@ -274,7 +274,7 @@ return {
       ]
     },
     {
-      id: 'cuantas', t: '¿Cuántas soluciones tiene?', sec: 'Subsección 5.1', pag: '104 y 105', antes: ['dos'],
+      id: 'cuantas', t: '¿Cuántas soluciones tiene?', sec: 'Subsección 5.1', pag: '105', antes: ['dos'],
       meta: 'Reconocer ecuaciones que no tienen solución y otras que se cumplen siempre.',
       esencial: [
         ['A veces, al operar en los dos miembros, la incógnita desaparece.', ''],

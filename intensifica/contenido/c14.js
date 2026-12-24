@@ -10,7 +10,7 @@ const arbol = (a, hijos) => { const tot = hijos.flat().length, dy = 24, H = tot 
 return {
   num: 14, titulo: 'Azar y probabilidad: espacio muestral y conteo', corto: 'probabilidad',
   mapa: [['azar'], ['repartir', 'contar'], ['dosdados', 'contrario'], ['registro']],
-  fuera: 'El problema de d\'Alembert (sección 4.1, páginas 203 y 204) no tiene ficha propia: si entra, estudialo del libro.',
+  fuera: 'El problema de d\'Alembert (sección 4.1, página 204) no tiene ficha propia: si entra, estudialo del libro.',
   previo: 'Este capítulo usa <a href="#5/equivalentes">fracciones</a> (capítulo 5) y las <a href="#13/partes">frecuencias relativas</a> (capítulo 13).',
   pregunta: 'se tiran dos dados y se suman los puntos. ¿Conviene apostar al 7 o al 12?',
 
@@ -318,7 +318,7 @@ return {
       ]
     },
     {
-      id: 'registro', t: 'Probabilidad y frecuencia relativa', sec: 'Sección 5', pag: '204 y 205', antes: ['dosdados'],
+      id: 'registro', t: 'Probabilidad y frecuencia relativa', sec: 'Sección 5', pag: '205', antes: ['dosdados'],
       meta: 'Distinguir lo que se calcula de lo que pasó.',
       esencial: [
         ['El registro dice qué pasó.', 'La frecuencia relativa: 12 de 18 tiros.'],

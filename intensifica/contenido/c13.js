@@ -319,7 +319,7 @@ return {
       ]
     },
     {
-      id: 'mediana', t: 'La mediana', sec: 'Sección 6.3', pag: '195 y 196', antes: ['media'],
+      id: 'mediana', t: 'La mediana', sec: 'Sección 6.3', pag: '196 y 197', antes: ['media'],
       meta: 'Encontrar el valor del medio y elegir qué resumen conviene.',
       esencial: [
         ['Se ordenan los datos de menor a mayor.', 'La mediana es el que queda en el medio.'],

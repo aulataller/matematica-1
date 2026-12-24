@@ -150,7 +150,7 @@ return {
       ]
     },
     {
-      id: 'restar', t: 'Restar', sec: 'Sección 2.2', pag: '61 a 63', antes: ['sumar'],
+      id: 'restar', t: 'Restar', sec: 'Sección 2.2', pag: '62 y 63', antes: ['sumar'],
       meta: 'Leer una resta como el cambio que falta y comprobarla con una suma.',
       esencial: [
         [`${m('<i>a</i> − <i>b</i>')} es el cambio que lleva desde <i>b</i> hasta <i>a</i>.`, 'Llegada menos partida.'],
