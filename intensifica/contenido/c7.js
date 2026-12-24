@@ -10,7 +10,7 @@ return {
 
   temas: [
     {
-      id: 'reconocer', t: 'Reconocer una proporcionalidad', sec: 'Sección 1', pag: '112 a 114', antes: [],
+      id: 'reconocer', t: 'Reconocer una proporcionalidad', sec: 'Sección 1', pag: '109 a 111', antes: [],
       meta: 'Decidir si dos cantidades son proporcionales y encontrar la constante.',
       esencial: [
         ['Dos cantidades son proporcionales si una se obtiene multiplicando la otra siempre por el mismo número.', `Ese número es la constante: ${m(`${Y} = ${K}${x}`)}.`],
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'calcular', t: 'Cálculo de un valor desconocido', sec: 'Sección 2', pag: '114 a 116', antes: ['reconocer'],
+      id: 'calcular', t: 'Cálculo de un valor desconocido', sec: 'Sección 2', pag: '111 a 113', antes: ['reconocer'],
       meta: 'Usar tres caminos y elegir el más corto en cada caso.',
       esencial: [
         ['Por cuántas veces.', '12 m son 4 veces 3 m, así que cuestan 4 veces más.'],
@@ -141,7 +141,7 @@ return {
       ]
     },
     {
-      id: 'inversa', t: 'Proporcionalidad inversa', sec: 'Sección 5', pag: '120 y 121', antes: ['reconocer'],
+      id: 'inversa', t: 'Proporcionalidad inversa', sec: 'Sección 5', pag: '117 y 118', antes: ['reconocer'],
       meta: 'Reconocer cuándo lo que se conserva es el producto.',
       esencial: [
         ['Dos cantidades son inversamente proporcionales si su producto es siempre el mismo.', `${m(`${x}${Y} = ${K}`)}`],
@@ -205,7 +205,7 @@ return {
       ]
     },
     {
-      id: 'tasas', t: 'Escalas, tasas y unidades', sec: 'Sección 3', pag: '116 y 117', antes: ['calcular'],
+      id: 'tasas', t: 'Escalas, tasas y unidades', sec: 'Sección 3', pag: '113 y 114', antes: ['calcular'],
       meta: 'Leer una escala, comparar ritmos y cambiar de unidad sin cambiar la cantidad.',
       esencial: [
         ['Una escala 1 : 200 dice que 1 cm del plano son 200 cm reales.', 'La constante es 200.'],
@@ -269,7 +269,7 @@ return {
       ]
     },
     {
-      id: 'porcentaje', t: 'Porcentaje', sec: 'Sección 4', pag: '118 y 119', antes: ['calcular'],
+      id: 'porcentaje', t: 'Porcentaje', sec: 'Sección 4', pag: '115 y 116', antes: ['calcular'],
       meta: 'Calcular la parte, la base y los aumentos o descuentos con una sola cuenta.',
       esencial: [
         ['15 % es 15 de cada 100 de una base.', 'La base es lo que vale 100 %. Buscala antes de hacer cuentas.'],

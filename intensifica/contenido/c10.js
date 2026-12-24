@@ -17,13 +17,13 @@ const g = '°';
 return {
   num: 10, titulo: 'Geometría plana: construcciones y congruencia', corto: 'lugares y triángulos',
   mapa: [['angulos', 'lugar'], ['suma', 'triangulo'], ['criterios'], ['equidistan']],
-  fuera: 'La elipse (sección 3.2, páginas 152 y 153), los polígonos regulares (sección 6.2, páginas 158 a 160) y el recíproco de la propiedad de la bisectriz (sección 8.2, páginas 161 y 162) no están en esta ruta: si entran, estudialos del libro.',
+  fuera: 'La elipse (sección 3.2, páginas 149 y 150), los polígonos regulares (sección 6.2, páginas 155 a 157) y el recíproco de la propiedad de la bisectriz (sección 8.2, páginas 158 y 159) no están en esta ruta: si entran, estudialos del libro.',
   previo: 'Para este capítulo conviene tener regla, compás y transportador. Usa <a href="#6/una">ecuaciones</a> sencillas (capítulo 6).',
   pregunta: 'un taller hace una placa triangular y otro tiene que fabricar una igual. ¿Qué datos alcanza con enviarle?',
 
   temas: [
     {
-      id: 'angulos', t: 'Ángulos y rectas', sec: 'Sección 1', pag: '148 y 149', antes: [],
+      id: 'angulos', t: 'Ángulos y rectas', sec: 'Sección 1', pag: '145 y 146', antes: [],
       meta: 'Clasificar ángulos y calcular los que aparecen cuando se cortan dos rectas.',
       esencial: [
         ['El ángulo es la abertura, no el largo de los lados.', 'Alargar los lados no lo cambia.'],
@@ -89,7 +89,7 @@ return {
       ]
     },
     {
-      id: 'lugar', t: 'Circunferencia, círculo y lugar geométrico', sec: 'Sección 2', pag: '149 y 150', antes: [],
+      id: 'lugar', t: 'Circunferencia, círculo y lugar geométrico', sec: 'Sección 2', pag: '146 y 147', antes: [],
       meta: 'Describir todos los puntos que cumplen una condición.',
       esencial: [
         ['Un lugar geométrico es el conjunto de todos los puntos que cumplen una condición, y solo de ellos.', ''],
@@ -144,7 +144,7 @@ return {
       ]
     },
     {
-      id: 'suma', t: 'Los ángulos de un triángulo', sec: 'Sección 6', pag: '157 y 158', antes: ['angulos'],
+      id: 'suma', t: 'Los ángulos de un triángulo', sec: 'Sección 6', pag: '154 y 155', antes: ['angulos'],
       meta: 'Usar que suman 180° y extenderlo a cualquier polígono convexo.',
       esencial: [
         ['Los ángulos interiores de un triángulo suman 180°.', m('∠A + ∠B + ∠C = 180°')],
@@ -208,7 +208,7 @@ return {
       ]
     },
     {
-      id: 'triangulo', t: '¿Cierra el triángulo?', sec: 'Sección 3', pag: '150 a 152', antes: ['lugar'],
+      id: 'triangulo', t: '¿Cierra el triángulo?', sec: 'Sección 3', pag: '147 a 149', antes: ['lugar'],
       meta: 'Construir con compás y decidir, sin dibujar, si tres longitudes forman un triángulo.',
       esencial: [
         ['El tercer vértice está en dos circunferencias a la vez.', 'Una con centro en cada extremo de la base. Donde se cortan, hay triángulo.'],
@@ -264,7 +264,7 @@ return {
       ]
     },
     {
-      id: 'criterios', t: 'Criterios de congruencia de triángulos', sec: 'Sección 4', pag: '153 a 155', antes: ['triangulo'],
+      id: 'criterios', t: 'Criterios de congruencia de triángulos', sec: 'Sección 4', pag: '150 a 152', antes: ['triangulo'],
       meta: 'Usar los criterios LLL, LAL y ALA para saber si dos triángulos son congruentes.',
       esencial: [
         ['Dos figuras son congruentes si se pueden hacer coincidir.', 'Trasladando, girando o reflejando.'],
@@ -331,7 +331,7 @@ return {
       ]
     },
     {
-      id: 'equidistan', t: 'Mediatriz, distancia y bisectriz', sec: 'Secciones 5, 7 y 8', pag: '155 a 157 y 160 a 162', antes: ['criterios'],
+      id: 'equidistan', t: 'Mediatriz, distancia y bisectriz', sec: 'Secciones 5, 7 y 8', pag: '152 a 154 y 157 a 159', antes: ['criterios'],
       meta: 'Encontrar los puntos que están a la misma distancia de dos puntos o de dos rectas.',
       esencial: [
         ['La mediatriz de AB es la perpendicular por su punto medio.', 'Reúne todos los puntos que están a la misma distancia de A que de B.'],
