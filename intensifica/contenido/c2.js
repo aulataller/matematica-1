@@ -6,13 +6,13 @@ const rect = (f, b, c) => cuadricula(f, b + c, { gris: (i, j) => j < b, corte: b
 return {
   num: 2, titulo: 'Divisibilidad y propiedades de las operaciones', corto: 'divisibilidad y propiedades',
   mapa: [['divisores', 'propiedades'], ['primos', 'orden'], ['potencias']],
-  fuera: 'Estimar y calcular mentalmente (sección 2, páginas 27 a 29) no tiene ficha propia: si entra, estudialo del libro.',
+  fuera: 'Estimar y calcular mentalmente (sección 2, páginas 26 a 28) no tiene ficha propia: si entra, estudialo del libro.',
   previo: 'Este capítulo usa dos ideas anteriores: el <a href="#1/valor">valor de cada cifra</a> y la <a href="#1/dividir">división con resto</a>, las dos del capítulo 1.',
   pregunta: '¿cómo sabe el Conejo, sin dividir, que un número enorme se reparte justo entre 3?',
 
   temas: [
     {
-      id: 'divisores', t: 'Múltiplos y divisores', sec: 'Secciones 1 a 1.2', pag: '22 a 25', antes: [],
+      id: 'divisores', t: 'Múltiplos y divisores', sec: 'Secciones 1 a 1.2', pag: '21 a 24', antes: [],
       meta: 'Reconocer múltiplos y divisores, y usar los criterios del 2, 3, 5 y 10.',
       esencial: [
         ['6 es divisor de 42 porque la división es exacta.', `${m('42 = 6 × 7')}. También decimos que 42 es múltiplo de 6.`],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'primos', t: 'Números primos y compuestos', sec: 'Sección 1.3', pag: '25 a 27', antes: ['divisores'],
+      id: 'primos', t: 'Números primos y compuestos', sec: 'Sección 1.3', pag: '24 a 26', antes: ['divisores'],
       meta: 'Encontrar todos los divisores de un número y saber cuándo parar.',
       esencial: [
         ['Los divisores aparecen de a pares.', `${m('24 = 1 × 24 = 2 × 12 = 3 × 8 = 4 × 6')}. Cada par es un rectángulo de 24 cuadraditos.`],
@@ -155,7 +155,7 @@ return {
       ]
     },
     {
-      id: 'propiedades', t: 'Propiedades de las operaciones', sec: 'Sección 3', pag: '29 a 34', antes: [],
+      id: 'propiedades', t: 'Propiedades de las operaciones', sec: 'Sección 3', pag: '28 a 33', antes: [],
       meta: 'Cambiar el orden, agrupar y distribuir sin cambiar el resultado.',
       esencial: [
         ['En la suma y en el producto se puede cambiar el orden y agrupar.', `Son las propiedades conmutativa y asociativa: ${m('4 × 9 × 25 = 100 × 9')}.`],
@@ -222,7 +222,7 @@ return {
       ]
     },
     {
-      id: 'orden', t: 'Orden de las operaciones', sec: 'Sección 4', pag: '34 y 35', antes: [],
+      id: 'orden', t: 'Orden de las operaciones', sec: 'Sección 4', pag: '33 y 34', antes: [],
       meta: 'Leer una cuenta combinada como la leen todos.',
       esencial: [
         ['Primero, lo que está entre paréntesis.', ''],
@@ -286,7 +286,7 @@ return {
       ]
     },
     {
-      id: 'potencias', t: 'Potencias y raíces', sec: 'Sección 5', pag: '35 a 41', antes: ['orden'],
+      id: 'potencias', t: 'Potencias y raíces', sec: 'Sección 5', pag: '34 a 40', antes: ['orden'],
       meta: 'Calcular potencias y raíces, y simplificar contando factores.',
       esencial: [
         ['El exponente cuenta factores iguales.', `${m(`${pot(2, 4)} = 2 × 2 × 2 × 2 = 16`)}`],

@@ -20,7 +20,7 @@ return {
 
   temas: [
     {
-      id: 'puntos', t: 'Ubicar puntos en el plano', sec: 'Sección 1', pag: '124 a 127', antes: [],
+      id: 'puntos', t: 'Ubicar puntos en el plano', sec: 'Sección 1', pag: '121 a 124', antes: [],
       neg: true,
       meta: 'Leer y escribir coordenadas, y leer ejes con unidades.',
       esencial: [
@@ -88,7 +88,7 @@ return {
       ]
     },
     {
-      id: 'funcion', t: 'Dominio, modelo y función', sec: 'Sección 2', pag: '127 a 129', antes: ['puntos'],
+      id: 'funcion', t: 'Dominio, modelo y función', sec: 'Sección 2', pag: '124 a 126', antes: ['puntos'],
       meta: 'Separar lo que se midió de lo que se supone, y reconocer una función.',
       esencial: [
         ['El registro son los datos que se midieron.', 'En el gráfico, los puntos.'],
@@ -152,7 +152,7 @@ return {
       ]
     },
     {
-      id: 'proceso', t: 'Lectura e interpretación de gráficos', sec: 'Sección 4', pag: '131 y 132', antes: ['puntos'],
+      id: 'proceso', t: 'Lectura e interpretación de gráficos', sec: 'Sección 4', pag: '128 y 129', antes: ['puntos'],
       meta: 'Leer tramos, máximos y mínimos, y contar qué pasó.',
       esencial: [
         ['Creciente: al avanzar, el valor siempre aumenta.', 'Decreciente: siempre disminuye. Constante: no cambia.'],
@@ -218,7 +218,7 @@ return {
       ]
     },
     {
-      id: 'recta', t: 'La recta de la proporcionalidad', sec: 'Sección 3', pag: '129 a 131', antes: ['funcion'],
+      id: 'recta', t: 'La recta de la proporcionalidad', sec: 'Sección 3', pag: '126 a 128', antes: ['funcion'],
       meta: 'Explicar por qué el gráfico de una proporcionalidad es una recta que pasa por el origen.',
       esencial: [
         [`En ${m(`${Y} = ${K}${x}`)}, avanzar 1 sube siempre ${K}.`, 'Cada escalón es una copia del anterior, corrida.'],
@@ -283,7 +283,7 @@ return {
       ]
     },
     {
-      id: 'escala', t: 'Cuando la escala engaña', sec: 'Sección 5', pag: '132 a 134', antes: ['proceso'],
+      id: 'escala', t: 'Cuando la escala engaña', sec: 'Sección 5', pag: '129 a 131', antes: ['proceso'],
       meta: 'Leer los números de los ejes antes de creerle al dibujo.',
       esencial: [
         ['Los mismos datos pueden parecer un gran cambio o casi nada.', 'Depende de la escala del eje.'],

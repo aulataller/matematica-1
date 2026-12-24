@@ -15,13 +15,13 @@ const saltos = (k, l) => recta({
 return {
   num: 4, titulo: 'Números enteros: orden y operaciones', neg: true,
   mapa: [['ordenar'], ['sumar'], ['restar', 'multiplicar'], ['dividir']],
-  fuera: 'Las potencias de base negativa (sección 3.5, páginas 69 y 70) no están en esta ruta: si entran, estudialas del libro.',
+  fuera: 'Las potencias de base negativa (sección 3.5, página 68) no están en esta ruta: si entran, estudialas del libro.',
   previo: 'Este capítulo usa dos ideas anteriores: restar es buscar el sumando que falta (<a href="#1/restar">capítulo 1</a>) y el orden en que se hacen las cuentas (<a href="#2/orden">capítulo 2</a>).',
   pregunta: '¿por qué menos por menos da más?',
 
   temas: [
     {
-      id: 'ordenar', t: 'Ubicar y ordenar', sec: 'Sección 1', pag: '61 y 62', antes: [],
+      id: 'ordenar', t: 'Ubicar y ordenar', sec: 'Sección 1', pag: '60 y 61', antes: [],
       meta: 'Comparar enteros por su lugar en la recta y reconocer opuestos.',
       esencial: [
         ['A la izquierda del 0 están los negativos; a la derecha, los positivos.', 'El 0 no es positivo ni negativo.'],
@@ -85,7 +85,7 @@ return {
       ]
     },
     {
-      id: 'sumar', t: 'Sumar', sec: 'Secciones 2 y 2.1', pag: '62 a 64', antes: ['ordenar'],
+      id: 'sumar', t: 'Sumar', sec: 'Secciones 2 y 2.1', pag: '61 y 62', antes: ['ordenar'],
       meta: 'Leer una suma como cambios seguidos y anticipar dónde termina.',
       esencial: [
         ['Sumar es aplicar cambios, uno detrás de otro.', 'Un cambio positivo va a la derecha; uno negativo, a la izquierda.'],
@@ -150,7 +150,7 @@ return {
       ]
     },
     {
-      id: 'restar', t: 'Restar', sec: 'Sección 2.2', pag: '64 y 65', antes: ['sumar'],
+      id: 'restar', t: 'Restar', sec: 'Sección 2.2', pag: '62 a 64', antes: ['sumar'],
       meta: 'Leer una resta como el cambio que falta y comprobarla con una suma.',
       esencial: [
         [`${m('<i>a</i> − <i>b</i>')} es el cambio que lleva desde <i>b</i> hasta <i>a</i>.`, 'Llegada menos partida.'],
@@ -214,7 +214,7 @@ return {
       ]
     },
     {
-      id: 'multiplicar', t: 'Multiplicar', sec: 'Secciones 3 a 3.4', pag: '65 a 69', antes: ['sumar'],
+      id: 'multiplicar', t: 'Multiplicar', sec: 'Secciones 3 a 3.4', pag: '64 a 68', antes: ['sumar'],
       meta: 'Decidir el signo de un producto y poder explicar por qué.',
       esencial: [
         ['Más por menos: saltos hacia la izquierda.', `${m('3 × (−2) = −6')}: tres saltos de largo 2.`],
@@ -291,7 +291,7 @@ return {
       ]
     },
     {
-      id: 'dividir', t: 'Dividir y combinar', sec: 'Sección 3.6', pag: '70 a 72', antes: ['restar', 'multiplicar'],
+      id: 'dividir', t: 'Dividir y combinar', sec: 'Sección 3.6', pag: '68 a 70', antes: ['restar', 'multiplicar'],
       meta: 'Decidir el signo de un cociente, comprobarlo y resolver cuentas combinadas.',
       esencial: [
         ['Dividir es buscar el factor que falta.', `${m('(−21) ÷ 3 = −7')}, porque ${m('3 × (−7) = −21')}.`],
