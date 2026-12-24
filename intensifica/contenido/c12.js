@@ -7,14 +7,14 @@ const terna = () => { const [a, b, c] = elegir(...TE), k = c > 20 ? 1 : azar(1, 
 const tr = (a, b, t) => { const k = Math.min(190 / a, 110 / b), W = a * k, H = b * k, x0 = 170 - W / 2, y0 = H + 12; return svg(340, y0 + 26, P([[x0, y0], [x0 + W, y0], [x0 + W, 12]], 'cl') + recto(x0 + W, y0, 10, -1) + T(170, y0 + 19, t[0]) + T(x0 + W + 8, y0 - H / 2 + 4, t[1], 'izq') + T(x0 + W / 2 - 8, y0 - H / 2 - 6, t[2], 'der'), 'Triángulo rectángulo'); };
 const irr = [[1, 2], [2, 2], [1, 3], [2, 3], [1, 4], [2, 4], [3, 3], [2, 5], [3, 5], [1, 5]];
 return {
-  num: 12, titulo: 'Pitágoras: una longitud que ninguna fracción mide', corto: 'teorema de Pitágoras',
+  num: 12, titulo: 'Teorema de Pitágoras y números irracionales', corto: 'teorema de Pitágoras',
   mapa: [['teorema'], ['hipotenusa', 'vuelta'], ['cateto', 'raiz']],
   previo: 'Este capítulo usa <a href="#2/potencias">cuadrados y raíces</a> (capítulo 2), el <a href="#11/rectangulo">área del cuadrado</a> (capítulo 11) y la <a href="#10/suma">suma de los ángulos</a> de un triángulo (capítulo 10).',
   pregunta: 'una baldosa cuadrada de lado 1 tiene una canaleta de esquina a esquina. ¿Se puede medir exactamente con una regla?',
 
   temas: [
     {
-      id: 'teorema', t: 'Qué dice el teorema', sec: 'Sección 1', pag: '169 a 171', antes: [],
+      id: 'teorema', t: 'Qué dice el teorema', sec: 'Sección 1', pag: '177 a 179', antes: [],
       meta: 'Reconocer catetos e hipotenusa y entender qué áreas se comparan.',
       esencial: [
         ['Un triángulo rectángulo tiene un ángulo de 90°.', ''],
@@ -80,7 +80,7 @@ return {
       ]
     },
     {
-      id: 'hipotenusa', t: 'Calcular la hipotenusa', sec: 'Sección 2', pag: '171', antes: ['teorema'],
+      id: 'hipotenusa', t: 'Calcular la hipotenusa', sec: 'Sección 2', pag: '179', antes: ['teorema'],
       meta: 'Sumar los cuadrados y encontrar el lado.',
       esencial: [
         ['Escribí el teorema con los datos.', m(`${q(c_)} = ${q(9)} + ${q(12)}`)],
@@ -144,7 +144,7 @@ return {
       ]
     },
     {
-      id: 'cateto', t: 'Calcular un cateto', sec: 'Sección 2', pag: '171 y 172', antes: ['hipotenusa'],
+      id: 'cateto', t: 'Calcular un cateto', sec: 'Sección 2', pag: '179 y 180', antes: ['hipotenusa'],
       meta: 'Plantear la ecuación cuando el dato es la hipotenusa.',
       esencial: [
         ['Fijate si te dan la hipotenusa.', 'Es la escalera, el cable tirante, la diagonal.'],
@@ -209,7 +209,7 @@ return {
       ]
     },
     {
-      id: 'vuelta', t: '¿Está a escuadra?', sec: 'Sección 3', pag: '172 y 173', antes: ['teorema'],
+      id: 'vuelta', t: '¿Está a escuadra?', sec: 'Sección 3', pag: '180 y 181', antes: ['teorema'],
       meta: 'Decidir si un triángulo es rectángulo conociendo solo sus lados.',
       esencial: [
         [`Si ${m(`${q(A)} + ${q(B)} = ${q(c_)}`)}, el ángulo opuesto a ${c_} es recto.`, 'Es el recíproco del teorema.'],
@@ -264,7 +264,7 @@ return {
       ]
     },
     {
-      id: 'raiz', t: 'La diagonal que no es una fracción', sec: 'Sección 4', pag: '173 a 175', antes: ['hipotenusa'],
+      id: 'raiz', t: 'La diagonal que no es una fracción', sec: 'Sección 4', pag: '181 a 184', antes: ['hipotenusa'],
       meta: 'Distinguir √2 de sus aproximaciones y ubicarlo entre decimales.',
       esencial: [
         [`Con catetos de 1, la hipotenusa mide ${m(raiz(2))}.`, `Es el número positivo cuyo cuadrado es 2.`],

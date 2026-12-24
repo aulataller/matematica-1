@@ -134,7 +134,7 @@ return {
       ]
     },
     {
-      id: 'restar', t: 'Restar', sec: 'Sección 3.2', pag: '12 a 14', antes: ['sumar'],
+      id: 'restar', t: 'Restar', sec: 'Sección 3.2', pag: '13 y 14', antes: ['sumar'],
       meta: 'Desarmar grupos cuando no alcanza y comprobar con una suma.',
       esencial: [
         ['Si en un lugar no alcanza, desarmamos un grupo del lugar de la izquierda.', 'Una decena se cambia por 10 unidades; una centena, por 10 decenas.'],
@@ -271,7 +271,7 @@ return {
       ]
     },
     {
-      id: 'dividir', t: 'Dividir', sec: 'Secciones 3.5 y 3.6', pag: '15 a 18', antes: ['restar', 'multiplicar'],
+      id: 'dividir', t: 'Dividir', sec: 'Secciones 3.5 y 3.6', pag: '15 a 19', antes: ['restar', 'multiplicar'],
       meta: 'Encontrar cociente y resto, comprobarlos y decidir qué hacer con lo que sobra.',
       esencial: [
         ['Dividir es buscar cuántos grupos se forman, o cuánto le toca a cada uno.', ''],
