@@ -1,4 +1,4 @@
-# Reels de Matemática 1 · Aula Taller
+# Reels de Matemática 1 · Ediciones del Aula Taller
 
 Microvideos verticales que acompañan el libro *Matemática 1*. Cada reel tiene una
 página propia, y los códigos QR del libro apuntan a esas páginas:

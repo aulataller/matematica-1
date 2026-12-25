@@ -58,7 +58,7 @@ def pagina(titulo, cuerpo, nivel):
 <body>
 <main>
 {cuerpo}
-<footer><a href="{pre}">Todos los reels de Matemática 1</a> · Aula Taller</footer>
+<footer><a href="{pre}">Todos los reels de Matemática 1</a> · Ediciones del Aula Taller</footer>
 </main>
 </body>
 </html>
@@ -101,11 +101,11 @@ for r in datos["reels"]:
     (d / "index.html").write_text(pagina(r["titulo"], cuerpo, 2), encoding="utf-8")
     items.append(f'<li><a href="r/{slug}/">{t}<span>{html.escape(ref(r))} · {html.escape(r["tema"])}</span></a></li>')
 
-indice = f"""<p class="libro">Aula Taller</p>
+indice = f"""<p class="libro">Ediciones del Aula Taller</p>
 <h1>Reels de Matemática 1</h1>
 <ul>
 {chr(10).join(items)}
 </ul>"""
 (RAIZ / "index.html").write_text(pagina("Reels", indice, 0).replace(
-    '<footer><a href="">Todos los reels de Matemática 1</a> · Aula Taller</footer>', ""), encoding="utf-8")
+    '<footer><a href="">Todos los reels de Matemática 1</a> · Ediciones del Aula Taller</footer>', ""), encoding="utf-8")
 print(f"{len(items)} reels generados")
