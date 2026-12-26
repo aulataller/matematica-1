@@ -109,6 +109,6 @@ esas direcciones van impresas y no se cambian.
 
 ## Armador de evaluaciones
 
-`evaluaciones/` arma evaluaciones en PDF para docentes, con temas A y B y respuestas. Funciona sola en el navegador:
-`generadores.js` sortea los números, `banco/N.json` trae los ejercicios de la guía del capítulo N y `lib/` hace el PDF.
-La dirección `https://aperisse.com.ar/matematica-1/evaluaciones/` tiene su QR en `qr/evaluaciones.svg` y no debe cambiar.
+El armador de los cinco libros está en https://aperisse.com.ar/evaluaciones/ (repositorio `aulataller.github.io`).
+`evaluaciones/` solo lleva a esa página. La dirección `https://aperisse.com.ar/matematica-1/evaluaciones/` tiene su QR en
+`qr/evaluaciones.svg`: no hay que borrarla.
