@@ -3,9 +3,11 @@ CAPS[2] = (() => {
 const suma = k => String(k).split('').reduce((s, c) => s + +c, 0);
 const rep = (a, k) => Array(k).fill(a).join(' × ');
 const rect = (f, b, c) => cuadricula(f, b + c, { gris: (i, j) => j < b, corte: b, izq: '' + f, abajo: ['' + b, '' + c], lado: Math.min(24, 270 / (b + c)), rot: `${f} filas de ${b + c}, separadas en ${b} y ${c} columnas` });
+// Árbol de factores: niveles de [x, número]; ramas entre un punto y otro
+const arbolF = (nudos, ramas, rot) => { const q = nudos.map(([a, b, t, pr]) => [a, 18 + b * 46, t, pr]); return svg(340, 120, ramas.map(([i, j]) => L(q[i][0], q[i][1] + 5, q[j][0], q[j][1] - 15)).join('') + q.map(([a, b, t, pr]) => (pr ? C(a, b - 5, 13, 'cl') : '') + T(a, b, t, 'f')).join(''), rot); };
 return {
   num: 2, titulo: 'Divisibilidad y propiedades de las operaciones', corto: 'divisibilidad y propiedades',
-  mapa: [['divisores', 'propiedades'], ['primos', 'orden'], ['potencias']],
+  mapa: [['divisores', 'propiedades'], ['primos', 'orden'], ['factores', 'potencias'], ['raices']],
   fuera: 'Estimar y calcular mentalmente (sección 2, páginas 26 a 28) no tiene ficha propia: si entra, estudialo del libro.',
   previo: 'Este capítulo usa dos ideas anteriores: el <a href="#1/valor">valor de cada cifra</a> y la <a href="#1/dividir">división con resto</a>, las dos del capítulo 1.',
   pregunta: '¿cómo sabe el Conejo, sin dividir, que un número enorme se reparte justo entre 3?',
@@ -358,7 +360,135 @@ return {
           mirar: ['Calcula los dos lados con los mismos números.', 'Dice por qué un solo caso alcanza.', 'No usa el 0: con a = 0 dan lo mismo.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'factores', t: 'Descomponer en factores primos', sec: 'Sección 1.3', pag: '25 y 26', antes: ['primos'],
+      meta: 'Partir un número hasta que todos sus factores sean primos.',
+      esencial: [
+        ['Se parte el número en dos factores.', 'Cualquier par sirve, menos el que tiene un 1.'],
+        ['Cada factor que no es primo se vuelve a partir.', 'Se termina cuando todos son primos.'],
+        ['Por cualquier camino se llega a los mismos primos.', 'Cambia el orden, no los factores.'],
+        ['El 1 no se escribe.', 'No es primo, y multiplicar por 1 no cambia nada.']
+      ],
+      fig: () => arbolF([[85, 0, 90], [45, 1, 9], [125, 1, 10], [25, 2, 3, 1], [65, 2, 3, 1], [105, 2, 2, 1], [145, 2, 5, 1], [255, 0, 90], [215, 1, 2, 1], [295, 1, 45], [270, 2, 5, 1], [315, 2, 9]], [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6], [7, 8], [7, 9], [9, 10], [9, 11]], 'Dos árboles de 90. Uno parte en 9 y 10, y llega a 3, 3, 2 y 5. El otro parte en 2 y 45, y después en 5 y 9: el 9 todavía se puede partir'),
+      ejemplo: {
+        t: 'Descomponer 90 en factores primos',
+        pasos: [
+          ['90 = 9 × 10', 'Elegimos un par de factores.'],
+          ['9 = 3 × 3', 'El 9 no es primo: lo partimos.'],
+          ['10 = 2 × 5', 'El 10 tampoco. El 2, el 3 y el 5 ya son primos.'],
+          ['90 = 2 × 3 × 3 × 5', 'Los escribimos de menor a mayor.']
+        ],
+        fin: 'Si empezás con 2 × 45, también llegás a 2, 3, 3 y 5.'
+      },
+      cuidado: '90 = 2 × 5 × 9 no está terminado: el 9 es 3 × 3.',
+      videos: [['un-arbol-dos-caminos', '¿Importa por dónde empezás?']],
+      ej: [
+        {
+          tipo: 'num', ini: [2, 3, 7], rnd: () => { let l; do l = [elegir(2, 3), elegir(2, 3, 5), elegir(3, 5, 7, 11)].sort((a, b) => a - b); while ([90, 30, 60, 84].includes(l[0] * l[1] * l[2])); return l; },
+          make: (a, b, c) => ({
+            q: `¿Qué número es ${a} × ${b} × ${c}?`, r: a * b * c,
+            pistas: ['Multiplicá de a dos factores.', `${a} × ${b} = ${a * b}`],
+            err: errs(a * b * c, [a + b + c, 'Son factores: se multiplican.'], [a * b, `Falta multiplicar por ${c}.`]),
+            por: `${a * b} × ${c} = ${a * b * c}`
+          })
+        },
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 5)],
+          make: w => { const [v, a, b, c] = [[70, '2 × 5 × 7', '7 × 10', '2 × 35'], [66, '2 × 3 × 11', '6 × 11', '1 × 2 × 3 × 11'], [48, '2 × 2 × 2 × 2 × 3', '2 × 2 × 12', '2 × 3 × 8'], [54, '2 × 3 × 3 × 3', '2 × 3 × 9', '6 × 9'], [100, '2 × 2 × 5 × 5', '4 × 5 × 5', '10 × 10'], [63, '3 × 3 × 7', '7 × 9', '3 × 21']][w], ok = w % 3, ops = [b, c]; ops.splice(ok, 0, a); return {
+            q: `¿Cuál es la descomposición de ${v} en factores primos?`, ok, ops, pistas: ['Las tres cuentas dan lo mismo. ¿En cuál son primos todos los factores?', 'El 1 no es primo.'],
+            err: [0, 1, 2].filter(i => i !== ok).map(i => [i, 'Da el mismo número, pero tiene algún factor que no es primo.']), por: `${v} = ${a}, y todos son primos.` }; }
+        },
+        {
+          tipo: 'num', ini: [3, 5, 5], rnd: () => { let l; do l = [elegir(2, 3, 5), elegir(2, 3, 5, 7), elegir(5, 7, 11, 13)]; while ([90, 30, 60, 84].includes(l[0] * l[1] * l[2])); return l; },
+          make: (a, b, c) => ({
+            q: `${a * b * c} = ${a} × ${b} × ?<br>¿Qué factor primo falta?`, r: c,
+            pistas: [`¿Cuánto da ${a} × ${b}?`, `${a * b * c} ÷ ${a * b}`],
+            err: errs(c, [a * b * c - a * b, 'Es un factor: hay que dividir, no restar.'], [b * c, `Falta dividir también por ${b}.`], [a * c, `Falta dividir también por ${a}.`]),
+            por: `${a * b} × ${c} = ${a * b * c}`
+          })
+        },
+        {
+          tipo: 'num', ini: [40], rnd: () => [elegir(12, 20, 24, 28, 40, 44, 48, 56, 72, 80, 88, 96, 104, 112)],
+          make: v => { let k = 0, q = v; while (q % 2 === 0) { q /= 2; k++; } const i = v / 2 ** k; return {
+            q: `Descomponé ${v} en factores primos. ¿Cuántas veces aparece el 2?`, r: k,
+            pistas: ['Dividí por 2 todas las veces que se pueda.', `${v} = 2 × ${v / 2}. ¿Y ${v / 2}?`],
+            err: errs(k, [1, `${v / 2} todavía es par: seguí partiendo.`], [2 ** k, 'Ese es el producto de todos los 2. ¿Cuántos son?'], [k + (i > 1 ? 1 : 0), 'Contá solo los 2, no los demás factores.']),
+            por: `${v} = ${rep(2, k)}${i > 1 ? ` × ${i === 9 ? '3 × 3' : i}` : ''}` }; }
+        },
+        {
+          tipo: 'txt', q: 'Dos personas descomponen 72. Una empieza con 8 × 9 y la otra, con 6 × 12. ¿Van a llegar a lo mismo? Mostralo.',
+          modelo: 'Sí. 8 × 9 da 2 × 2 × 2 × 3 × 3. Y 6 × 12 da 2 × 3 × 2 × 2 × 3. Son los mismos factores en otro orden: tres veces el 2 y dos veces el 3.',
+          mirar: ['Parte cada factor hasta que todos son primos.', 'Compara cuántas veces aparece cada primo.']
+        }
+      ]
+    }),
+    conMat({
+      id: 'raices', t: 'La raíz de un producto y de una división', sec: 'Sección 5.3', pag: '38 y 39', antes: ['potencias'],
+      meta: 'Calcular raíces grandes partiendo el número en factores.',
+      esencial: [
+        ['La raíz se reparte en un producto.', '{√(9 × 49) = √(9) × √(49) = 3 × 7 = 21}'],
+        ['Vale porque el cuadrado también se reparte.', '{(3 × 7)^2 = 3^2 × 7^2 = 9 × 49}'],
+        ['Con la división pasa lo mismo.', '{√(100 ÷ 25) = 10 ÷ 5 = 2}'],
+        ['En una suma o una resta no se reparte.', 'Primero se hace la cuenta de adentro.'],
+        ['La raíz cúbica busca un número elevado al cubo.', 'La de 64 es 4, porque {4^3 = 64}.']
+      ],
+      fig: () => cuadricula(6, 6, { gris: (i, j) => i < 2 && j < 2, lado: 20, abajo: '36 = 4 × 9', rot: 'Un cuadrado de 6 por 6, con un cuadrado de 2 por 2 marcado en una esquina. El grande tiene 9 cuadrados como ese' }),
+      ejemplo: {
+        t: 'Calcular {√(9 × 49)} y {√(36 + 64)}',
+        pasos: [
+          ['{√(9 × 49) = √(9) × √(49)}', 'Es un producto: la raíz se reparte.'],
+          ['3 × 7 = 21', 'Comprobamos: 21 × 21 = 441, y 9 × 49 = 441.'],
+          ['{√(36 + 64) = √(100)}', 'Es una suma: primero se hace la cuenta.'],
+          ['10', 'Repartida daría 6 + 8 = 14, y 14 × 14 = 196. No es.']
+        ]
+      },
+      cuidado: '{√(36 + 64)} no es 6 + 8. La raíz se reparte en productos y divisiones, no en sumas.',
+      videos: [['cuando-se-reparte-la-raiz', '¿Cuándo se reparte la raíz?']],
+      ej: [
+        {
+          tipo: 'num', ini: [4, 9], rnd: () => { let a, b; do { a = azar(3, 9); b = azar(3, 10); } while (a === b || a === 4 && b === 5 || a === 5 && b === 4 || a === 10 && b === 7 || a === 7 && b === 10); return [a, b]; },
+          make: (a, b) => ({
+            q: `Calculá sin multiplicar primero: {√(${a * a} × ${b * b})}.`, r: a * b,
+            pistas: ['La raíz de un producto se reparte.', `{√(${a * a}) = ${a}}. ¿Y la otra?`],
+            err: errs(a * b, [a + b, 'Las dos raíces se multiplican.'], [a * a * b * b, 'Falta la raíz.'], [a * b * b, `Falta la raíz de ${b * b}.`]),
+            por: `${a} × ${b} = ${a * b}`
+          })
+        },
+        {
+          tipo: 'num', ini: [12, 3], rnd: () => { let b, c; do { b = azar(2, 6); c = azar(2, 6); } while (b === 2 && c === 3); return [b * c, b]; },
+          make: (a, b) => ({
+            q: `Calculá {√(${a * a} ÷ ${b * b})}.`, r: a / b,
+            pistas: ['Con la división, la raíz también se reparte.', `{√(${a * a}) = ${a}} y {√(${b * b}) = ${b}}`],
+            err: errs(a / b, [a * a / (b * b), 'Falta la raíz.'], [a - b, 'Las raíces se dividen, no se restan.']),
+            por: `${a} ÷ ${b} = ${a / b}`
+          })
+        },
+        {
+          tipo: 'num', ini: [5, 12, 13], rnd: () => { let l; do l = elegir([5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25]); while (!l); return l; },
+          make: (a, b, c) => ({
+            q: `Calculá {√(${a * a} + ${b * b})}.`, r: c,
+            pistas: ['¿Es un producto o una suma?', `Primero la suma: ${a * a} + ${b * b} = ${c * c}.`],
+            err: errs(c, [a + b, 'En una suma la raíz no se reparte.'], [c * c, 'Falta la raíz.'], [a * b, 'Adentro hay una suma, no un producto.']),
+            por: `{√(${c * c}) = ${c}}, porque ${c} × ${c} = ${c * c}.`
+          })
+        },
+        {
+          tipo: 'num', ini: [2], rnd: () => [elegir(1, 2, 5, 6, 10)],
+          make: a => ({
+            q: `¿Cuál es la raíz cúbica de ${n(a ** 3)}?`, r: a,
+            pistas: ['Buscá un número que, usado tres veces como factor, dé ese.', `¿Qué da ${[1, 2, 5, 6, 10].filter(v => v !== a).slice(0, 1)[0]} al cubo? ¿Es más o es menos?`],
+            err: errs(a, [a ** 3 / 3, 'Dividiste por 3. Se busca un número elevado al cubo.'], [a * a, `Ese al cubo se pasa. Probá con uno menor.`]),
+            por: `${a} × ${a} × ${a} = ${n(a ** 3)}`
+          })
+        },
+        {
+          tipo: 'txt', q: 'Alguien calcula {√(400)} pensando en 4 × 100. ¿Por qué le sirve? Usá la misma idea con {√(1600)}.',
+          modelo: 'Porque 400 es un producto de dos números que tienen raíz exacta: √4 × √100 = 2 × 10 = 20. Con 1.600 es 16 × 100, y da 4 × 10 = 40. Se comprueba con 40 × 40 = 1.600.',
+          mirar: ['Parte el número en factores con raíz exacta.', 'Comprueba con el cuadrado.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -371,7 +501,13 @@ return {
     { t: 'orden', q: `¿Cuánto da ${m('5 + 3 × 6')}?`, ok: 0, ops: ['23', '48', '33'], err: { 1: 'Sumaste primero. La multiplicación va antes.', 2: `Calculaste ${m('5 × 3 + 3 × 6')}. Es 5 más 18.` } },
     { t: 'orden', q: `¿Cuánto da ${m('30 − 4 × 5 + 2')}?`, ok: 2, ops: ['8', '132', '12'], err: { 0: 'Sumaste 20 + 2 antes de restar. Se avanza de izquierda a derecha.', 1: 'Restaste antes de multiplicar.' } },
     { t: 'potencias', q: `¿Cuánto da ${m(pot(2, 5))}?`, ok: 1, ops: ['10', '32', '25'], err: { 0: `Eso es ${m('2 × 5')}. Son cinco factores iguales a 2.`, 2: `Eso es ${m(pot(5, 2))}.` } },
-    { t: 'potencias', q: `¿Cuál es correcta?`, ok: 0, ops: [m(`${pot(3, 2)} × ${pot(3, 4)} = ${pot(3, 6)}`), m(`${pot(3, 2)} × ${pot(3, 4)} = ${pot(3, 8)}`), m(`(3 + 4)<sup>2</sup> = ${pot(3, 2)} + ${pot(4, 2)}`)], err: { 1: 'Los factores se juntan: son 2 y 4 más, en total 6.', 2: `${m('(3 + 4)<sup>2</sup> = 49')}, pero ${m('9 + 16 = 25')}.` } }
+    { t: 'potencias', q: `¿Cuál es correcta?`, ok: 0, ops: [m(`${pot(3, 2)} × ${pot(3, 4)} = ${pot(3, 6)}`), m(`${pot(3, 2)} × ${pot(3, 4)} = ${pot(3, 8)}`), m(`(3 + 4)<sup>2</sup> = ${pot(3, 2)} + ${pot(4, 2)}`)], err: { 1: 'Los factores se juntan: son 2 y 4 más, en total 6.', 2: `${m('(3 + 4)<sup>2</sup> = 49')}, pero ${m('9 + 16 = 25')}.` } },
+    ...conMat([
+    { t: 'factores', q: '¿Cuál es la descomposición de 50 en factores primos?', ok: 0, ops: ['2 × 5 × 5', '5 × 10', '1 × 2 × 25'], err: { 1: 'El 10 todavía se puede partir.', 2: 'El 25 se puede partir, y el 1 no es primo.' } },
+    { t: 'factores', q: 'Descomponés un número por dos caminos distintos. ¿Qué pasa?', ok: 2, ops: ['Cambian los factores primos', 'Cambia el resultado', 'Llegás a los mismos factores primos'], err: { 0: 'Cambia el orden en que aparecen, no cuáles son.', 1: 'El producto es siempre el mismo número.' } },
+    { t: 'raices', q: '¿Cuánto da {√(4 × 81)}?', ok: 1, ops: ['11', '18', '162'], err: { 0: 'Sumaste las raíces. Se multiplican.', 2: 'Falta la raíz de 81.' } },
+    { t: 'raices', q: '¿Cuánto da {√(100 − 64)}?', ok: 0, ops: ['6', '2', '36'], err: { 1: 'En una resta la raíz no se reparte. Primero, la cuenta de adentro.', 2: 'Falta la raíz.' } }
+    ])
   ],
 
   examen: [
@@ -439,7 +575,13 @@ CAPS[2].resumen = {
     ['Cuadrado de una suma', 'No alcanza con elevar cada número: también hay que sumar dos veces la multiplicación entre los dos.', '{(3 + 2)^2 = 5^2 = 25}. Si solo sumás {9 + 4}, da 13. Faltan {2 × 3 × 2 = 12}.', '{(a + b)^2 = a^2 + 2 × a × b + b^2}', ''],
     ['Exponente 0', 'Cualquier número que no sea 0, elevado a la 0, da 1.', '{2^3 ÷ 2^3} es 1, porque dividís un número por sí mismo. Y restando exponentes es {2^0}.', '{a^0 = 1}', ''],
     ['Raíz cuadrada', 'Es buscar qué número, multiplicado por sí mismo, da el que tenés.', '{√(144) = 12}, porque {12 × 12 = 144}.', '{√(a) = b} cuando {b^2 = a}, con {b} mayor o igual que 0', 'No es la mitad.']
+  ],
+  factores: [
+    ['Partir hasta los primos', 'Escribí el número como producto y volvé a partir cada factor que no sea primo.', '90 = 9 × 10 = 3 × 3 × 2 × 5.', '', 'Por cualquier camino se llega a los mismos factores primos.']
+  ],
+  raices: [
+    ['Repartir la raíz', 'En un producto o en una división, podés sacar la raíz de cada número.', '{√(9 × 49) = 3 × 7 = 21} y {√(100 ÷ 25) = 10 ÷ 5 = 2}.', '{√(a × b) = √(a) × √(b)}<br>{√(a ÷ b) = √(a) ÷ √(b)}, con {b} distinto de 0.', 'En una suma no: {√(36 + 64) = 10}, no 14.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[2].figs = { primos: 2, propiedades: 2 };
+CAPS[2].figs = { primos: 2, propiedades: 2, factores: 0 };

@@ -7,7 +7,7 @@ const regla = (a, b) => `${Y} = ${a === 1 ? '' : a === -1 ? '−' : s(a)}${x}${b
 const mil = v => '$' + n(v);
 return {
   num: 9, titulo: 'Función lineal: pendiente y ordenada al origen', corto: 'función lineal',
-  mapa: [['fija'], ['usar', 'pendiente'], ['datos', 'baja']],
+  mapa: [['fija'], ['usar', 'pendiente'], ['datos', 'baja'], ['cruce']],
   previo: 'Este capítulo usa la <a href="#7/reconocer">proporcionalidad</a> (capítulo 7), las <a href="#8/puntos">coordenadas</a> (capítulo 8) y las <a href="#6/una">ecuaciones</a> (capítulo 6).',
   pregunta: 'una lavandería cobra $6.000 fijos más $3.000 por prenda. ¿Duplicar las prendas duplica el importe?',
 
@@ -336,7 +336,72 @@ return {
           mirar: ['Calcula −2 y 2.', 'Explica qué significa el signo en cada depósito.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'cruce', t: 'El cruce de dos rectas', sec: 'Sección 4.1', pag: '140', antes: ['baja'],
+      meta: 'Encontrar cuándo dos cantidades son iguales, con el gráfico y con una ecuación.',
+      esencial: [
+        ['En el punto de cruce, las dos reglas dan lo mismo.', 'Es la misma entrada y la misma salida.'],
+        ['El gráfico muestra el lugar aproximado.', 'Sirve para anticipar.'],
+        ['La ecuación da el valor exacto.', 'Se igualan las dos reglas y se resuelve.'],
+        ['Se comprueba en las dos reglas.', 'Tienen que dar el mismo número.'],
+        ['Dos rectas con la misma pendiente y distinto comienzo no se cruzan.', '']
+      ],
+      fig: () => plano({ ex: [10, 2, 'tiempo (min)'], ey: [80, 20, 'altura (m)'], alto: 170, trazos: [[[[0, 10], [10, 50]], 'gr'], [[[0, 70], [10, 10]], '']], puntos: [[6, 34, 'se cruzan', 10, 4], [0, 10, 'globo', 10, 14], [0, 70, 'dron', 12, -2]], guias: [[6, 34]], rot: 'Dos rectas: el globo sube desde 10 m y el dron baja desde 70 m. Se cruzan a los 6 minutos, a 34 m de altura' }),
+      ejemplo: {
+        t: 'Un globo está a 10 m y sube 4 m por minuto. Un dron está a 70 m y baja 6 m por minuto. ¿Cuándo están a la misma altura?',
+        pasos: [
+          ['{10 + 4t} y {70 − 6t}', 'Las alturas del globo y del dron a los {t} minutos.'],
+          ['{10 + 4t = 70 − 6t}', 'Igualamos las dos reglas.'],
+          ['{10t = 60}', 'Sumamos {6t} y restamos 10 en los dos miembros.'],
+          ['{t = 6}', 'Dividimos por 10.'],
+          ['10 + 4 · 6 = 34', 'Comprobamos con la otra: 70 − 6 · 6 = 34. A los 6 minutos están a 34 m.']
+        ]
+      },
+      cuidado: 'La solución de la ecuación es la entrada. Para saber la altura hay que reemplazarla en una regla.',
+      videos: [['dos-reglas-a-la-vez', '¿Cuándo están a la misma altura?']],
+      ej: [
+        {
+          tipo: 'num', ini: [5, 3, 23, 3, 3], rnd: () => { const t = azar(2, 9), a = azar(2, 9), c = azar(1, 8), b = azar(1, 20); return [b, a, b + (a + c) * t, c, t]; },
+          make: (b, a, d, c, t) => ({
+            q: `Una planta mide ${b} cm y crece ${a} cm por mes. Una vela larga mide ${d} cm y se acorta ${c} cm por mes de uso. ¿A los cuántos meses miden lo mismo?`, r: t,
+            pistas: ['Escribí las dos reglas e igualalas.', `{${b} + ${a}m = ${d} − ${c}m}, y queda {${a + c}m = ${d - b}}.`],
+            err: errs(t, [(d - b) / Math.abs(a - c), 'Una crece y la otra baja: se acercan con los dos cambios juntos.'], [d - b, `Esa es la diferencia al principio. Falta dividir por ${a + c}.`], [b + a * t, 'Esa es la medida, no el tiempo.']),
+            por: `{${d - b} ÷ ${a + c} = ${t}}. Las dos miden ${b + a * t} cm.`
+          })
+        },
+        {
+          tipo: 'num', ini: [2000, 500, 5000, 200], rnd: () => { let q, a, c; do { q = azar(2, 12); a = azar(4, 12) * 100; c = azar(1, 8) * 100; } while (a <= c); const b = azar(1, 8) * 500; return [b, a, b + (a - c) * q, c]; },
+          make: (b, a, d, c) => { const q = (d - b) / (a - c); return {
+            q: `Un taller cobra $${n(b)} fijos más $${a} por copia. Otro cobra $${n(d)} fijos más $${c} por copia. ¿Con cuántas copias cobran lo mismo?`, r: q,
+            pistas: ['Escribí lo que cobra cada uno por {c} copias.', `{${b} + ${a}c = ${d} + ${c}c}. Restá {${c}c} en los dos miembros.`],
+            err: errs(q, [(d - b) / (a + c), 'Las dos suben: se restan los cambios, no se suman.'], [d - b, `Falta dividir por la diferencia entre los precios por copia.`], [b + a * q, 'Ese es el importe, no la cantidad de copias.']),
+            por: `{${a - c}c = ${d - b}}, y {c = ${q}}.` }; }
+        },
+        {
+          tipo: 'op', ini: [3, 5, 3, 9], rnd: () => { const w = azar(0, 1), a = azar(2, 9), b = azar(1, 9); let c, d; do { c = w ? a : azar(2, 9); d = azar(1, 20); } while (d === b || !w && c === a); return [a, b, c, d]; },
+          make: (a, b, c, d) => { const ok = a === c ? 2 : 0; return {
+            q: `¿Se cruzan las rectas {y = ${a}x + ${b}} e {y = ${c}x + ${d}}?`, ok, ops: ['Sí, en un punto', 'Sí, en dos puntos', 'No'],
+            pistas: ['Compará las pendientes.', 'Si suben lo mismo en cada paso, la diferencia no cambia.'],
+            err: [[1, 'Dos rectas distintas no pueden cruzarse dos veces.'], [ok ? 0 : 2, ok ? 'Tienen la misma pendiente: siempre están a la misma diferencia.' : 'Tienen pendientes distintas: en algún momento se cruzan.']],
+            por: ok ? `Las dos tienen pendiente ${a}: van siempre a la par.` : `Las pendientes son distintas: ${a} y ${c}.` }; }
+        },
+        {
+          tipo: 'num', ini: [4, 3, 31], rnd: () => { const t = azar(2, 8), a = azar(2, 9), b = azar(1, 20); return [t, a, b + a * t]; },
+          make: (t, a, y) => ({
+            q: `Dos rectas se cruzan en {x = ${t}}. Una es {y = ${a}x + ${y - a * t}}. ¿Cuál es la ordenada del punto de cruce?`, r: y,
+            pistas: ['El punto de cruce está en las dos rectas. Alcanza con una regla.', `{${a} · ${t} + ${y - a * t}}`],
+            err: errs(y, [t, 'Esa es la abscisa.'], [a * t, `Falta sumar ${y - a * t}.`], [y - a * t, 'Esa es la ordenada al origen.']),
+            por: `{${a} · ${t} + ${y - a * t} = ${y}}`
+          })
+        },
+        {
+          tipo: 'txt', q: 'En un gráfico, el cruce de dos rectas parece estar en {t = 2,5}. La ecuación da {t = 2,4}. ¿Con cuál te quedás? ¿Para qué sirvió el gráfico?',
+          modelo: 'Con 2,4: la ecuación da el valor exacto, y se comprueba reemplazando en las dos reglas. El gráfico sirvió para anticipar y para controlar: si la ecuación hubiera dado 24, se notaría que hubo un error.',
+          mirar: ['Elige la ecuación para el valor exacto.', 'Dice que el gráfico sirve para anticipar o controlar.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -349,7 +414,11 @@ return {
     { t: 'datos', q: `Una recta tiene pendiente 4 y pasa por ${par(2, 11)}. ¿Cuál es su ordenada al origen?`, ok: 0, ops: ['3', '11', '19'], err: { 1: '11 es la salida para 2, no para 0.', 2: 'Para ir de 2 a 0 hay que retroceder: la salida baja 8.' } },
     { t: 'datos', q: `¿Qué regla pasa por ${par(1, 5)} y ${par(3, 9)}?`, ok: 2, ops: [m(regla(4, 1)), m(regla(3, 2)), m(regla(2, 3))], err: { 0: 'Con 3 da 13, no 9.', 1: 'Con 3 da 11, no 9.' } },
     { t: 'baja', q: 'Un tanque pasa de 20 L a 12 L en 4 minutos, siempre al mismo ritmo. ¿Cuál es la pendiente?', ok: 1, ops: ['2', '−2', '−8'], err: { 0: 'El volumen baja: el cambio es negativo.', 2: 'Eso baja en 4 minutos.' } },
-    { t: 'baja', q: `Si ${m(`${V}(${t_}) = 30 − 5${t_}`)}, ¿cuánto vale ${m(`${V}(4)`)}?`, ok: 0, ops: ['10', '100', '50'], err: { 1: 'Primero se multiplica 5 · 4 y después se resta.', 2: 'Sumaste. La cantidad baja 5 por cada unidad de tiempo.' } }
+    { t: 'baja', q: `Si ${m(`${V}(${t_}) = 30 − 5${t_}`)}, ¿cuánto vale ${m(`${V}(4)`)}?`, ok: 0, ops: ['10', '100', '50'], err: { 1: 'Primero se multiplica 5 · 4 y después se resta.', 2: 'Sumaste. La cantidad baja 5 por cada unidad de tiempo.' } },
+    ...conMat([
+    { t: 'cruce', q: 'Una cantidad es {20 + 3t} y otra, {50 − 2t}. ¿Qué ecuación dice cuándo son iguales?', ok: 2, ops: ['{20 + 3t = 0}', '{20 + 3t + 50 − 2t = 0}', '{20 + 3t = 50 − 2t}'], err: { 0: 'Esa dice cuándo la primera vale 0.', 1: 'No se suman: se igualan.' } },
+    { t: 'cruce', q: 'Dos rectas se cruzan en (4; 11). ¿Qué quiere decir?', ok: 0, ops: ['Con entrada 4, las dos dan 11', 'Con entrada 11, las dos dan 4', 'Las dos empiezan en 4'], err: { 1: 'Primero va la entrada y después la salida.', 2: 'Donde empiezan se lee con entrada 0.' } }
+    ])
   ],
 
   examen: [
@@ -409,7 +478,10 @@ CAPS[9].resumen = {
   ],
   baja: [
     ['Hacia dónde va la recta', 'Pendiente positiva: sube. Pendiente negativa: baja. Pendiente 0: queda horizontal.', 'De (1; 16) a (4; 10), {y} bajó 6 y {x} avanzó 3: {[10 − 16/4 − 1] = −2}. Pierde 2 litros por minuto.', '{a > 0}: sube<br>{a < 0}: baja<br>{a = 0}: no cambia', 'Se mira de izquierda a derecha.']
+  ],
+  cruce: [
+    ['Cuándo son iguales', 'Escribí las dos reglas, igualalas y resolvé la ecuación. Después reemplazá para saber cuánto valen.', '{10 + 4t = 70 − 6t} da {t = 6}, y las dos valen 34.', 'Si {y = ax + b} e {y = cx + d}, el cruce cumple {ax + b = cx + d}.', 'Con la misma pendiente y distinto comienzo, no se cruzan.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[9].figs = { fija: 0, pendiente: 0, baja: 0 };
+CAPS[9].figs = { fija: 0, pendiente: 0, baja: 0, cruce: 0 };

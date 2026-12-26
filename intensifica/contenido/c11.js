@@ -8,9 +8,23 @@ const caja = (a, b, c, { u = 0, t = [], alto = 0 } = {}) => {
   return svg(340, y0 + 30, P([[x0, y0], [x0 + W, y0], [x0 + W, y0 - H], [x0, y0 - H]], 'b') + P([[x0, y0 - H], [x0 + W, y0 - H], [x0 + W + D, y0 - H - D], [x0 + D, y0 - H - D]], 'cl') + P([[x0 + W, y0], [x0 + W + D, y0 - D], [x0 + W + D, y0 - H - D], [x0 + W, y0 - H]], 'g') + T(x0 + W / 2, y0 + 18, t[0] || `${n(a)} cm`) + T(x0 + W + D / 2 + 8, y0 - D / 2 + 12, t[1] || `${n(b)} cm`, 'izq') + T(x0 - 7, y0 - H / 2 + 4, t[2] || `${n(c)} cm`, 'der'), `Caja de ${n(a)} por ${n(b)} por ${n(c)}`);
 };
 const rectan = (b, h, u = 'cm') => { const k = Math.min(200 / b, 90 / h), W = b * k, H = h * k; return svg(340, H + 32, R(170 - W / 2, 6, W, H, 'g') + T(170, H + 24, `${n(b)} ${u}`) + T(162 - W / 2, H / 2 + 10, `${n(h)} ${u}`, 'der'), `Rectángulo de ${n(b)} por ${n(h)}`); };
+// Cuerpo de cubos: h[fila][columna], fila 0 al fondo. Se dibuja de atrás hacia adelante
+const cubos = (h, u = 34) => {
+  const F_ = h.length, K = h[0].length, alto = Math.max(...h.flat()), d = u * .42, W = K * u + F_ * d, x0 = 170 - W / 2, y0 = 14 + alto * u + F_ * d; let z = '';
+  for (let f = 0; f < F_; f++) for (let c = 0; c < K; c++) for (let a = 0; a < h[f][c]; a++) { const X = x0 + c * u + (F_ - 1 - f) * d, Q = y0 - a * u - (F_ - 1 - f) * d; z += P([[X + u, Q], [X + u + d, Q - d], [X + u + d, Q - u - d], [X + u, Q - u]], 'g') + P([[X, Q - u], [X + d, Q - u - d], [X + u + d, Q - u - d], [X + u, Q - u]], 'cl') + P([[X, Q], [X + u, Q], [X + u, Q - u], [X, Q - u]], 'b'); }
+  return svg(340, y0 + 28, z + T(x0 + K * u / 2, y0 + 20, 'frente'), `Cuerpo armado con ${h.flat().reduce((a, b) => a + b, 0)} cubos`);
+};
+// Todo se ve: hacia adelante y hacia la derecha, las columnas no suben
+const pila = () => { let h; do { h = [[azar(1, 3), azar(0, 3), azar(0, 2)], [azar(0, 2), azar(0, 2), azar(0, 1)]]; } while (h[0][1] > h[0][0] || h[0][2] > h[0][1] || h[1][1] > h[1][0] || h[1][2] > h[1][1] || h[1].some((v, i) => v > h[0][i]) || h[1][0] === 0 || new Set(vistaN(h)).size < 2); return h; };
+const vistaN = h => [h[0].reduce((s, _, c) => s + Math.max(h[0][c], h[1][c]), 0), h.flat().filter(v => v).length, Math.max(...h[0]) + Math.max(...h[1])];
+// Caja con vértices: ABCD abajo (A y B adelante) y EFGH arriba, cada uno sobre el que le toca
+const VERT = { A: [0, 0, 0], B: [1, 0, 0], C: [1, 1, 0], D: [0, 1, 0], E: [0, 0, 1], F: [1, 0, 1], G: [1, 1, 1], H: [0, 1, 1] };
+const ARIS = ['AB', 'BC', 'CD', 'AD', 'EF', 'FG', 'GH', 'EH', 'AE', 'BF', 'CG', 'DH'];
+const cajaV = (res = []) => { const q = k => { const [a, b, c] = VERT[k]; return [70 + a * 150 + b * 52, 142 - c * 88 - b * 36]; }; let z = P([q('A'), q('B'), q('F'), q('E')], 'b') + P([q('B'), q('C'), q('G'), q('F')], 'b') + P([q('E'), q('F'), q('G'), q('H')], 'b'); ARIS.forEach(e => z += L(...q(e[0]), ...q(e[1]), res.includes(e) ? 'gr' : 'AD CD DH'.includes(e) ? 'eje' : '')); Object.keys(VERT).forEach(k => { const [a, b] = q(k); const [dx, dy] = { D: [11, -6], F: [-10, 16] }[k] || ['AEH'.includes(k) ? -11 : 11, 'ABC'.includes(k) ? 14 : -4]; z += T(a + dx, b + dy, k, 'f'); }); return svg(340, 166, z, 'Caja de vértices A, B, C y D abajo, y E, F, G y H arriba'); };
+const posi = (u, v) => { const d = e => VERT[e[1]].map((w, i) => w - VERT[e[0]][i]), a = d(u), b = d(v); if (a.every((w, i) => Math.abs(w) === Math.abs(b[i]))) return 0; return [...u].some(k => v.includes(k)) ? 1 : 2; };
 return {
   num: 11, titulo: 'Medida: perímetro, área y volumen', corto: 'perímetro, área y volumen',
-  mapa: [['bordear'], ['rectangulo'], ['piezas', 'cuerpos'], ['circulo', 'volumen']],
+  mapa: [['bordear', 'vistas'], ['rectangulo', 'paralelogramo'], ['piezas', 'cuerpos'], ['circulo', 'volumen']],
   fuera: 'El rombo y el trapecio (sección 3.3, páginas 168 y 169) y los poliedros regulares (sección 4.1, páginas 172 y 173) no tienen ficha propia: si entran, estudialos del libro. Preguntá también si entra el círculo.',
   previo: 'Este capítulo usa la <a href="#10/equidistan">distancia de un punto a una recta</a> (capítulo 10) y cuentas con <a href="#5/decimales">decimales</a> (capítulo 5).',
   pregunta: 'para una mesa con cajón hacen falta cinta para el borde, una lámina para la tapa y saber cuánto entra en el cajón. ¿Qué medís en cada caso?',
@@ -388,7 +402,132 @@ return {
           mirar: ['Cuenta los cubitos de una capa.', 'Multiplica por la cantidad de capas.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'vistas', t: 'Rectas, planos y vistas de un cuerpo', sec: 'Sección 4', pag: '171', antes: [],
+      meta: 'Reconocer posiciones en una caja y dibujar un cuerpo visto desde distintos lados.',
+      esencial: [
+        ['Dos rectas de una caja pueden ser paralelas, cortarse o ser alabeadas.', 'Alabeadas: no se cortan ni son paralelas. Ningún plano contiene a las dos.'],
+        ['Dos planos pueden ser paralelos, perpendiculares u oblicuos.', 'El piso y el techo son paralelos. El piso y una pared, perpendiculares.'],
+        ['Una vista es lo que se ve desde un lado, sin profundidad.', 'De frente, desde arriba o desde un costado.'],
+        ['Cada columna de cubos muestra su altura.', 'De frente se ve el más alto de cada columna. Desde arriba, una casilla por pila.']
+      ],
+      fig: () => cajaV(['BF', 'EH']),
+      ejemplo: {
+        t: '¿Cómo son, en la caja, las rectas BF y EH?',
+        pasos: [
+          ['BF es vertical', 'Une el piso con el techo.'],
+          ['EH va hacia el fondo', 'Está en el techo. No tienen la misma dirección: no son paralelas.'],
+          ['No se cortan', 'BF está en la pared derecha y EH, en la izquierda. Por más que se prolonguen, no se tocan.'],
+          ['Son alabeadas', 'Ningún plano contiene a las dos.']
+        ]
+      },
+      cuidado: 'En el dibujo dos rectas pueden cruzarse y en la caja no. Fijate en qué cara está cada una.',
+      videos: [['ni-paralelas-ni-se-cortan', 'Un cruce que engaña']],
+      ej: [
+        {
+          tipo: 'op', ini: [3, 5], rnd: () => { let i, j, k; do { i = azar(0, 11); j = azar(0, 11); k = [ARIS[i], ARIS[j]].sort().join(' '); } while (i === j || ['AB EF', 'AB BC', 'AB CG', 'BF EH'].includes(k)); return [i, j]; },
+          make: (i, j) => { const u = ARIS[i], v = ARIS[j], w = posi(u, v); return {
+            q: `¿Cómo son las rectas ${u} y ${v}?` + cajaV([u, v]), ok: w, ops: ['Paralelas', 'Se cortan', 'Alabeadas'],
+            pistas: ['¿Tienen la misma dirección?', '¿Comparten algún vértice?'],
+            err: [0, 1, 2].filter(q => q !== w).map(q => [q, ['No tienen la misma dirección.', 'No comparten ningún punto, aunque se prolonguen.', w ? 'Comparten un vértice: se cortan.' : 'Tienen la misma dirección: hay un plano que contiene a las dos.'][q]]),
+            por: ['Tienen la misma dirección.', `Comparten el vértice ${[...u].find(k => v.includes(k))}.`, 'No tienen la misma dirección ni se tocan.'][w] }; }
+        },
+        {
+          tipo: 'num', ini: [[[2, 1, 1], [1, 1, 0]]], rnd: () => [pila()],
+          make: h => { const [f, a, l] = vistaN(h), t = h.flat().reduce((u, v) => u + v, 0); return {
+            q: 'Cada cara es un cuadrado. ¿Cuántos cuadrados se ven de frente?' + cubos(h), r: f,
+            pistas: ['De frente no se nota la profundidad.', `Mirá cada columna, de izquierda a derecha. ¿Cuál es la pila más alta en cada una?`],
+            err: errs(f, [t, 'Esos son los cubos. Los que están uno detrás del otro se ven como uno solo.'], [a, 'Esos se ven desde arriba.'], [l, 'Esos se ven desde un costado.']),
+            por: `Las alturas de las columnas son ${h[0].map((v, c) => Math.max(v, h[1][c])).filter(v => v).join(', ')}. Suman ${f}.` }; }
+        },
+        {
+          tipo: 'num', ini: [[[3, 2, 0], [1, 1, 0]]], rnd: () => [pila()],
+          make: h => { const [f, a, l] = vistaN(h), t = h.flat().reduce((u, v) => u + v, 0); return {
+            q: '¿Cuántos cuadrados se ven desde arriba?' + cubos(h), r: a,
+            pistas: ['Desde arriba no se nota la altura.', 'Contá las pilas: cada una se ve como un cuadrado.'],
+            err: errs(a, [t, 'Esos son los cubos. Los que están uno sobre otro se ven como uno solo.'], [f, 'Esos se ven de frente.'], [l, 'Esos se ven desde un costado.']),
+            por: `Hay ${a} pilas.` }; }
+        },
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 3)],
+          make: w => { const [u, v, k] = [['la pared de adelante', 'la pared del fondo', 0], ['el techo', 'la pared de la derecha', 1], ['la pared de adelante', 'la pared de la izquierda', 1], ['el piso', 'el techo de una casa a dos aguas', 2]][w]; return {
+            q: `¿Cómo son ${u} y ${v}${w < 3 ? ', en una caja' : ''}?`, ok: k, ops: ['Paralelos', 'Perpendiculares', 'Oblicuos'],
+            pistas: ['¿Se cortan si se prolongan?', 'Si se cortan, ¿forman un ángulo recto?'],
+            err: [0, 1, 2].filter(q => q !== k).map(q => [q, ['Se cortan, así que no son paralelos.', k ? 'Se cortan, pero inclinados.' : 'No se cortan nunca.', k ? 'Forman un ángulo recto.' : 'No se cortan nunca.'][q]]),
+            por: ['No se cortan nunca.', 'Se cortan en ángulo recto.', 'Se cortan, pero no en ángulo recto.'][k] }; }
+        },
+        {
+          tipo: 'txt', q: 'De un cuerpo de cubos se ve lo mismo de frente y desde arriba: un cuadrado de 2 por 2. Encontrá dos cuerpos distintos que cumplan. ¿Cuántos cubos usaste en cada uno?',
+          modelo: 'Uno es el cubo grande de 2 por 2 por 2, con 8 cubos. Si se sacan los dos de arriba que están adelante quedan 6: de frente siguen viéndose dos columnas de altura 2, por las de atrás, y desde arriba, cuatro casillas. También se puede con 6 sacando uno de adelante y otro de atrás, de columnas distintas.',
+          mirar: ['Muestra dos cuerpos con las mismas vistas.', 'Explica que hay cubos que no cambian la vista.']
+        }
+      ]
+    }),
+    conMat({
+      id: 'paralelogramo', t: 'Diagonales y construcción del paralelogramo', sec: 'Sección 3.1', pag: '165 y 166', antes: [],
+      meta: 'Usar que las diagonales se cortan en su punto medio, y construirlo con tres datos distintos.',
+      esencial: [
+        ['Los lados opuestos son paralelos y miden lo mismo.', 'Una diagonal lo parte en dos triángulos congruentes.'],
+        ['Las diagonales se cortan en su punto medio.', 'AO = OC y BO = OD.'],
+        ['Se construye con dos lados y el ángulo que forman.', 'Por cada extremo se traza la paralela al otro lado.'],
+        ['También con las diagonales y el ángulo que forman.', 'Se cruzan por sus puntos medios y se unen los extremos.'],
+        ['O con la base, la altura y el otro lado.', 'El segundo vértice sale de la paralela a la base, con el compás.']
+      ],
+      fig: () => { const A_ = [60, 118], B_ = [212, 118], D_ = [112, 26], C_ = [264, 26], O_ = [162, 72], q = (a, t, dx, dy) => T(a[0] + dx, a[1] + dy, t, 'f'); return svg(340, 144, P([A_, B_, C_, D_], 'cl') + L(...A_, ...C_, 'gr') + L(...B_, ...D_, 'gr') + C(...O_, 4, 'n') + q(A_, 'A', -12, 8) + q(B_, 'B', 12, 10) + q(C_, 'C', 12, 0) + q(D_, 'D', -12, 0) + q(O_, 'O', 0, 21), 'Paralelogramo ABCD con sus dos diagonales, que se cortan en O'); },
+      ejemplo: {
+        t: 'Construir un paralelogramo con diagonales de 8 cm y 5 cm que forman 60°',
+        pasos: [
+          ['AC = 8 cm', 'Trazamos una diagonal y marcamos su punto medio, O.'],
+          ['AO = OC = 4 cm', 'La otra también pasa por O.'],
+          ['Ángulo de 60° en O', 'Trazamos la recta de la segunda diagonal.'],
+          ['BO = OD = 2,5 cm', 'Llevamos la mitad de 5 cm a cada lado de O.'],
+          ['ABCD', 'Unimos los cuatro extremos en orden.']
+        ]
+      },
+      cuidado: 'Se cortan en el punto medio, pero no siempre miden lo mismo ni forman 90°.',
+      videos: [['dos-varillas-por-el-medio', 'Dos segmentos por el medio']],
+      ej: [
+        {
+          tipo: 'num', ini: [7, 9], rnd: () => [azar(3, 18), azar(3, 18)],
+          make: (a, b) => ({
+            q: `Las diagonales del paralelogramo ABCD se cortan en O. AC mide ${2 * a} cm y BO mide ${b} cm. ¿Cuánto miden OC y BD?`, r: [a, 2 * b], rot: ['OC', 'BD'],
+            pistas: ['O es el punto medio de cada diagonal.', 'OC es la mitad de AC. BO es la mitad de BD.'],
+            err: [[[2 * a, b], 'OC es la mitad de AC, y BD es el doble de BO.'], [[a, b], 'BO es la mitad de BD.'], [[2 * a, 2 * b], 'OC es la mitad de AC.']],
+            por: `${2 * a} ÷ 2 = ${a} y 2 · ${b} = ${2 * b}`
+          })
+        },
+        {
+          tipo: 'num', ini: [70], rnd: () => { let a; do a = azar(35, 145); while (a === 90); return [a]; },
+          make: a => ({
+            q: `Las diagonales se cortan en O y el ángulo AOB mide ${a}°. ¿Cuánto miden los ángulos COD y BOC?`, r: [a, 180 - a], rot: ['COD', 'BOC'], u: '°',
+            pistas: ['COD es opuesto por el vértice de AOB.', 'AOB y BOC forman juntos un ángulo llano.'],
+            err: [[[180 - a, a], 'Están al revés: COD está enfrente de AOB.'], [[a, a], 'BOC está al lado de AOB: juntos suman 180°.'], [[a, 90 - a], 'Juntos forman un ángulo llano, de 180°.']],
+            por: `COD = ${a}° y BOC = 180° − ${a}° = ${180 - a}°.`
+          })
+        },
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 3)],
+          make: w => { const [q, k] = [['las dos diagonales y el ángulo que forman', 1], ['dos lados y el ángulo que forman', 0], ['la base, la altura y el otro lado', 2], ['un lado de 6 cm, otro de 4 cm y un ángulo de 50° entre ellos', 0]][w]; return {
+            q: `Querés construir un paralelogramo y conocés ${q}. ¿Cómo empezás?`, ok: k, ops: ['Copio el ángulo y marco un lado en cada semirrecta', 'Cruzo dos segmentos por sus puntos medios', 'Trazo la base y una paralela a esa distancia'],
+            pistas: ['¿Qué te dan: lados, diagonales o una altura?', 'Empezá por lo que ya sabés medir.'],
+            err: [0, 1, 2].filter(i => i !== k).map(i => [i, ['Para eso hacen falta dos lados y su ángulo.', 'Para eso hacen falta las diagonales.', 'Para eso hace falta la altura.'][i]]), por: ['Con el ángulo y los dos lados quedan tres vértices.', 'Las diagonales se cortan en su punto medio.', 'La altura es la distancia entre las dos paralelas.'][k] }; }
+        },
+        {
+          tipo: 'op', ini: [6, 6, 4, 4], rnd: () => { const a = azar(3, 9), b = azar(3, 9); return azar(0, 1) ? [a, a, b, b] : [a, a + azar(1, 3), b, b]; },
+          make: (a, b, c, d) => { const ok = a === b ? 0 : 1; return {
+            q: `Las diagonales de un cuadrilátero ABCD se cortan en O. Miden AO = ${a} cm, OC = ${b} cm, BO = ${c} cm y OD = ${d} cm. ¿Es un paralelogramo?`, ok, ops: ['Sí', 'No', 'Solo si las diagonales forman 90°'],
+            pistas: ['¿O es el punto medio de AC? ¿Y de BD?', 'Tiene que ser el punto medio de las dos.'],
+            err: [[1 - ok, ok ? 'O no es el punto medio de AC.' : 'O es el punto medio de las dos: es un paralelogramo.'], [2, 'El ángulo puede ser cualquiera. Lo que importa es que O sea el punto medio de las dos.']],
+            por: ok ? 'En un paralelogramo, AO y OC son iguales.' : 'Al unir los extremos queda un paralelogramo.' }; }
+        },
+        {
+          tipo: 'txt', q: '¿Por qué son congruentes los triángulos AOB y COD de un paralelogramo? ¿Qué se deduce para AO y OC?',
+          modelo: 'AB y CD miden lo mismo, porque son lados opuestos. Como son paralelos, los ángulos en A y en C son alternos internos y son iguales, y también los ángulos en B y en D. Con un lado y los dos ángulos de sus extremos, son congruentes por ALA. Entonces AO = OC y BO = OD.',
+          mirar: ['Nombra el lado igual y los dos pares de ángulos.', 'Concluye que O es el punto medio.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -403,7 +542,13 @@ return {
     { t: 'circulo', q: '¿Cuánto mide, más o menos, una circunferencia de 10 cm de diámetro?', ok: 1, ops: ['20 cm', '31 cm', '79 cm'], err: { 0: 'Mide un poco más de tres diámetros.', 2: 'Ese es el área del círculo, en cm².' } },
     { t: 'circulo', q: 'Un círculo tiene 3 cm de radio. ¿Qué cuenta da su área?', ok: 2, ops: [m('3,14 · 3'), m('3,14 · 6'), m('3,14 · 9')], err: { 0: 'Falta elevar el radio al cuadrado: 3 · 3.', 1: 'Esa cuenta da el largo de la circunferencia.' } },
     { t: 'volumen', q: 'Una caja mide 5 cm por 4 cm por 2 cm. ¿Cuál es su volumen?', ok: 0, ops: [`40 ${c3}`, `11 ${c3}`, `76 ${c3}`], err: { 1: 'Sumaste las medidas.', 2: 'Esa es el área total: 2 · (20 + 10 + 8).' } },
-    { t: 'volumen', q: `¿Cuántos litros son 3.000 ${c3}?`, ok: 1, ops: ['30', '3', '300'], err: { 0: 'Un litro son 1.000 cm³, no 100.', 2: 'Un litro son 1.000 cm³, no 10.' } }
+    { t: 'volumen', q: `¿Cuántos litros son 3.000 ${c3}?`, ok: 1, ops: ['30', '3', '300'], err: { 0: 'Un litro son 1.000 cm³, no 100.', 2: 'Un litro son 1.000 cm³, no 10.' } },
+    ...conMat([
+    { t: 'vistas', q: 'Dos rectas no se cortan ni son paralelas. ¿Cómo se llaman?', ok: 2, ops: ['Perpendiculares', 'Oblicuas', 'Alabeadas'], err: { 0: 'Las perpendiculares se cortan en ángulo recto.', 1: 'Las oblicuas se cortan, sin formar un ángulo recto.' } },
+    { t: 'vistas', q: 'Apilás tres cubos en una torre. ¿Qué se ve desde arriba?', ok: 0, ops: ['Un cuadrado', 'Tres cuadrados', 'Un rectángulo de 3 por 1'], err: { 1: 'Los de abajo quedan tapados.', 2: 'Eso se ve de frente.' } },
+    { t: 'paralelogramo', q: 'Las diagonales de un paralelogramo se cortan en O. ¿Qué se cumple siempre?', ok: 1, ops: ['Las diagonales miden lo mismo', 'O es el punto medio de las dos', 'Forman un ángulo de 90°'], err: { 0: 'Eso pasa en el rectángulo, no en todos.', 2: 'Eso pasa en el rombo, no en todos.' } },
+    { t: 'paralelogramo', q: 'Para construir un paralelogramo con sus diagonales y el ángulo que forman, ¿cómo se cruzan?', ok: 0, ops: ['Por sus puntos medios', 'Por un extremo', 'En cualquier punto'], err: { 1: 'Entonces formarían un ángulo con vértice en un extremo, no dos diagonales que se cruzan.', 2: 'Si no es el punto medio, los lados opuestos no quedan paralelos.' } }
+    ])
   ],
 
   examen: [
@@ -471,7 +616,15 @@ CAPS[11].resumen = {
     ['Volumen de una caja', 'Contá los cubitos de una capa y multiplicá por la cantidad de capas.', '4 por 3 son 12 cubitos en cada capa. Con 2 capas: {12 · 2 = 24}, o sea {24 cm^3}.', '{V = a · b · c}', 'Las tres medidas van en la misma unidad.'],
     ['Volumen de un prisma recto', 'Es la misma idea: lo que ocupa la base, por la altura.', 'Una base de {10 cm^2} y 6 cm de altura: {10 · 6 = 60}, o sea {60 cm^3}.', 'volumen = área de la base · altura', ''],
     ['Litros y centímetros cúbicos', 'Un litro entra justo en un cubo de 10 cm de lado.', 'Una botella de medio litro tiene {500 cm^3}.', '{1 L = 1 dm^3 = 1.000 cm^3}<br>{1 mL = 1 cm^3}', '']
+  ],
+  vistas: [
+    ['Dos rectas en el espacio', 'Pueden ser paralelas, cortarse o ser alabeadas.', 'En la caja, BF y EH son alabeadas: no tienen la misma dirección y no se tocan.', '', 'Que se crucen en el dibujo no quiere decir que se corten en el cuerpo.'],
+    ['Vistas', 'Desde cada lado se pierde una medida: de frente, la profundidad; desde arriba, la altura.', 'Una torre de tres cubos es un cuadrado desde arriba y un rectángulo de 1 por 3 de frente.', '', '']
+  ],
+  paralelogramo: [
+    ['Las diagonales', 'Cada una corta a la otra en su punto medio.', 'En el dibujo, si AC mide 8 cm, AO y OC miden 4 cm.', 'AO = OC y BO = OD', 'No siempre son iguales entre sí.'],
+    ['Tres maneras de construirlo', 'Con dos lados y su ángulo, con las diagonales y su ángulo, o con la base, la altura y el otro lado.', 'Diagonales de 8 cm y 5 cm: se cruzan en O, a 4 cm y a 2,5 cm de los extremos.', '', '']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[11].figs = { bordear: 1, rectangulo: 1, piezas: 0, cuerpos: 0, circulo: 1, volumen: 0 };
+CAPS[11].figs = { bordear: 1, rectangulo: 1, piezas: 0, cuerpos: 0, circulo: 1, volumen: 0, vistas: 0, paralelogramo: 0 };

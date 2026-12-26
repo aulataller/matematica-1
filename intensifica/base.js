@@ -132,3 +132,20 @@ function ang(x, y, d1, d2, r, t = '', dr = 13) {
   return `<path class="nada" d="M${u}A${r} ${r} 0 ${d2 - d1 > 180 ? 1 : 0} 0 ${v}"/>` + (t ? T(w[0], w[1] + 5, t) : '');
 }
 const recto = (x, y, k = 9, sx = 1, sy = -1) => `<path class="nada" d="M${x + sx * k} ${y}V${y + sy * k}H${x}"/>`;
+
+// ---------- Escritura entre llaves ----------
+// conMat({…}) recorre un tema, una pregunta o una tarjeta y escribe lo que va entre llaves: {[a/b]} fracción, {x^2}, {2^{x + 1}}, {a_n}, {√(a)}.
+// Las letras sueltas quedan en cursiva; "1x" queda "x", y "+ -3", "− 3". Lo que ya es HTML se respeta.
+const matHTML = t => {
+  const et = [], s = t.replace(/<\/?[a-z][^<>]*>/g, e => `\x04${et.push(e) - 1}\x05`).replace(/(?<![\d,.])\d{4,}(?!\x05)/g, v => v.replace(/\B(?=(\d{3})+$)/g, '.'))
+    .replace(/-/g, '−').replace(/\+ −/g, '− ').replace(/− −/g, '+ ').replace(/(?<![\d,.\x04])1(?=[a-zα](?![a-z]))/g, '')
+    .replace(/[A-Za-zÁÉÍÓÚáéíóúñ]+/g, (w, i, q) => w.length > 2 || /^(cm|dm|mm|km|mL|no|kg|al|tg|si|de|en|un)$/.test(w) || (/^[yo]$/.test(w) && / $/.test(q.slice(0, i)) && w === 'o') || (/^[mLgs]$/.test(w) && /\d $/.test(q.slice(0, i))) ? w : [...w].map(l => `\x01${l}\x02`).join(''))
+    .replace(/</g, '&lt;').replace(/\^\{((?:[^{}]|\{[^{}]*\})*)\}/g, '<sup>$1\x03sup>').replace(/\^(\x01.\x02|\d+)/g, '<sup>$1\x03sup>')
+    .replace(/_\{([^}]*)\}/g, '<sub>$1\x03sub>').replace(/_(\x01.\x02|\d+)/g, '<sub>$1\x03sub>').replace(/√\(((?:[^()]|\([^()]*\))*)\)/g, (_, a) => raiz(a).replace(/<\//g, '\x03'));
+  const fra = q => q.replace(/(−?)\[([^\[\]/]*)\/([^\[\]/]*)\]/g, (_, g, a, b) => (g ? `<span style="white-space:nowrap">−${fr(a, b)}</span>` : fr(a, b)).replace(/<\//g, '\x03'));
+  return m(fra(fra(s)).replace(/\x03/g, '</').replace(/\x01/g, '<i>').replace(/\x02/g, '</i>').replace(/\x04(\d+)\x05/g, (_, i) => et[i]));
+};
+const conMat = o => typeof o === 'string' ? o.replace(/\{((?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*)\}/g, (_, a) => matHTML(a)) : Array.isArray(o) ? o.map(conMat) : o && typeof o === 'object'
+  ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k === 'make' ? (...a) => conMat(v(...a)) : /^(id|t|videos|antes|tipo)$/.test(k) && !/ /.test(v) ? v : conMat(v)])) : o;
+// Errores previstos: sin los que coinciden con la respuesta ni los repetidos
+const errs = (r, ...l) => l.filter(([v], i) => Number.isFinite(v) && Math.abs(v - r) > 1e-9 && l.findIndex(z => Math.abs(z[0] - v) < 1e-9) === i);

@@ -9,7 +9,7 @@ const mediana = l => { const o = orden(l), k = o.length; return k % 2 ? o[(k - 1
 const sectores = (partes, nombres) => { const N = suma(partes), z = ['g', 'cl', 'b', 'g']; let a = 90, s = ''; partes.forEach((v, i) => { const b = a - v * 360 / N, q = (t, r) => [170 + r * Math.cos(t * Math.PI / 180), 72 - r * Math.sin(t * Math.PI / 180)].map(u => +u.toFixed(1)); s += `<path class="${z[i]}" d="M170 72L${q(a, 62)}A62 62 0 ${v * 360 / N > 180 ? 1 : 0} 1 ${q(b, 62)}Z"/>`; const c = q((a + b) / 2, 36); s += T(c[0], c[1] + 5, nombres[i], 'f'); a = b; }); return svg(340, 144, s, 'Gráfico de sectores'); };
 return {
   num: 13, titulo: 'Estadística: gráficos, media, moda y mediana', corto: 'estadística',
-  mapa: [['contar'], ['barras', 'partes'], ['alcance', 'media'], ['mediana']],
+  mapa: [['contar'], ['barras', 'partes'], ['alcance', 'media'], ['mediana', 'acumulado']],
   fuera: 'Los pictogramas (sección 3.2, página 190) no tienen ficha propia: si entran, estudialos del libro.',
   previo: 'Este capítulo usa el <a href="#7/porcentaje">porcentaje</a> (capítulo 7) y <a href="#5/equivalentes">comparar fracciones</a> (capítulo 5).',
   pregunta: 'de 30 chicos de un curso respondieron 28, y 21 dijeron que sí. ¿Se puede publicar "el 75 % de la escuela dijo que sí"?',
@@ -381,7 +381,70 @@ return {
           mirar: ['Calcula 20 y 12.', 'Explica qué efecto tiene el 54.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'acumulado', t: 'Gráficos acumulados', sec: 'Sección 3', pag: '191', antes: ['media'],
+      meta: 'Armar un gráfico que cuenta todo lo que hubo hasta cada momento.',
+      esencial: [
+        ['En un gráfico común, cada barra cuenta lo de su período.', 'Responde cuánto hubo en ese mes.'],
+        ['En un gráfico acumulado, cada barra cuenta todo desde el principio.', 'Responde cuánto hubo hasta ese mes.'],
+        ['Cada barra es la anterior más lo nuevo.', 'La última muestra el total.'],
+        ['Para volver atrás, se resta.', 'Lo de un mes es su barra menos la anterior.']
+      ],
+      fig: () => columnas([['mar', 4], ['abr', 11], ['may', 13], ['jun', 18]], { max: 20, paso: 5, titulo: 'Libros leídos hasta cada mes', alto: 120, rot: 'Gráfico acumulado: 4 hasta marzo, 11 hasta abril, 13 hasta mayo y 18 hasta junio' }),
+      ejemplo: {
+        t: 'Un curso leyó 4 libros en marzo, 7 en abril, 2 en mayo y 5 en junio. ¿Cómo es el gráfico acumulado?',
+        pasos: [
+          ['4', 'Hasta marzo.'],
+          ['4 + 7 = 11', 'Hasta abril: lo que había más lo nuevo.'],
+          ['11 + 2 = 13', 'Hasta mayo.'],
+          ['13 + 5 = 18', 'Hasta junio. Es el total del período.']
+        ],
+        fin: 'En mayo se leyó poco, y por eso la barra casi no sube.'
+      },
+      cuidado: 'Una barra acumulada más alta no quiere decir que ese mes haya sido mejor. Fijate cuánto subió.',
+      videos: [['hasta-ese-mes', 'En ese mes o hasta ese mes']],
+      ej: [
+        {
+          tipo: 'num', ini: [6, 9, 4], rnd: () => [azar(2, 15), azar(2, 15), azar(2, 15)],
+          make: (a, b, c) => ({
+            q: `Una biblioteca prestó ${a} películas en enero, ${b} en febrero y ${c} en marzo. En un gráfico acumulado, ¿qué altura tienen las barras de febrero y de marzo?`, r: [a + b, a + b + c], rot: ['Febrero', 'Marzo'],
+            pistas: ['Cada barra cuenta todo desde enero.', `Hasta febrero: ${a} + ${b}.`],
+            err: [[[b, c], 'Esas son las barras del gráfico común.'], [[a + b, b + c], 'La de marzo también incluye enero.'], [[a + b, a + b], 'Falta sumar lo de marzo.']],
+            por: `${a} + ${b} = ${a + b} y ${a + b} + ${c} = ${a + b + c}`
+          })
+        },
+        {
+          tipo: 'num', ini: [12, 20, 35, 41, 1], rnd: () => { const a = azar(3, 15), b = a + azar(2, 14), c = b + azar(2, 14); return [a, b, c, c + azar(2, 14), azar(1, 3)]; },
+          make: (a, b, c, d, w) => { const l = [a, b, c, d], v = l[w] - l[w - 1], S = ['lunes', 'martes', 'miércoles', 'jueves']; return {
+            q: `El gráfico muestra las entradas vendidas hasta cada día. ¿Cuántas se vendieron el ${S[w]}?` + columnas(l.map((q, i) => [S[i], q]), { max: Math.ceil(d / 10) * 10, paso: d > 30 ? 10 : 5, alto: 110, rot: `Acumulado: ${l.join(', ')}` }), r: v,
+            pistas: ['La barra incluye los días anteriores.', `${l[w]} − ${l[w - 1]}`],
+            err: errs(v, [l[w], `Esas son todas las vendidas hasta el ${S[w]}.`], [l[w - 1], 'Esas son las que ya se habían vendido antes.'], [l[w] + l[w - 1], 'La barra ya incluye lo anterior: hay que restar.']),
+            por: `${l[w]} − ${l[w - 1]} = ${v}` }; }
+        },
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 3)],
+          make: w => { const [q, k] = [['¿Cuánta lluvia cayó en lo que va del año?', 1], ['¿En qué mes llovió más?', 0], ['¿Ya se juntaron los $50.000 para el viaje?', 1], ['¿Qué día hubo menos visitas?', 0]][w]; return {
+            q: `¿Qué gráfico responde más rápido esta pregunta? "${q}"`, ok: k, ops: ['Uno de barras común', 'Uno acumulado', 'Los dos igual'],
+            pistas: ['¿Pregunta por un período o por todo lo que hubo hasta ahora?', '¿Haría falta sumar o restar para contestarla?'],
+            err: [[1 - k, k ? 'Con ese hay que sumar todas las barras.' : 'Con ese hay que restar cada barra de la anterior.'], [2, 'En uno se lee directo y en el otro hay que hacer cuentas.']], por: k ? 'Se lee en la última barra.' : 'Se compara el largo de las barras.' }; }
+        },
+        {
+          tipo: 'op', ini: [0], rnd: () => [azar(0, 2)],
+          make: w => ({
+            q: ['En un gráfico acumulado, dos barras seguidas tienen la misma altura. ¿Qué pasó en el segundo período?', '¿Una barra de un gráfico acumulado de ventas puede ser más baja que la anterior?', 'En un gráfico acumulado, ¿en qué período hubo más?'][w], ok: [1, 2, 0][w],
+            ops: [['Hubo lo mismo que en el primero', 'No hubo nada nuevo', 'Se perdieron datos'], ['Sí, si ese mes se vendió menos', 'Sí, si ese mes no se vendió', 'No'], ['Donde la barra sube más respecto de la anterior', 'En el de la barra más alta', 'En el último']][w],
+            pistas: ['Cada barra es la anterior más lo nuevo.', ['¿Cuánto se sumó?', 'Lo nuevo no puede ser menos que 0.', 'Lo de cada período es lo que sube la barra.'][w]],
+            err: [[[0, 'En ese caso la barra subiría.'], [2, 'Se sumó 0: es un dato posible.']], [[0, 'Si se vendió algo, aunque sea poco, la barra sube.'], [1, 'Si no se vendió nada, queda igual.']], [[1, 'La más alta es siempre la última: junta todo.'], [2, 'La última junta todo, pero puede haber subido poco.']]][w], por: ['Se sumó 0.', 'Se suma algo o se suma 0: nunca baja.', 'Lo que sube es lo que hubo en ese período.'][w]
+          })
+        },
+        {
+          tipo: 'txt', q: 'Una empresa muestra un gráfico con barras que crecen cada mes y dice: "vendemos cada vez más". El gráfico es acumulado. ¿Es cierto lo que dice? ¿Qué mirarías?',
+          modelo: 'No se sabe con esa razón. En un gráfico acumulado de ventas, las barras nunca bajan, aunque cada mes se venda menos. Hay que mirar cuánto sube cada barra respecto de la anterior, o pedir el gráfico común.',
+          mirar: ['Dice que en un acumulado las barras no bajan.', 'Compara cuánto sube cada una.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -396,7 +459,11 @@ return {
     { t: 'media', q: '¿Cuál es la media de 2, 5, 5 y 8?', ok: 0, ops: ['5', '20', '6'], err: { 1: 'Ese es el total. Falta dividir por 4.', 2: 'Dividiste mal: 20 entre 4 es 5. El 5 repetido cuenta dos veces.' } },
     { t: 'media', q: 'La media de 3 notas es 6. ¿Cuánto suman las tres?', ok: 1, ops: ['6', '18', '2'], err: { 0: '6 es lo que le tocaría a cada una.', 2: 'Hay que multiplicar, no dividir.' } },
     { t: 'mediana', q: '¿Cuál es la mediana de 7, 1, 9, 3 y 4?', ok: 2, ops: ['9', '4,8', '4'], err: { 0: 'Está en el medio de la lista sin ordenar.', 1: 'Esa es la media.' } },
-    { t: 'mediana', q: 'En un grupo, un dato es muchísimo más alto que los demás. ¿Qué resumen no se deja arrastrar?', ok: 0, ops: ['La mediana', 'La media', 'Las dos se mueven igual'], err: { 1: 'Lo que le sobra a ese dato se reparte entre todos y la media sube.', 2: 'La mediana depende del orden, no de cuán alto es el mayor.' } }
+    { t: 'mediana', q: 'En un grupo, un dato es muchísimo más alto que los demás. ¿Qué resumen no se deja arrastrar?', ok: 0, ops: ['La mediana', 'La media', 'Las dos se mueven igual'], err: { 1: 'Lo que le sobra a ese dato se reparte entre todos y la media sube.', 2: 'La mediana depende del orden, no de cuán alto es el mayor.' } },
+    ...conMat([
+    { t: 'acumulado', q: 'Se vendieron 5 entradas el lunes, 8 el martes y 3 el miércoles. En un gráfico acumulado, ¿qué altura tiene el miércoles?', ok: 2, ops: ['3', '11', '16'], err: { 0: 'Esa es la del gráfico común.', 1: 'Falta sumar también las del lunes.' } },
+    { t: 'acumulado', q: 'En un gráfico acumulado, junio marca 40 y julio, 46. ¿Cuánto hubo en julio?', ok: 1, ops: ['46', '6', '86'], err: { 0: 'Eso es todo lo que hubo hasta julio.', 2: 'La barra de julio ya incluye junio.' } }
+    ])
   ],
 
   examen: [
@@ -462,7 +529,10 @@ CAPS[13].resumen = {
     ['Mediana', 'Ordená los datos de menor a mayor. La mediana es el que queda en el medio.', '1, 3, 4, 8 y 12: la mediana es 4.', '', 'Si no los ordenás, no sirve.'],
     ['Si quedan dos en el medio', 'Sumá esos dos y dividí por 2.', '1, 3, 8 y 12: {[3 + 8/2] = 5,5}.', '', ''],
     ['Cuando un dato es muy distinto', 'La media se corre mucho. La mediana, casi nada.', 'En 1, 3, 8 y 12, la media es 6. Si el 12 pasa a ser 100, la media sube a 28, pero la mediana sigue en 5,5.', '', '']
+  ],
+  acumulado: [
+    ['Todo hasta acá', 'Cada barra es la anterior más lo nuevo.', '4, 7, 2 y 5 libros por mes dan barras de 4, 11, 13 y 18.', '', 'Para saber lo de un mes, restá la barra anterior: 13 − 11 = 2.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[13].figs = { contar: 1, barras: 0, partes: 1, media: 0 };
+CAPS[13].figs = { contar: 1, barras: 0, partes: 1, media: 0, acumulado: 0 };

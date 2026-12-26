@@ -12,9 +12,22 @@ const cuatro = (h, puntos, guias = []) => {
   puntos.forEach(([a, b, t]) => z += C(X(a), Yy(b), 4.4, 'n') + T(X(a) + 9, Yy(b) - 8, t, 'f izq'));
   return svg(340, 280, z, 'Puntos en un plano con ejes de ' + -h + ' a ' + h);
 };
+// Plano de calles: 8 por 6 cuadras, cuatro columnas de casilleros (A a D) y tres filas (1 a 3, desde arriba). lug: [x, y, nombre, dx, dy]; ruta: esquinas
+const calles = (lug, ruta = [], marca = '') => {
+  const u = 32, X = v => 44 + v * u, Yy = v => 218 - v * u; let z = '';
+  if (marca) z += R(X('ABCD'.indexOf(marca[0]) * 2), Yy(6 - (marca[1] - 1) * 2), 2 * u, 2 * u, 'g');
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 6; j++) z += R(X(i) + 4, Yy(j + 1) + 4, u - 8, u - 8, 'cl');
+  for (let i = 0; i <= 4; i++) z += L(X(2 * i), Yy(6), X(2 * i), Yy(0), 'eje') + (i < 4 ? T(X(2 * i + 1), 18, 'ABCD'[i], 'f') : '');
+  for (let j = 0; j <= 3; j++) z += L(X(0), Yy(2 * j), X(8), Yy(2 * j), 'eje') + (j < 3 ? T(22, Yy(5 - 2 * j) + 5, j + 1, 'f') : '');
+  if (ruta.length) z += `<polyline class="nada gr" style="stroke-width:5" points="${ruta.map(([a, b]) => X(a) + ',' + Yy(b)).join(' ')}"/>`;
+  lug.forEach(([a, b, t, dx = 8, dy = -7]) => z += C(X(a), Yy(b), 4.6, 'n') + `<text x="${X(a) + dx}" y="${Yy(b) + dy}" class="f ${dx < 0 ? 'der' : 'izq'}" style="paint-order:stroke;stroke:#fff;stroke-width:5px">${t}</text>`);
+  return svg(340, 236, z, 'Plano de calles con casilleros A1 a D3' + (lug.length ? ': ' + lug.map(l => l[2]).join(', ') : ''));
+};
+// El casillero de una esquina que no cae en un borde
+const casi = (a, b) => 'ABCD'[(a - 1) / 2] + (3 - (b - 1) / 2);
 return {
   num: 8, titulo: 'Gráficos y variables: coordenadas y funciones', corto: 'gráficos y funciones',
-  mapa: [['puntos'], ['funcion', 'proceso'], ['recta', 'escala']],
+  mapa: [['puntos', 'planos'], ['funcion', 'proceso'], ['recta', 'escala']],
   previo: 'Este capítulo usa los <a href="#4/ordenar">números enteros</a> en la recta (capítulo 4) y la <a href="#7/reconocer">proporcionalidad</a> (capítulo 7).',
   pregunta: '¿qué podés asegurar mirando un gráfico y qué es solo una suposición?',
 
@@ -337,7 +350,69 @@ return {
           mirar: ['Pide o usa los números, no la altura.', 'Dice que el eje no empieza en 0.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'planos', t: 'Planos y recorridos', sec: 'Sección 1.2', pag: '122 y 123', antes: [],
+      meta: 'Ubicar lugares en un plano y medir recorridos por las calles.',
+      esencial: [
+        ['El casillero dice en qué zona buscar.', 'Primero la letra de la columna y después el número de la fila.'],
+        ['Las coordenadas dicen el lugar exacto.', 'Se elige una esquina como origen y una cuadra como unidad.'],
+        ['Por las calles no se avanza en diagonal.', 'Se cuentan las cuadras a lo ancho y las cuadras a lo alto.'],
+        ['Hay varios recorridos más cortos.', 'Todos los que nunca vuelven para atrás miden lo mismo.']
+      ],
+      fig: () => calles([[1, 1, 'club', 8, 16], [5, 3, 'banco']], [[1, 1], [5, 1], [5, 3]]),
+      ejemplo: {
+        t: 'Cada cuadra mide 100 m. ¿En qué casilleros están el club y el banco, y cuánto se camina de uno al otro?',
+        pasos: [
+          ['A3 y C2', 'Columna A y fila 3 para el club. Columna C y fila 2 para el banco.'],
+          ['(1; 1) y (5; 3)', 'Las coordenadas, con origen en la esquina de abajo a la izquierda.'],
+          ['5 − 1 = 4', 'Cuadras hacia la derecha.'],
+          ['3 − 1 = 2', 'Cuadras hacia arriba.'],
+          ['4 + 2 = 6', 'Son 6 cuadras: 600 m, por cualquiera de los recorridos más cortos.']
+        ]
+      },
+      cuidado: 'B3 y (2; 3) no son lo mismo. B3 es una zona con varias esquinas. (2; 3) es una sola esquina.',
+      videos: [['caminos-de-igual-largo', '¿Cuál es el camino más corto?']],
+      ej: [
+        {
+          tipo: 'op', ini: [3, 5], rnd: () => { let a, b; do { a = 2 * azar(0, 3) + 1; b = 2 * azar(0, 2) + 1; } while (casi(a, b)[1] === '2' && casi(a, b)[0] === 'B'); return [a, b]; },
+          make: (a, b) => { const c = casi(a, b), i = 'ABCD'.indexOf(c[0]), otro = 'ABCD'[i > 1 ? i - 1 : i + 1] + c[1], fila = c[0] + (4 - c[1] === +c[1] ? 1 : 4 - c[1]); const ok = (a + b) / 2 % 3, ops = [otro, fila]; ops.splice(ok, 0, c); return {
+            q: '¿En qué casillero está la escuela?' + calles([[a, b, 'escuela', a > 5 ? -8 : 8]]), ok, ops,
+            pistas: ['Primero la letra: mirá arriba de qué columna está.', 'Después el número: las filas se cuentan desde arriba.'],
+            err: ops.map((o, i) => [i, o]).filter(e => e[0] !== ok).map(([i, o]) => [i, o === otro ? 'Revisá la columna: seguí la línea hacia arriba.' : 'Revisá la fila: seguí la línea hacia la izquierda.']), por: `Columna ${c[0]}, fila ${c[1]}.` }; }
+        },
+        {
+          tipo: 'num', ini: [6, 2], rnd: () => { let a, b; do { a = azar(1, 7); b = azar(1, 5); } while (a === b); return [a, b]; },
+          make: (a, b) => ({
+            q: 'El origen es la esquina de abajo a la izquierda y cada cuadra es una unidad. ¿Cuáles son las coordenadas de la feria?' + calles([[a, b, 'feria', a > 5 ? -8 : 8], [0, 0, 'O', -7, 14]]), r: [a, b], rot: [x, Y],
+            pistas: ['Contá primero las cuadras hacia la derecha.', 'Después, las cuadras hacia arriba.'],
+            err: [[[b, a], 'Están al revés: primero hacia la derecha.'], [[a, 6 - b], 'Las filas de casilleros se cuentan desde arriba, pero las coordenadas empiezan en O.']].filter(e => e[0].join() !== [a, b].join()),
+            por: `${a} hacia la derecha y ${b} hacia arriba: (${a}; ${b}).`
+          })
+        },
+        {
+          tipo: 'num', ini: [2, 1, 7, 4], rnd: () => { let l; do l = [azar(0, 5), azar(0, 5), azar(2, 8), azar(1, 6)]; while (l[2] - l[0] < 2 || Math.abs(l[3] - l[1]) < 2); return l; },
+          make: (a, b, c, d) => { const w = c - a, h = Math.abs(d - b); return {
+            q: `Cada cuadra mide 100 m. ¿Cuántos metros hay, por las calles, entre las esquinas (${a}; ${b}) y (${c}; ${d})?`, r: 100 * (w + h), u: 'm',
+            pistas: ['¿Cuántas cuadras hay a lo ancho? ¿Y a lo alto?', `Son ${w} a lo ancho y ${h} a lo alto.`],
+            err: errs(100 * (w + h), [w + h, 'Esas son las cuadras. Falta pasarlas a metros.'], [100 * w, 'Faltan las cuadras a lo alto.'], [100 * h, 'Faltan las cuadras a lo ancho.'], [100 * w * h, 'Las cuadras se suman: se camina primero unas y después las otras.']),
+            por: `${w} + ${h} = ${w + h} cuadras.` }; }
+        },
+        {
+          tipo: 'num', ini: [2, 1], rnd: () => { let a, b; do { a = azar(1, 7); b = azar(1, 5); } while (a > 6 && b > 4); return [a, b]; },
+          make: (a, b) => { const c = azar(-a, 8 - a) || 1, d = azar(-b, 6 - b) || (b < 6 ? 1 : -1); return {
+            q: `Estás en la esquina (${a}; ${b}). Caminás ${Math.abs(c)} ${Math.abs(c) > 1 ? 'cuadras' : 'cuadra'} hacia la ${c > 0 ? 'derecha' : 'izquierda'} y ${Math.abs(d)} hacia ${d > 0 ? 'arriba' : 'abajo'}. ¿A qué esquina llegás?`, r: [a + c, b + d], rot: [x, Y],
+            pistas: ['A la derecha o a la izquierda cambia la primera coordenada.', `${a} ${c > 0 ? '+' : '−'} ${Math.abs(c)} y ${b} ${d > 0 ? '+' : '−'} ${Math.abs(d)}`],
+            err: [[[a + d, b + c], 'Cambiaste la coordenada equivocada en cada paso.'], [[a - c, b - d], 'Revisá el sentido: a la derecha y hacia arriba, las coordenadas crecen.'], [[b + d, a + c], 'Están al revés.']].filter(e => e[0].join() !== [a + c, b + d].join() && e[0].every(v => v >= 0)),
+            por: `(${a + c}; ${b + d})` }; }
+        },
+        {
+          tipo: 'txt', q: `Dos amigas van del quiosco a la plaza por recorridos distintos. Una dobla una sola vez y la otra, cuatro veces. Ninguna vuelve para atrás. ¿Cuál camina más?` + calles([[0, 1, 'quiosco', 8, 16], [7, 5, 'plaza', -8, -7]]),
+          modelo: 'Caminan lo mismo. Las dos tienen que avanzar 7 cuadras hacia la derecha y 4 hacia arriba, en cualquier orden: 11 cuadras. Doblar más veces cambia el orden de los tramos, no el total.',
+          mirar: ['Cuenta las cuadras a lo ancho y a lo alto.', 'Explica por qué el orden no cambia el total.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -350,7 +425,11 @@ return {
     { t: 'recta', q: 'El gráfico de una proporcionalidad pasa por (2; 6). ¿Por cuál otro punto pasa?', ok: 0, ops: [par(5, 15), par(5, 9), par(0, 6)], err: { 1: 'Sumaste 3 a los dos números. Hay que multiplicar: la constante es 3.', 2: 'En una proporcionalidad, a 0 le corresponde 0.' } },
     { t: 'recta', q: '¿Cómo es el gráfico de una proporcionalidad directa?', ok: 1, ops: ['Cualquier recta', 'Una recta que pasa por el origen', 'Una curva que sube'], err: { 0: 'Si no pasa por el origen, al doble no le corresponde el doble.', 2: 'Cada avance de 1 sube siempre lo mismo: no se curva.' } },
     { t: 'escala', q: 'En un gráfico cuyo eje va de 95 a 100, una barra se ve el doble de alta que otra. ¿Vale el doble?', ok: 2, ops: ['Sí', 'Sí, si los datos son correctos', 'No: hay que leer los números'], err: { 0: 'El eje está recortado: la altura no muestra el valor completo.', 1: 'Aunque los datos sean correctos, el eje no empieza en 0.' } },
-    { t: 'escala', q: 'A pasó de 10 a 15 ventas; B, de 100 a 110. ¿Cuál creció más en porcentaje?', ok: 0, ops: ['A', 'B', 'Crecieron igual'], err: { 1: 'B creció más en unidades: 10 contra 5. En porcentaje, A creció 50 % y B, 10 %.', 2: 'A creció 5 de 10, un 50 %. B, 10 de 100, un 10 %.' } }
+    { t: 'escala', q: 'A pasó de 10 a 15 ventas; B, de 100 a 110. ¿Cuál creció más en porcentaje?', ok: 0, ops: ['A', 'B', 'Crecieron igual'], err: { 1: 'B creció más en unidades: 10 contra 5. En porcentaje, A creció 50 % y B, 10 %.', 2: 'A creció 5 de 10, un 50 %. B, 10 de 100, un 10 %.' } },
+    ...conMat([
+    { t: 'planos', q: 'En un plano, la terminal está en C1. ¿Qué dice eso?', ok: 1, ops: ['La esquina exacta', 'La zona: columna C, fila 1', 'Que está a 1 cuadra de C'], err: { 0: 'Un casillero tiene varias esquinas adentro.', 2: 'El número indica la fila, no una distancia.' } },
+    { t: 'planos', q: 'Por las calles, ¿cuántas cuadras hay de (2; 1) a (5; 5)?', ok: 0, ops: ['7', '4', '12'], err: { 1: 'Faltan las cuadras a lo ancho.', 2: 'Las cuadras se suman: 3 a lo ancho y 4 a lo alto.' } }
+    ])
   ],
 
   examen: [
@@ -411,7 +490,11 @@ CAPS[8].resumen = {
   escala: [
     ['Marcas parejas', 'En un eje, la misma distancia tiene que valer siempre lo mismo.', 'Si entre 0 y 10 hay 1 cm, entre 10 y 20 también tiene que haber 1 cm.', '', ''],
     ['Cuando el eje no empieza en 0', 'Las diferencias parecen mucho más grandes de lo que son. Mirá los números, no el dibujo.', 'Los dos gráficos muestran las mismas ventas. En el de abajo, 56 parece muchísimo más que 50.', '', '']
+  ],
+  planos: [
+    ['Zona o lugar exacto', 'El casillero dice en qué zona buscar. Las coordenadas dicen la esquina.', 'En el dibujo, el club está en el casillero A3 y en la esquina (1; 1).', '', 'En el casillero va primero la letra de la columna. En las coordenadas, primero hacia la derecha.'],
+    ['Recorridos por las calles', 'Sumá las cuadras a lo ancho y las cuadras a lo alto.', 'De (1; 1) a (5; 3) hay 4 + 2 = 6 cuadras.', '', 'Todos los recorridos que no vuelven para atrás miden lo mismo.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[8].figs = { puntos: 0, proceso: 0, recta: 0, escala: 1 };
+CAPS[8].figs = { puntos: 0, proceso: 0, recta: 0, escala: 1, planos: 0 };
