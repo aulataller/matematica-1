@@ -399,8 +399,8 @@ return {
             por: `${w} + ${h} = ${w + h} cuadras.` }; }
         },
         {
-          tipo: 'num', ini: [2, 1], rnd: () => { let a, b; do { a = azar(1, 7); b = azar(1, 5); } while (a > 6 && b > 4); return [a, b]; },
-          make: (a, b) => { const c = azar(-a, 8 - a) || 1, d = azar(-b, 6 - b) || (b < 6 ? 1 : -1); return {
+          tipo: 'num', ini: [2, 1, 4, 3], rnd: () => { const a = azar(1, 7), b = azar(1, 5); let c, d; do { c = azar(-a, 8 - a); d = azar(-b, 6 - b); } while (!c || !d); return [a, b, c, d]; },
+          make: (a, b, c, d) => { return {
             q: `Estás en la esquina (${a}; ${b}). Caminás ${Math.abs(c)} ${Math.abs(c) > 1 ? 'cuadras' : 'cuadra'} hacia la ${c > 0 ? 'derecha' : 'izquierda'} y ${Math.abs(d)} hacia ${d > 0 ? 'arriba' : 'abajo'}. ¿A qué esquina llegás?`, r: [a + c, b + d], rot: [x, Y],
             pistas: ['A la derecha o a la izquierda cambia la primera coordenada.', `${a} ${c > 0 ? '+' : '−'} ${Math.abs(c)} y ${b} ${d > 0 ? '+' : '−'} ${Math.abs(d)}`],
             err: [[[a + d, b + c], 'Cambiaste la coordenada equivocada en cada paso.'], [[a - c, b - d], 'Revisá el sentido: a la derecha y hacia arriba, las coordenadas crecen.'], [[b + d, a + c], 'Están al revés.']].filter(e => e[0].join() !== [a + c, b + d].join() && e[0].every(v => v >= 0)),
