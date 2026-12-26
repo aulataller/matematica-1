@@ -4,10 +4,10 @@ const propia = (dmax = 9, dmin = 3) => { let a, b; do { b = azar(dmin, dmax); a 
 const sf = (a, b) => F(a, b);
 const red = (a, b) => { const g = mcd(a, b); return [a / g, b / g]; };
 const igualS = (a, b) => mcd(a, b) > 1 ? ` = ${simple(a, b)}` : '';
+const rep = (a, k) => Array(k).fill(a).join(' × ');
 return {
   num: 5, titulo: 'Números racionales: fracciones, decimales y porcentajes', corto: 'fracciones y decimales',
-  mapa: [['equivalentes', 'multiplicar'], ['sumar', 'dividir'], ['decimales'], ['exacto']],
-  fuera: 'Las potencias y raíces de fracciones (sección 8, páginas 86 a 89) no están en esta ruta: si entran, estudialas del libro.',
+  mapa: [['equivalentes', 'multiplicar'], ['sumar', 'dividir'], ['decimales', 'potencias'], ['exacto']],
   previo: 'Este capítulo usa los <a href="#3/comunes">múltiplos comunes</a> (capítulo 3) y el <a href="#1/valor">valor de cada cifra</a> (capítulo 1).',
   pregunta: '¿por qué dos tercios no tiene una escritura decimal exacta?',
 
@@ -392,7 +392,82 @@ return {
           mirar: ['Dice que ninguna potencia de 10 es múltiplo de 3.', 'Da una razón: la suma de las cifras, o los factores 2 y 5.']
         }
       ]
-    }
+    },
+    conMat({
+      id: 'potencias', t: 'Potencias y raíces de fracciones', sec: 'Secciones 8 y 8.1', pag: '86 a 89', antes: ['dividir'], neg: true,
+      meta: 'Calcular el cuadrado y la raíz de una fracción, y leer potencias como {10^{−3}}.',
+      esencial: [
+        ['La potencia va arriba y abajo.', '{([3/4])^2 = [3/4] × [3/4] = [9/16]}'],
+        ['Es una parte de una parte.', 'Una fracción menor que 1, al cuadrado, queda más chica.'],
+        ['La raíz también va arriba y abajo.', '{√([9/16]) = [3/4]}, cuando los dos tienen raíz exacta.'],
+        ['Un exponente negativo dice cuántos factores quedan abajo.', '{10^{−3} = [1/10^3] = 0,001}'],
+        ['Con exponente −1 queda el inverso.', '{([3/4])^{−1} = [4/3]}']
+      ],
+      fig: () => cuadricula(4, 4, { gris: (i, j) => i > 0 && j < 3, lado: 28, abajo: '¾ × ¾: 9 de 16 celdas', rot: 'Un cuadrado de lado 1 partido en 4 por 4. Tres cuartos de tres cuartos ocupan 9 de las 16 celdas' }),
+      ejemplo: {
+        t: 'Calcular {√([49/100])} y {10^2 ÷ 10^5}',
+        pasos: [
+          ['{√([49/100]) = [7/10]}', 'La raíz de arriba y la de abajo.'],
+          ['{[7/10] × [7/10] = [49/100]}', 'Comprobamos con el cuadrado. En decimales: 0,7 × 0,7 = 0,49.'],
+          ['{10^{2−5} = 10^{−3}}', 'Al dividir potencias de igual base se restan los exponentes.'],
+          ['{[1/1000] = 0,001}', 'Quedan tres factores 10 en el denominador.']
+        ]
+      },
+      cuidado: '{10^{−3}} no es un número negativo ni es −30. Es 0,001: un número positivo y chico.',
+      videos: [['una-fraccion-al-cuadrado', 'Una fracción al cuadrado']],
+      ej: [
+        {
+          tipo: 'num', ini: [2, 5, 2], rnd: () => { let l; do l = [...propia(6, 2), azar(2, 3)]; while (l[0] === 2 && l[1] === 3 || l[2] === 2 && l[0] === 3 && l[1] === 4); return l; },
+          make: (a, b, k) => ({
+            q: `Calculá {([${a}/${b}])^${k}}.`, r: sf(a ** k, b ** k),
+            pistas: ['¿Cuántas veces se multiplica la fracción por sí misma?', `{${rep(`[${a}/${b}]`, k)}}`],
+            err: [[a * k / b, `Eso es multiplicar por ${k}. El exponente cuenta factores.`], [a ** k / b, 'El exponente también vale para el denominador.'], [a / b ** k, 'El exponente también vale para el numerador.']].filter((e, i, z) => Math.abs(e[0] - (a / b) ** k) > 1e-9 && z.findIndex(q => Math.abs(q[0] - e[0]) < 1e-9) === i),
+            por: `{[${rep(a, k)}/${rep(b, k)}] = [${a ** k}/${b ** k}]}`
+          })
+        },
+        {
+          tipo: 'num', ini: [5, 6], rnd: () => { let l; do l = propia(12, 2); while (l[0] === 3 && l[1] === 5 || l[0] === 4 && l[1] === 7 || l[0] === 7 && l[1] === 10 || l[0] === 1 && l[1] === 3); return l; },
+          make: (a, b) => ({
+            q: `Calculá {√([${a * a}/${b * b}])}.`, r: sf(a, b),
+            pistas: ['¿Qué fracción, multiplicada por sí misma, da esa?', `Buscá la raíz de ${a * a} y la de ${b * b}.`],
+            err: [[a * a / (2 * b * b), 'Dividiste por 2. La raíz busca un número que al cuadrado dé ese.'], [a / (b * b), `Falta la raíz de ${b * b}.`], [a * a / b, `Falta la raíz de ${a * a}.`]].filter((e, i, z) => Math.abs(e[0] - a / b) > 1e-9 && z.findIndex(q => Math.abs(q[0] - e[0]) < 1e-9) === i),
+            por: `{[${a}/${b}] × [${a}/${b}] = [${a * a}/${b * b}]}`
+          })
+        },
+        {
+          tipo: 'op', ini: [3], rnd: () => [azar(3, 6)],
+          make: k => ({
+            q: `¿Cuánto es {10^{−${k}}}?`, ok: 2, ops: [`−${k}0`, `0,${'0'.repeat(k)}1`, `0,${'0'.repeat(k - 1)}1`],
+            pistas: ['Escribilo como una fracción.', `Es 1 dividido por un 1 con ${k} ceros. ¿En qué lugar después de la coma queda el 1?`],
+            err: [[0, 'El exponente negativo no cambia el signo del número.'], [1, `El 1 va en el lugar número ${k} después de la coma, no en el ${k + 1}.`]],
+            por: `{[1/${10 ** k}]}`
+          })
+        },
+        {
+          tipo: 'num', ini: [3, 7], rnd: () => { let a, b; do { a = azar(1, 5); b = a + azar(1, 5); } while (a === 2 && b < 6); return [a, b]; },
+          make: (a, b) => ({
+            q: `{10^${a} ÷ 10^${b} = 10<sup>?</sup>}<br>¿Qué exponente falta?`, r: a - b,
+            pistas: ['Se simplifican los factores 10 de arriba y de abajo.', `¿Cuántos quedan abajo? {${a} − ${b}}`],
+            err: errs(a - b, [b - a, 'Los factores que sobran están abajo: el exponente es negativo.'], [a + b, 'Al dividir, los exponentes se restan.']),
+            por: `Quedan ${b - a} factores 10 en el denominador.`
+          })
+        },
+        {
+          tipo: 'num', ini: [2, 3], rnd: () => { let a, b; do { a = azar(2, 6); b = azar(1, 4); } while (a === 5 && b === 2 || a === 2 && b === 4 || a > 4 && b > 3); return [a, b]; },
+          make: (a, k) => ({
+            q: `Escribí {${a}^{−${k}}} como fracción.`, r: sf(1, a ** k),
+            pistas: ['El exponente negativo dice cuántos factores quedan abajo.', `{[1/${a}^${k}]}`],
+            err: errs(1 / a ** k, [-(a ** k), 'El exponente negativo no cambia el signo.'], [a ** k, `Los factores quedan en el denominador.`], [1 / (a * k), 'Son factores: se eleva, no se multiplica.']),
+            por: `{[1/${rep(a, k)}] = [1/${a ** k}]}`
+          })
+        },
+        {
+          tipo: 'txt', q: 'Alguien escribe {√(0,64) = 0,08}. Comprobalo multiplicando y corregilo.',
+          modelo: '0,08 × 0,08 da 0,0064, que es mucho menos que 0,64. Es 0,8, porque 8 décimos de 8 décimos son 64 centésimos: 0,8 × 0,8 = 0,64. Con fracciones, la raíz de 64/100 es 8/10.',
+          mirar: ['Comprueba con el cuadrado.', 'Usa décimos y centésimos, o la fracción.']
+        }
+      ]
+    })
   ],
 
   diag: [
@@ -407,7 +482,11 @@ return {
     { t: 'decimales', q: '¿Cuál es el mayor?', ok: 2, ops: ['0,45', '0,405', '0,5'], err: { 0: 'Tiene 4 décimos. 0,5 tiene 5, aunque se escriba con menos cifras.', 1: 'Tener más cifras no lo hace mayor: tiene 4 décimos y 0,5 tiene 5.' } },
     { t: 'decimales', q: `¿Cuánto da ${m('0,3 × 0,2')}?`, ok: 1, ops: ['0,6', '0,06', '0,5'], err: { 0: 'Décimos por décimos dan centésimos.', 2: 'Sumaste.' } },
     { t: 'exacto', q: `¿Cómo se escribe ${m(fr(3, 20))} en decimal?`, ok: 0, ops: ['0,15', '3,20', '0,320'], err: { 1: 'La raya de fracción no es una coma.', 2: `Hay que llegar a 100: ${m(`${fr(3, 20)} = ${fr(15, 100)}`)}.` } },
-    { t: 'exacto', q: `¿${m(fr(2, 3))} es igual a 0,67?`, ok: 2, ops: ['Sí', 'Sí, porque la calculadora lo muestra así', 'No: 0,67 es una aproximación'], err: { 0: `${m('3 × 0,67 = 2,01')}, y tendría que dar 2.`, 1: 'La calculadora corta o redondea, porque la división no termina.' } }
+    { t: 'exacto', q: `¿${m(fr(2, 3))} es igual a 0,67?`, ok: 2, ops: ['Sí', 'Sí, porque la calculadora lo muestra así', 'No: 0,67 es una aproximación'], err: { 0: `${m('3 × 0,67 = 2,01')}, y tendría que dar 2.`, 1: 'La calculadora corta o redondea, porque la división no termina.' } },
+    ...conMat([
+    { t: 'potencias', q: '¿Cuánto da {([1/4])^2}?', ok: 1, ops: ['{[1/8]}', '{[1/16]}', '{[2/4]}'], err: { 0: 'Es 4 × 4, no 4 × 2.', 2: 'Eso es multiplicar por 2. Hay que multiplicar la fracción por sí misma.' } },
+    { t: 'potencias', q: '¿Cuánto es {10^{−2}}?', ok: 0, ops: ['0,01', '−100', '−20'], err: { 1: 'El exponente negativo no cambia el signo: deja los factores en el denominador.', 2: 'Es una potencia, no un producto.' } }
+    ])
   ],
 
   examen: [
@@ -474,7 +553,11 @@ CAPS[5].resumen = {
     ['Decimales que terminan', 'Simplificá la fracción y mirá el de abajo. Si se arma multiplicando solo números 2 y 5, el decimal termina.', '{[7/20] = 0,35}, y {20 = 2 × 2 × 5}.', '', 'Se llaman decimales exactos.'],
     ['Decimales que se repiten', 'Si abajo aparece algún otro primo, como 3 o 7, las cifras se repiten sin fin.', '{[2/3] = 0,666…}', '', 'Se llaman decimales periódicos.'],
     ['= y ≈', 'Con = decís que es el mismo número. Con ≈ decís que está cerca.', '{[2/3] ≈ 0,67}, pero {[2/3]} no es igual a 0,67.', '', '']
+  ],
+  potencias: [
+    ['Potencia y raíz de una fracción', 'Se hace arriba y se hace abajo.', '{([3/4])^{2} = [9/16]} y {√([9/16]) = [3/4]}.', '{([a/b])^{n} = [a^{n}/b^{n}]}, con {b} distinto de 0.', 'La raíz sale así cuando los dos números tienen raíz exacta.'],
+    ['Exponente negativo', 'Los factores quedan en el denominador.', '{10^{−3} = [1/1.000] = 0,001} y {2^{−3} = [1/8]}.', '{a^{−n} = [1/a^{n}]}, con {a} distinto de 0.', 'El resultado no es negativo.']
   ]
 };
 // Dibujos del resumen: tema y número de tarjeta (desde 0)
-CAPS[5].figs = { equivalentes: 1, multiplicar: 0, sumar: 1, dividir: 0, decimales: 2 };
+CAPS[5].figs = { equivalentes: 1, multiplicar: 0, sumar: 1, dividir: 0, decimales: 2, potencias: 0 };
