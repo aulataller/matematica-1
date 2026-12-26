@@ -50,7 +50,7 @@ def pagina(titulo, cuerpo, nivel):
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script src="/conteo.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(titulo)} · Matemática 1</title>
 <style>{ESTILO}</style>
