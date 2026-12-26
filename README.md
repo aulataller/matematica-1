@@ -106,3 +106,9 @@ Cuatro páginas que abre el QR impreso al lado de cada recuadro "Con un programa
 `ejercicios/N/` tiene los ejercicios con gráficos del capítulo N: la página, la hoja para imprimir y las respuestas.
 El QR de la primera página de cada capítulo del libro abre `https://aperisse.com.ar/matematica-1/ejercicios/N/`:
 esas direcciones van impresas y no se cambian.
+
+## Armador de evaluaciones
+
+`evaluaciones/` arma evaluaciones en PDF para docentes, con temas A y B y respuestas. Funciona sola en el navegador:
+`generadores.js` sortea los números, `banco/N.json` trae los ejercicios de la guía del capítulo N y `lib/` hace el PDF.
+La dirección `https://aperisse.com.ar/matematica-1/evaluaciones/` tiene su QR en `qr/evaluaciones.svg` y no debe cambiar.
