@@ -157,7 +157,7 @@ return {
       ]
     },
     {
-      id: 'propiedades', t: 'Propiedades de las operaciones', sec: 'Sección 3', pag: '30 a 35', antes: [],
+      id: 'propiedades', t: 'Propiedades de las operaciones', sec: 'Sección 3', pag: '29 a 34', antes: [],
       meta: 'Cambiar el orden, agrupar y distribuir sin cambiar el resultado.',
       esencial: [
         ['En la suma y en el producto se puede cambiar el orden y agrupar.', `Son las propiedades conmutativa y asociativa: ${m('4 × 9 × 25 = 100 × 9')}.`],
@@ -224,7 +224,7 @@ return {
       ]
     },
     {
-      id: 'orden', t: 'Orden de las operaciones', sec: 'Sección 4', pag: '35 y 36', antes: [],
+      id: 'orden', t: 'Orden de las operaciones', sec: 'Sección 4', pag: '34 y 35', antes: [],
       meta: 'Leer una cuenta combinada como la leen todos.',
       esencial: [
         ['Primero, lo que está entre paréntesis.', ''],
@@ -288,7 +288,7 @@ return {
       ]
     },
     {
-      id: 'potencias', t: 'Potencias y raíces', sec: 'Sección 5', pag: '36 a 42', antes: ['orden'],
+      id: 'potencias', t: 'Potencias y raíces', sec: 'Sección 5', pag: '35 a 41', antes: ['orden'],
       meta: 'Calcular potencias y raíces, y simplificar contando factores.',
       esencial: [
         ['El exponente cuenta factores iguales.', `${m(`${pot(2, 4)} = 2 × 2 × 2 × 2 = 16`)}`],
@@ -424,7 +424,7 @@ return {
       ]
     }),
     conMat({
-      id: 'raices', t: 'La raíz de un producto y de una división', sec: 'Sección 5.3', pag: '40 a 42', antes: ['potencias'],
+      id: 'raices', t: 'La raíz de un producto y de una división', sec: 'Sección 5.3', pag: '39 a 41', antes: ['potencias'],
       meta: 'Calcular raíces grandes partiendo el número en factores.',
       esencial: [
         ['La raíz se reparte en un producto.', '{√(9 × 49) = √(9) × √(49) = 3 × 7 = 21}'],

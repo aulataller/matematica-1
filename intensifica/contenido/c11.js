@@ -25,13 +25,13 @@ const posi = (u, v) => { const d = e => VERT[e[1]].map((w, i) => w - VERT[e[0]][
 return {
   num: 11, titulo: 'Medida: perímetro, área y volumen', corto: 'perímetro, área y volumen',
   mapa: [['bordear', 'vistas'], ['rectangulo', 'paralelogramo'], ['piezas', 'cuerpos'], ['circulo', 'volumen']],
-  fuera: 'El rombo y el trapecio (sección 3.3, páginas 172 y 173) y los poliedros regulares (sección 4.1, páginas 176 y 177) no tienen ficha propia: si entran, estudialos del libro. Preguntá también si entra el círculo.',
+  fuera: 'El rombo y el trapecio (sección 3.3, páginas 168 y 169) y los poliedros regulares (sección 4.1, páginas 172 y 173) no tienen ficha propia: si entran, estudialos del libro. Preguntá también si entra el círculo.',
   previo: 'Este capítulo usa la <a href="#10/equidistan">distancia de un punto a una recta</a> (capítulo 10) y cuentas con <a href="#5/decimales">decimales</a> (capítulo 5).',
   pregunta: 'para una mesa con cajón hacen falta cinta para el borde, una lámina para la tapa y saber cuánto entra en el cajón. ¿Qué medís en cada caso?',
 
   temas: [
     {
-      id: 'bordear', t: 'Perímetro, área y volumen', sec: 'Sección 1', pag: '167 y 168', antes: [],
+      id: 'bordear', t: 'Perímetro, área y volumen', sec: 'Sección 1', pag: '163 y 164', antes: [],
       meta: 'Distinguir perímetro, área y volumen, y ver que no cambian juntos.',
       esencial: [
         ['El perímetro es el largo del borde.', 'Se mide en cm o en m.'],
@@ -93,7 +93,7 @@ return {
       ]
     },
     {
-      id: 'rectangulo', t: 'El rectángulo y las unidades', sec: 'Sección 2', pag: '168 y 169', antes: ['bordear'],
+      id: 'rectangulo', t: 'El rectángulo y las unidades', sec: 'Sección 2', pag: '164 y 165', antes: ['bordear'],
       meta: 'Explicar base por altura, ampliar y cambiar de unidad.',
       esencial: [
         ['El área del rectángulo es base por altura.', `${m(`A = ${b_} · ${h_}`)}: filas por columnas. Las dos medidas, en la misma unidad.`],
@@ -157,7 +157,7 @@ return {
       ]
     },
     {
-      id: 'piezas', t: 'Paralelogramo y triángulo', sec: 'Secciones 3.1 y 3.2', pag: '169 a 171', antes: ['rectangulo'],
+      id: 'piezas', t: 'Paralelogramo y triángulo', sec: 'Secciones 3.1 y 3.2', pag: '165 a 167', antes: ['rectangulo'],
       meta: 'Encontrar las fórmulas moviendo piezas y usar bien la altura.',
       esencial: [
         ['Mover una pieza no cambia el área.', ''],
@@ -221,7 +221,7 @@ return {
       ]
     },
     {
-      id: 'cuerpos', t: 'Desarrollos y área total', sec: 'Sección 4.1', pag: '176 y 177', antes: ['rectangulo'],
+      id: 'cuerpos', t: 'Desarrollos y área total', sec: 'Sección 4.1', pag: '172 y 173', antes: ['rectangulo'],
       meta: 'Desplegar una caja y calcular cuánto material la cubre.',
       esencial: [
         ['Un prisma recto tiene dos bases iguales y caras laterales rectangulares.', 'Una caja es un prisma con todas sus caras rectangulares.'],
@@ -285,7 +285,7 @@ return {
       ]
     },
     {
-      id: 'circulo', t: 'Circunferencia y círculo', sec: 'Sección 3.4', pag: '173 y 174', antes: ['piezas'],
+      id: 'circulo', t: 'Circunferencia y círculo', sec: 'Sección 3.4', pag: '169 y 170', antes: ['piezas'],
       meta: 'Calcular el largo de una circunferencia y el área de un círculo, sabiendo qué es π.',
       esencial: [
         ['En toda circunferencia, el largo dividido el diámetro da lo mismo.', `Ese número es ${PI}, un poco más de 3: ${m(`${PI} ≈ 3,14`)}.`],
@@ -340,7 +340,7 @@ return {
       ]
     },
     {
-      id: 'volumen', t: 'Volumen y capacidad', sec: 'Sección 4.2', pag: '177 y 178', antes: ['cuerpos'],
+      id: 'volumen', t: 'Volumen y capacidad', sec: 'Sección 4.2', pag: '173 y 174', antes: ['cuerpos'],
       meta: 'Calcular el volumen por capas y pasarlo a litros.',
       esencial: [
         ['El volumen de un prisma recto es el área de la base por la altura.', 'Una capa de 1 cm tiene tantos cubitos como cuadrados tiene la base.'],
@@ -404,7 +404,7 @@ return {
       ]
     },
     conMat({
-      id: 'vistas', t: 'Rectas, planos y vistas de un cuerpo', sec: 'Sección 4', pag: '175', antes: [],
+      id: 'vistas', t: 'Rectas, planos y vistas de un cuerpo', sec: 'Sección 4', pag: '171', antes: [],
       meta: 'Reconocer posiciones en una caja y dibujar un cuerpo visto desde distintos lados.',
       esencial: [
         ['Dos rectas de una caja pueden ser paralelas, cortarse o ser alabeadas.', 'Alabeadas: no se cortan ni son paralelas. Ningún plano contiene a las dos.'],
@@ -465,7 +465,7 @@ return {
       ]
     }),
     conMat({
-      id: 'paralelogramo', t: 'Diagonales y construcción del paralelogramo', sec: 'Sección 3.1', pag: '169 y 170', antes: [],
+      id: 'paralelogramo', t: 'Diagonales y construcción del paralelogramo', sec: 'Sección 3.1', pag: '165 y 166', antes: [],
       meta: 'Usar que las diagonales se cortan en su punto medio, y construirlo con tres datos distintos.',
       esencial: [
         ['Los lados opuestos son paralelos y miden lo mismo.', 'Una diagonal lo parte en dos triángulos congruentes.'],
