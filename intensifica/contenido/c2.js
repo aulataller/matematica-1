@@ -8,13 +8,13 @@ const arbolF = (nudos, ramas, rot) => { const q = nudos.map(([a, b, t, pr]) => [
 return {
   num: 2, titulo: 'Divisibilidad y propiedades de las operaciones', corto: 'divisibilidad y propiedades',
   mapa: [['divisores', 'propiedades'], ['primos', 'orden'], ['factores', 'potencias'], ['raices']],
-  fuera: 'Estimar y calcular mentalmente (sección 2, páginas 26 a 28) no tiene ficha propia: si entra, estudialo del libro.',
+  fuera: 'Estimar y calcular mentalmente (sección 2, páginas 27 a 29) no tiene ficha propia: si entra, estudialo del libro.',
   previo: 'Este capítulo usa dos ideas anteriores: el <a href="#1/valor">valor de cada cifra</a> y la <a href="#1/dividir">división con resto</a>, las dos del capítulo 1.',
   pregunta: '¿cómo sabe el Conejo, sin dividir, que un número enorme se reparte justo entre 3?',
 
   temas: [
     {
-      id: 'divisores', t: 'Múltiplos y divisores', sec: 'Secciones 1 a 1.2', pag: '21 a 24', antes: [],
+      id: 'divisores', t: 'Múltiplos y divisores', sec: 'Secciones 1 a 1.2', pag: '22 a 25', antes: [],
       meta: 'Reconocer múltiplos y divisores, y usar los criterios del 2, 3, 5 y 10.',
       esencial: [
         ['6 es divisor de 42 porque la división es exacta.', `${m('42 = 6 × 7')}. También decimos que 42 es múltiplo de 6.`],
@@ -82,7 +82,7 @@ return {
       ]
     },
     {
-      id: 'primos', t: 'Números primos y compuestos', sec: 'Sección 1.3', pag: '24 a 26', antes: ['divisores'],
+      id: 'primos', t: 'Números primos y compuestos', sec: 'Sección 1.3', pag: '25 a 27', antes: ['divisores'],
       meta: 'Encontrar todos los divisores de un número y saber cuándo parar.',
       esencial: [
         ['Los divisores aparecen de a pares.', `${m('24 = 1 × 24 = 2 × 12 = 3 × 8 = 4 × 6')}. Cada par es un rectángulo de 24 cuadraditos.`],
@@ -157,7 +157,7 @@ return {
       ]
     },
     {
-      id: 'propiedades', t: 'Propiedades de las operaciones', sec: 'Sección 3', pag: '28 a 33', antes: [],
+      id: 'propiedades', t: 'Propiedades de las operaciones', sec: 'Sección 3', pag: '30 a 35', antes: [],
       meta: 'Cambiar el orden, agrupar y distribuir sin cambiar el resultado.',
       esencial: [
         ['En la suma y en el producto se puede cambiar el orden y agrupar.', `Son las propiedades conmutativa y asociativa: ${m('4 × 9 × 25 = 100 × 9')}.`],
@@ -224,7 +224,7 @@ return {
       ]
     },
     {
-      id: 'orden', t: 'Orden de las operaciones', sec: 'Sección 4', pag: '33 y 34', antes: [],
+      id: 'orden', t: 'Orden de las operaciones', sec: 'Sección 4', pag: '35 y 36', antes: [],
       meta: 'Leer una cuenta combinada como la leen todos.',
       esencial: [
         ['Primero, lo que está entre paréntesis.', ''],
@@ -288,7 +288,7 @@ return {
       ]
     },
     {
-      id: 'potencias', t: 'Potencias y raíces', sec: 'Sección 5', pag: '34 a 40', antes: ['orden'],
+      id: 'potencias', t: 'Potencias y raíces', sec: 'Sección 5', pag: '36 a 42', antes: ['orden'],
       meta: 'Calcular potencias y raíces, y simplificar contando factores.',
       esencial: [
         ['El exponente cuenta factores iguales.', `${m(`${pot(2, 4)} = 2 × 2 × 2 × 2 = 16`)}`],
@@ -362,7 +362,7 @@ return {
       ]
     },
     conMat({
-      id: 'factores', t: 'Descomponer en factores primos', sec: 'Sección 1.3', pag: '25 y 26', antes: ['primos'],
+      id: 'factores', t: 'Descomponer en factores primos', sec: 'Sección 1.3', pag: '26 y 27', antes: ['primos'],
       meta: 'Partir un número hasta que todos sus factores sean primos.',
       esencial: [
         ['Se parte el número en dos factores.', 'Cualquier par sirve, menos el que tiene un 1.'],
@@ -424,7 +424,7 @@ return {
       ]
     }),
     conMat({
-      id: 'raices', t: 'La raíz de un producto y de una división', sec: 'Sección 5.3', pag: '38 y 39', antes: ['potencias'],
+      id: 'raices', t: 'La raíz de un producto y de una división', sec: 'Sección 5.3', pag: '40 a 42', antes: ['potencias'],
       meta: 'Calcular raíces grandes partiendo el número en factores.',
       esencial: [
         ['La raíz se reparte en un producto.', '{√(9 × 49) = √(9) × √(49) = 3 × 7 = 21}'],

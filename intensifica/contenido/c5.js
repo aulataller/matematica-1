@@ -13,7 +13,7 @@ return {
 
   temas: [
     {
-      id: 'equivalentes', t: 'Fracciones y equivalentes', sec: 'Secciones 1 y 3', pag: '72, 73 y 75 a 77', antes: [],
+      id: 'equivalentes', t: 'Fracciones y equivalentes', sec: 'Secciones 1 y 3', pag: '75 a 79', antes: [],
       meta: 'Leer una fracción como reparto y como medida, y escribir el mismo número de otras maneras.',
       esencial: [
         [`El denominador dice en cuántas partes iguales se parte la unidad; el numerador, cuántas tomamos.`, ''],
@@ -78,7 +78,7 @@ return {
       ]
     },
     {
-      id: 'multiplicar', t: 'Multiplicar fracciones', sec: 'Sección 2', pag: '73 y 74', antes: [],
+      id: 'multiplicar', t: 'Multiplicar fracciones', sec: 'Sección 2', pag: '76 y 77', antes: [],
       meta: 'Tomar una parte de otra y anticipar si el resultado es mayor o menor.',
       esencial: [
         ['Multiplicar es tomar una parte de otra.', `${m(`${fr(2, 5)} × ${fr(3, 4)}`)} es dos quintos de tres cuartos.`],
@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'sumar', t: 'Sumar y restar fracciones', sec: 'Sección 4', pag: '77 a 79', antes: ['equivalentes'],
+      id: 'sumar', t: 'Sumar y restar fracciones', sec: 'Sección 4', pag: '79 a 82', antes: ['equivalentes'],
       meta: 'Buscar un denominador común para poder contar partes del mismo tamaño.',
       esencial: [
         ['Con el mismo denominador, se suman los numeradores.', `${m(`${fr(3, 8)} + ${fr(2, 8)} = ${fr(5, 8)}`)}: tres octavos y dos octavos son cinco octavos.`],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'dividir', t: 'Dividir fracciones', sec: 'Sección 7', pag: '83 a 86', antes: ['multiplicar'],
+      id: 'dividir', t: 'Dividir fracciones', sec: 'Sección 7', pag: '86 a 89', antes: ['multiplicar'],
       meta: 'Entender la división como "cuántas veces entra" y saber por qué se multiplica por el inverso.',
       esencial: [
         ['Dividir es preguntar cuántas veces entra.', `${m(`${fr(2, 3)} ÷ ${fr(1, 6)} = 4`)}: en dos tercios entran cuatro sextos.`],
@@ -272,7 +272,7 @@ return {
       ]
     },
     {
-      id: 'decimales', t: 'Decimales y porcentaje', sec: 'Secciones 5 y 6', pag: '80 a 83', antes: ['sumar'],
+      id: 'decimales', t: 'Decimales y porcentaje', sec: 'Secciones 5 y 6', pag: '82 a 86', antes: ['sumar'],
       meta: 'Leer los lugares después de la coma, ordenar y operar con decimales.',
       esencial: [
         ['Después de la coma vienen décimos, centésimos, milésimos...', `${m(`3,07 = 3 + ${fr(0, 10)} + ${fr(7, 100)}`)}`],
@@ -339,7 +339,7 @@ return {
       ]
     },
     {
-      id: 'exacto', t: '¿Decimal exacto o periódico?', sec: 'Secciones 9 y 10', pag: '89 a 93', antes: ['decimales'],
+      id: 'exacto', t: '¿Decimal exacto o periódico?', sec: 'Secciones 9 y 10', pag: '92 a 96', antes: ['decimales'],
       meta: 'Pasar de fracción a decimal y saber cuándo la división no termina.',
       esencial: [
         ['Para pasar a decimal, buscamos denominador 10, 100 o 1.000.', m(`${fr(7, 20)} = ${fr(35, 100)} = 0,35`)],
@@ -394,7 +394,7 @@ return {
       ]
     },
     conMat({
-      id: 'potencias', t: 'Potencias y raíces de fracciones', sec: 'Secciones 8 y 8.1', pag: '86 a 89', antes: ['dividir'], neg: true,
+      id: 'potencias', t: 'Potencias y raíces de fracciones', sec: 'Secciones 8 y 8.1', pag: '89 a 92', antes: ['dividir'], neg: true,
       meta: 'Calcular el cuadrado y la raíz de una fracción, y leer potencias como {10^{−3}}.',
       esencial: [
         ['La potencia va arriba y abajo.', '{([3/4])^2 = [3/4] × [3/4] = [9/16]}'],
