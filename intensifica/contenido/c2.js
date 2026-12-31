@@ -424,7 +424,7 @@ return {
       ]
     }),
     conMat({
-      id: 'raices', t: 'La raíz de un producto y de una división', sec: 'Sección 5.3', pag: '39 a 41', antes: ['potencias'],
+      id: 'raices', t: 'La raíz de un producto y de una división', sec: 'Sección 5.3', pag: '40 y 41', antes: ['potencias'],
       meta: 'Calcular raíces grandes partiendo el número en factores.',
       esencial: [
         ['La raíz se reparte en un producto.', '{√(9 × 49) = √(9) × √(49) = 3 × 7 = 21}'],
