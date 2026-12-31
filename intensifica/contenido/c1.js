@@ -204,7 +204,7 @@ return {
       ]
     },
     {
-      id: 'multiplicar', t: 'Multiplicar', sec: 'Secciones 3.3 y 3.4', pag: '14 y 15', antes: ['sumar'],
+      id: 'multiplicar', t: 'Multiplicar', sec: 'Secciones 3.3 y 3.4', pag: '14 a 16', antes: ['sumar'],
       meta: 'Multiplicar por partes y usar un producto conocido para dividir.',
       esencial: [
         ['Multiplicar es reunir grupos iguales.', `${m('24 × 36')}: 24 grupos de 36, o 36 grupos de 24. Da lo mismo.`],
@@ -271,7 +271,7 @@ return {
       ]
     },
     {
-      id: 'dividir', t: 'Dividir', sec: 'Secciones 3.5 y 3.6', pag: '15 a 18', antes: ['restar', 'multiplicar'],
+      id: 'dividir', t: 'Dividir', sec: 'Secciones 3.5 y 3.6', pag: '16 a 19', antes: ['restar', 'multiplicar'],
       meta: 'Encontrar cociente y resto, comprobarlos y decidir qué hacer con lo que sobra.',
       esencial: [
         ['Dividir es buscar cuántos grupos se forman, o cuánto le toca a cada uno.', ''],

@@ -143,7 +143,7 @@ return {
       ]
     },
     {
-      id: 'pendiente', t: 'La pendiente', sec: 'Sección 2', pag: '136 y 137', antes: ['fija'],
+      id: 'pendiente', t: 'La pendiente', sec: 'Sección 2', pag: '135 a 137', antes: ['fija'],
       meta: 'Calcular cuánto cambia la salida por cada unidad de entrada.',
       esencial: [
         ['La pendiente compara dos cambios.', m(`${a_} = ${fr('cambio de la salida', 'cambio de la entrada')}`)],
@@ -207,7 +207,7 @@ return {
       ]
     },
     {
-      id: 'datos', t: 'Función lineal a partir de dos puntos', sec: 'Sección 3', pag: '138 y 139', antes: ['usar', 'pendiente'],
+      id: 'datos', t: 'Función lineal a partir de dos puntos', sec: 'Sección 3', pag: '137 y 138', antes: ['usar', 'pendiente'],
       meta: 'Reconstruir la regla: primero la pendiente, después la parte fija.',
       esencial: [
         ['Primero, la pendiente.', 'Con los cambios entre los dos datos.'],
@@ -338,7 +338,7 @@ return {
       ]
     },
     conMat({
-      id: 'cruce', t: 'El cruce de dos rectas', sec: 'Sección 4.1', pag: '140', antes: ['baja'],
+      id: 'cruce', t: 'El cruce de dos rectas', sec: 'Sección 4.1', pag: '139 y 140', antes: ['baja'],
       meta: 'Encontrar cuándo dos cantidades son iguales, con el gráfico y con una ecuación.',
       esencial: [
         ['En el punto de cruce, las dos reglas dan lo mismo.', 'Es la misma entrada y la misma salida.'],
